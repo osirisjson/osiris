@@ -9,8 +9,10 @@ contributions, questions and feedback.
 
 ## Contributing and contacting us
 
-Please use GitHub issues for questions and proposals, and pull requests
-for changes. This keeps discussions available to the community.
+Please use [GitHub Discussions](https://github.com/orgs/osirisjson/discussions)
+for questions, ideas and general feedback, GitHub issues for specific
+problems or actionable proposals, and pull requests for changes.
+This keeps conversations available to the community.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
 
