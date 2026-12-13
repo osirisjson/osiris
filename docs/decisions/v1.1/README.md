@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Created | 25 November 2026 |
-| Last revised | 25 November 2026 |
 | Author | Tia Zanella ([@skhell](https://github.com/skhell)) |
+| Creation date | 25 November 2026 |
+| Last revision date | 12 December 2026 |
 | Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
 | Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -122,6 +122,7 @@ inheritance. Proposed relationships remain provisional until accepted.
 | ID | Subject | Status |
 |---|---|---|
 | [ODR-0001](ODR-0001-RESOURCE-TYPE-RECONCILIATION.md) | Reconcile the 63 resource-type identifiers published in OSIRIS Specification v1.0 Chapter 7 and Appendix C | **Draft** |
+| [ODR-0002](ODR-0002-OPERATIONAL-LOG-CONTRACT.md) | Introduce the operational log contract with v1.1, canonical artifact ownership and run-level correlation | **Draft** |
 
 ## Topics for future decisions
 
