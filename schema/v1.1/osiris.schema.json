@@ -1,7 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema#",
-  "$id": "https://osirisjson.org/schema/v1.0/osiris.schema.json",
-  "title": "Core OSIRIS JSON Schema v1.0",
+  "title": "Core OSIRIS JSON Schema v1.1 (DRAFT)",
   "description": "OSIRIS Open Specification for Infrastructure Resource Interchange Schema. This schema encodes baseline interoperability requirements; additional semantic rules (e.g. referential integrity, uniqueness) are validated by tooling.",
   "type": "object",
   "required": [
@@ -17,7 +16,7 @@
     },
     "version": {
       "type": "string",
-      "description": "OSIRIS specification version of this document (semver). For the v1.0 schema endpoint, any 1.x.y is allowed.",
+      "description": "OSIRIS specification version of this document (semver). Any 1.x.y is allowed.",
       "pattern": "^1\\.[0-9]+\\.[0-9]+$"
     },
     "metadata": {
