@@ -1,0 +1,2713 @@
+{
+  "metadata": {
+    "contract": "osirisjson-producers-operational-logging",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "introduced": "2026-12-12",
+    "normative_document": "https://github.com/osirisjson/osiris/blob/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md",
+    "schema_file": "osiris.log.schema.json",
+    "schema_id": "osiris.log.schema.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "description": "OSIRIS JSON language-neutral draft operational logging vocabulary. Only run-level execution correlation is standardized, this is still not a released OSIRIS JSON SDK capability.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "families": {
+    "run": {
+      "description": "Execution lifecycle and target plan.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "session": {
+      "description": "Authentication and source sessions.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "configuration": {
+      "description": "Resolved safe settings and warnings.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "collection": {
+      "description": "Discovery, ingestion, progress and target collection.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "transport": {
+      "description": "Requests, retries and API accounting.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "normalization": {
+      "description": "Mapping, identity and relationship decisions.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "security": {
+      "description": "Redaction without including secret values.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "emission": {
+      "description": "Canonical validation summaries, OSIRIS JSON document publication and log persistence.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    }
+  },
+  "severity_levels": {
+    "debug": {
+      "description": "Per-instance operational detail.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "info": {
+      "description": "Normal lifecycle and deliberate gaps.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "warn": {
+      "description": "Expected coverage missing or security weakened.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "error": {
+      "description": "Target, artifact or execution failure including authenticated but unauthorized.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    }
+  },
+  "reasons": {
+    "auth": {
+      "description": "Authentication failed or credentials expired.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "source_access"
+    },
+    "permission_denied": {
+      "description": "Authenticated but unauthorized.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "source_access"
+    },
+    "rate_limited": {
+      "description": "Source throttled a request.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "source_access"
+    },
+    "not_found": {
+      "description": "No object exists at the requested identity.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "source_access"
+    },
+    "unsupported": {
+      "description": "Source operation or model is unsupported.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "source_access"
+    },
+    "timeout": {
+      "description": "Operation did not finish in time.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "operational"
+    },
+    "transport": {
+      "description": "Connection, TLS or transport session failure.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "operational"
+    },
+    "server_error": {
+      "description": "Source reported an internal error.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "source_access"
+    },
+    "invalid_response": {
+      "description": "Source shape or values cannot be parsed.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "parsing_normalization"
+    },
+    "missing_identity": {
+      "description": "No usable resource identity.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "parsing_normalization"
+    },
+    "unresolved_reference": {
+      "description": "Relationship endpoint is unavailable.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "parsing_normalization"
+    },
+    "out_of_scope": {
+      "description": "Item intentionally excluded by scope.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "parsing_normalization"
+    },
+    "failed": {
+      "description": "Unclassified failure; prefer a specific registered reason.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "operational"
+    },
+    "io": {
+      "description": "Filesystem or output stream operation failed.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "operational"
+    },
+    "serialization": {
+      "description": "Document encoding failed.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "operational"
+    },
+    "invalid_configuration": {
+      "description": "Configuration cannot be used.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "operational"
+    },
+    "validation": {
+      "description": "Canonical validator reported rejection; not a specific V-* OSIRIS JSON diagnostic.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "validation"
+    },
+    "cancelled": {
+      "description": "Cooperative user or context cancellation.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "operational"
+    },
+    "interrupted": {
+      "description": "Caught process interruption.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "operational"
+    },
+    "interaction_required": {
+      "description": "Credentials or selection require a separate interactive command.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "source_access"
+    },
+    "security_policy": {
+      "description": "Safe emission blocked by OSIRIS JSON Producer security policy.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "category": "operational"
+    }
+  },
+  "phases": {
+    "discovery": {
+      "description": "Acquire or parse source inventory.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "normalization": {
+      "description": "Map source representation and identity.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "relationship_inference": {
+      "description": "Resolve or infer topology relationships.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "redaction": {
+      "description": "Remove forbidden or unnecessary data.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "validation": {
+      "description": "Invoke canonical validation externally.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "serialization": {
+      "description": "Encode an OSIRIS JSON document for emission.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    }
+  },
+  "outcomes": {
+    "complete": {
+      "description": "OSIRIS JSON collection finished with intended coverage.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "partial": {
+      "description": "OSIRIS JSON collection finished with usable but unexpectedly incomplete coverage.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "failed": {
+      "description": "OSIRIS JSON collection failed; target_failed is used, not target_collected.",
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    }
+  },
+  "value_sets": {
+    "purpose": {
+      "documentation": {
+        "description": "OSIRIS JSON minimal documentation projection.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "audit": {
+        "description": "OSIRIS JSON detailed audit projection.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      }
+    },
+    "source_types": {
+      "api": {
+        "description": "Local or remote service or protocol inventory.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "cli": {
+        "description": "Command line output inventory.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "file": {
+        "description": "Static file ingestion.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "mixed": {
+        "description": "Multiple source types.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      }
+    },
+    "skip_scopes": {
+      "instance": {
+        "description": "One object, page or operation.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "kind": {
+        "description": "Aggregate gap across a collection kind.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      }
+    },
+    "auth_methods": {
+      "anonymous": {
+        "description": "Authentication mechanism label only; MUST NOT output secrets/credentials.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "password": {
+        "description": "Authentication mechanism label only; MUST NOT output secrets/credentials",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "token": {
+        "description": "Authentication mechanism label only; MUST NOT output secrets/credentials",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "certificate": {
+        "description": "Authentication mechanism label only; MUST NOT output secrets/credentials",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "managed_identity": {
+        "description": "Authentication mechanism label only; MUST NOT output secrets/credentials",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "workload_identity": {
+        "description": "Authentication mechanism label only; MUST NOT output secrets/credentials",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "sso": {
+        "description": "Authentication mechanism label only; MUST NOT output secrets/credentials",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "other": {
+        "description": "Authentication mechanism label only; MUST NOT output secrets/credentials",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      }
+    },
+    "emission_stages": {
+      "validation": {
+        "description": "Emission operation that failed.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "serialization": {
+        "description": "Emission operation that failed.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "write": {
+        "description": "Emission operation that failed.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "flush": {
+        "description": "Emission operation that failed.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "close": {
+        "description": "Emission operation that failed.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      }
+    },
+    "destinations": {
+      "file": {
+        "description": "Filesystem artifact.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "stdout": {
+        "description": "Standard output document stream.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "stderr": {
+        "description": "Standard error operational stream.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      }
+    },
+    "identity_strategies": {
+      "native": {
+        "description": "Canonical identity based on a usable native ID.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "derived": {
+        "description": "OSIRIS JSON canonical identity based on a deterministic tuple.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      }
+    },
+    "validation_levels": {
+      "schema": {
+        "description": "OSIRIS JSON canonical Level 1 validation.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "semantic": {
+        "description": "OSIRIS JSON canonical Level 2 validation.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "domain": {
+        "description": "OSIRIS JSON canonical Level 3 validation.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      }
+    },
+    "validation_results": {
+      "passed": {
+        "description": "OSIRIS JSON canonical validator accepted the selected checks.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      },
+      "failed": {
+        "description": "OSIRIS JSON canonical validator rejected the selected checks.",
+        "introduced": "1.1.0-draft.1",
+        "status": "active"
+      }
+    }
+  },
+  "attributes": {
+    "timestamp": {
+      "description": "Record creation time, UTC with exactly three fractional digits.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+      },
+      "sensitivity": "public",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "severity": {
+      "description": "Operational severity after conditional policy.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "severity_levels"
+      },
+      "sensitivity": "public",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "event": {
+      "description": "Registered stable event identifier.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "events"
+      },
+      "sensitivity": "public",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "message": {
+      "description": "Canonical static message from the event entry.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "public",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "log_contract_version": {
+      "description": "Exact independently versioned contract implemented by this record.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "const": "1.1.0-draft.1"
+      },
+      "sensitivity": "public",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "run_id": {
+      "description": "Execution UUIDv7, not a resource identity or wall-clock ordering guarantee.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "generator": {
+      "description": "OSIRIS JSON Producer software identity; fields match document metadata.generator.",
+      "location": "record",
+      "schema": {
+        "type": "object"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope": {
+      "description": "Safe provider source summary and optional typed target context.",
+      "location": "record",
+      "schema": {
+        "type": "object"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "generator.name": {
+      "description": "OSIRIS JSON Producer name matching metadata.generator.name.",
+      "location": "generator",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "public",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "generator.version": {
+      "description": "OSIRIS JSON Producer behavior version matching metadata.generator.version.",
+      "location": "generator",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "public",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "purpose": {
+      "description": "Configured OSIRIS JSON document projection.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "value_sets.purpose"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.providers": {
+      "description": "Distinct provider identifiers covered by this record; empty only while unknown.",
+      "location": "scope",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:\\.[a-z0-9]+)*$"
+        },
+        "uniqueItems": true
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "provider"
+      ]
+    },
+    "scope.regions": {
+      "description": "Regions in the run summary, typically associated with Hyperscalers, public providers but also on-premise regional Data Centers.",
+      "location": "scope",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.accounts": {
+      "description": "Account identifiers in the run summary.",
+      "location": "scope",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.environments": {
+      "description": "Environment labels in the run summary.",
+      "location": "scope",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.sites": {
+      "description": "Physical site labels in the run summary.",
+      "location": "scope",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.clusters": {
+      "description": "Cluster labels in the run summary.",
+      "location": "scope",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.host": {
+      "description": "Target address.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.hostname": {
+      "description": "Target FQDN/DNS name.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.site": {
+      "description": "Target physical site label.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.site_id": {
+      "description": "Source physical site identifier.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.account": {
+      "description": "Target account identifier, not login display name.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.region": {
+      "description": "Target region.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.profile": {
+      "description": "Safe local profile label.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.subscription": {
+      "description": "Target subscription identifier.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.subscription_name": {
+      "description": "Target subscription label.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.tenant": {
+      "description": "Tenant identifier typically found in Hyperscalers or public providers, DEBUG only after privacy review.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "allowed_severities": [
+        "debug"
+      ]
+    },
+    "scope.project": {
+      "description": "Target project identifier.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.cluster": {
+      "description": "Target compute or storage cluster.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.system": {
+      "description": "Target application, industrial system or appliance.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "scope.source": {
+      "description": "Safe logical input label for file ingestion; never file contents.",
+      "location": "scope",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "count": {
+      "description": "Number of units described by this event; not implicitly resources.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "rows",
+        "items"
+      ],
+      "unit": "count"
+    },
+    "done": {
+      "description": "Completed units in the current target/phase/kind progress series.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "index",
+        "step"
+      ],
+      "unit": "count"
+    },
+    "resources": {
+      "description": "Normalized resources available at target_collected; emitted resources at document_written.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "connections": {
+      "description": "Normalized connections available at target_collected; emitted connections at document_written.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "groups": {
+      "description": "Normalized groups available at target_collected; emitted groups at document_written.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "discovered": {
+      "description": "Distinct source resource candidates discovered, before OSIRIS filtering and normalization.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "input_objects": {
+      "description": "Source objects fetched or parsed, including non-resource records.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "succeeded": {
+      "description": "At run end: complete targets with all planned documents written; at phase end: successful work units.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "written"
+      ],
+      "unit": "count"
+    },
+    "failed": {
+      "description": "At run end: failed targets including any emission failure; at api_usage: failed request attempts; at phase end: failed work units.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "partial": {
+      "description": "Targets with partial coverage and all planned documents written.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "unprocessed": {
+      "description": "Resolved targets with no settled outcome at an aborted run end.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "skipped": {
+      "description": "Skipped work units in a phase, not failed targets.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "expired": {
+      "description": "Distinct expired authentication profiles; independent of target totals.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "expired_profiles"
+      ],
+      "unit": "count"
+    },
+    "requests": {
+      "description": "All outbound request attempts, including retries.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "retries": {
+      "description": "Additional request attempts after initial attempts.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "pages": {
+      "description": "Successfully fetched pages.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "page": {
+      "description": "One-based page ordinal.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "unresolved": {
+      "description": "Unresolved relationships after processing.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "documents_written": {
+      "description": "Optional operational run summary, not an OSIRIS JSON document field. Successfully emitted OSIRIS JSON documents, including explicitly marked fallback documents.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "documents_failed": {
+      "description": "Optional operational run summary, not an OSIRIS JSON document field. OSIRIS JSON Document emission attempts that failed.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "errors": {
+      "description": "Canonical validation error count supplied by the validator.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "warnings": {
+      "description": "Canonical validation warning count supplied by the validator.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "total": {
+      "description": "Known progress total; null means unknown, zero means known empty.",
+      "location": "record",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "targets": {
+      "description": "Planned target work units; null only before discovery resolves the plan.",
+      "location": "record",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "sites",
+        "subscriptions"
+      ],
+      "unit": "count"
+    },
+    "elapsed": {
+      "description": "Elapsed monotonic duration, integer milliseconds in JSON; Go duration text in text output.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "ms"
+    },
+    "delay": {
+      "description": "Retry backoff duration, integer milliseconds in JSON; Go duration text in text output.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "ms"
+    },
+    "attempt": {
+      "description": "One-based next retry attempt including the original request.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 2
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "count"
+    },
+    "attempts": {
+      "description": "Maximum total attempts including the original request.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "of"
+      ],
+      "unit": "count"
+    },
+    "bytes": {
+      "description": "Number of serialized bytes successfully written.",
+      "location": "record",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [],
+      "unit": "byte"
+    },
+    "error": {
+      "description": "Sanitized operational error summary, never a raw vendor error dump.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "err"
+      ]
+    },
+    "hint": {
+      "description": "Static or safely parameterized remediation guidance.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "kind": {
+      "description": "Logical collection unit, resource type or operation; not a vendor event name.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "class",
+        "type",
+        "command",
+        "operation",
+        "resource"
+      ]
+    },
+    "endpoint": {
+      "description": "Sanitized address or URL; no userinfo, query, fragment or sensitive path components.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "url",
+        "addr",
+        "base_url"
+      ]
+    },
+    "path": {
+      "description": "Sanitized filesystem path; never an OSIRIS JSON document field path.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "field_path": {
+      "description": "Sanitized JSONPath into an OSIRIS JSON document; never a filesystem path.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "output_dir": {
+      "description": "Sanitized output directory label or relative path.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "option": {
+      "description": "Setting name, never its secret contents.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "value": {
+      "description": "Allowlisted non-sensitive setting value represented as text.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "profile": {
+      "description": "Safe authentication profile label on session events.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "detail": {
+      "description": "Sanitized bounded anomaly summary.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "rule": {
+      "description": "OSIRIS JSON Producer redaction rule label, not an OSIRIS JSON canonical validation diagnostic code.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1,
+        "not": {
+          "pattern": "^V-"
+        }
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "resource_id": {
+      "description": "OSIRIS JSON resource ID for resource-specific correlation.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "native_id": {
+      "description": "Safe source native ID corresponding to provider.native_id in an OSIRIS JSON resource.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "restricted",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "native_type": {
+      "description": "Safe vendor type name being normalized.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "osiris_type": {
+      "description": "Canonical OSIRIS JSON resource type selected by mapping.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:\\.[a-z0-9]+)+$"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "mapping": {
+      "description": "Stable OSIRIS JSON Producer mapping rule label; never an OSIRIS JSON validation V-* diagnostic code.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "minLength": 1,
+        "not": {
+          "pattern": "^V-"
+        }
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "reason": {
+      "description": "Stable operational cause.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "reasons"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": [
+        "category"
+      ]
+    },
+    "phase": {
+      "description": "Pipeline phase.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "phases"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "outcome": {
+      "description": "Collection coverage outcome.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "outcomes"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "auth": {
+      "description": "Authentication mechanism, never authentication material.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "value_sets.auth_methods"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "source_type": {
+      "description": "Input acquisition mechanism.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "value_sets.source_types"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "skip_scope": {
+      "description": "Extent of the skipped collection gap.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "value_sets.skip_scopes"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "stage": {
+      "description": "Document emission operation that failed.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "value_sets.emission_stages"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "destination": {
+      "description": "Output stream or filesystem destination.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "value_sets.destinations"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "identity_strategy": {
+      "description": "Resource identity algorithm category.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "value_sets.identity_strategies"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "validation_level": {
+      "description": "Canonical validation level reported.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "value_sets.validation_levels"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "validation_result": {
+      "description": "Canonical validation outcome.",
+      "location": "record",
+      "schema": {
+        "type": "string",
+        "registry": "value_sets.validation_results"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "fatal": {
+      "description": "Whether a session expiry stops this execution.",
+      "location": "record",
+      "schema": {
+        "type": "boolean"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "verified": {
+      "description": "Whether at least one credential was verified.",
+      "location": "record",
+      "schema": {
+        "type": "boolean"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    },
+    "fallback": {
+      "description": "Whether the written document is an explicitly marked collection-failure fallback.",
+      "location": "record",
+      "schema": {
+        "type": "boolean"
+      },
+      "sensitivity": "internal",
+      "introduced": "1.1.0-draft.1",
+      "status": "active",
+      "prohibited_aliases": []
+    }
+  },
+  "scope_attributes": {
+    "host": {
+      "attribute": "scope.host",
+      "scope": "target"
+    },
+    "hostname": {
+      "attribute": "scope.hostname",
+      "scope": "target"
+    },
+    "site": {
+      "attribute": "scope.site",
+      "scope": "target"
+    },
+    "site_id": {
+      "attribute": "scope.site_id",
+      "scope": "target"
+    },
+    "account": {
+      "attribute": "scope.account",
+      "scope": "target"
+    },
+    "region": {
+      "attribute": "scope.region",
+      "scope": "target"
+    },
+    "profile": {
+      "attribute": "scope.profile",
+      "scope": "target"
+    },
+    "subscription": {
+      "attribute": "scope.subscription",
+      "scope": "target"
+    },
+    "subscription_name": {
+      "attribute": "scope.subscription_name",
+      "scope": "target"
+    },
+    "tenant": {
+      "attribute": "scope.tenant",
+      "scope": "target"
+    },
+    "project": {
+      "attribute": "scope.project",
+      "scope": "target"
+    },
+    "cluster": {
+      "attribute": "scope.cluster",
+      "scope": "target"
+    },
+    "system": {
+      "attribute": "scope.system",
+      "scope": "target"
+    },
+    "source": {
+      "attribute": "scope.source",
+      "scope": "target"
+    },
+    "providers": {
+      "attribute": "scope.providers",
+      "scope": "run_or_target"
+    },
+    "regions": {
+      "attribute": "scope.regions",
+      "scope": "run"
+    },
+    "accounts": {
+      "attribute": "scope.accounts",
+      "scope": "run"
+    },
+    "environments": {
+      "attribute": "scope.environments",
+      "scope": "run"
+    },
+    "sites": {
+      "attribute": "scope.sites",
+      "scope": "run"
+    },
+    "clusters": {
+      "attribute": "scope.clusters",
+      "scope": "run"
+    }
+  },
+  "record": {
+    "required": [
+      "timestamp",
+      "severity",
+      "event",
+      "message",
+      "log_contract_version",
+      "run_id",
+      "generator",
+      "scope",
+      "purpose"
+    ],
+    "optional": [
+      "resource_id",
+      "native_id"
+    ],
+    "objects": {
+      "generator": {
+        "required": [
+          "generator.name",
+          "generator.version"
+        ]
+      },
+      "scope": {
+        "required": [
+          "scope.providers"
+        ]
+      }
+    }
+  },
+  "events": {
+    "run_started": {
+      "family": "run",
+      "description": "Execution initialized; target plan MAY still be unknown.",
+      "message": "run started",
+      "default_severity": "info",
+      "severity_rules": [],
+      "required_attributes": [
+        "targets"
+      ],
+      "optional_attributes": [
+        "output_dir"
+      ],
+      "scope": "run",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "run_finished": {
+      "family": "run",
+      "description": "All planned targets settled; does not imply every target succeeded or exit status zero.",
+      "message": "run finished",
+      "default_severity": "info",
+      "severity_rules": [
+        {
+          "when": {
+            "anyOf": [
+              {
+                "required": [
+                  "failed"
+                ],
+                "properties": {
+                  "failed": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              {
+                "required": [
+                  "partial"
+                ],
+                "properties": {
+                  "partial": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              {
+                "required": [
+                  "expired"
+                ],
+                "properties": {
+                  "expired": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            ]
+          },
+          "severity": "warn"
+        }
+      ],
+      "required_attributes": [
+        "targets",
+        "succeeded",
+        "failed",
+        "partial",
+        "elapsed"
+      ],
+      "optional_attributes": [
+        "output_dir",
+        "expired",
+        "documents_written",
+        "documents_failed"
+      ],
+      "scope": "run",
+      "constraints": [
+        {
+          "properties": {
+            "targets": {
+              "type": "integer"
+            }
+          }
+        }
+      ],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "run_failed": {
+      "family": "run",
+      "description": "Execution aborted or could not establish a usable plan; replaces run_finished.",
+      "message": "run failed",
+      "default_severity": "error",
+      "severity_rules": [],
+      "required_attributes": [
+        "reason",
+        "error",
+        "elapsed"
+      ],
+      "optional_attributes": [
+        "hint",
+        "targets",
+        "succeeded",
+        "failed",
+        "partial",
+        "unprocessed",
+        "documents_written",
+        "documents_failed"
+      ],
+      "scope": "run",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "session_opened": {
+      "family": "session",
+      "description": "Session opened.",
+      "message": "session opened",
+      "default_severity": "info",
+      "severity_rules": [],
+      "required_attributes": [
+        "endpoint"
+      ],
+      "optional_attributes": [
+        "auth"
+      ],
+      "scope": "either",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "session_renewed": {
+      "family": "session",
+      "description": "Session renewed.",
+      "message": "session renewed",
+      "default_severity": "info",
+      "severity_rules": [],
+      "required_attributes": [
+        "endpoint"
+      ],
+      "optional_attributes": [],
+      "scope": "either",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "session_expired": {
+      "family": "session",
+      "description": "Session expired.",
+      "message": "session expired",
+      "default_severity": "warn",
+      "severity_rules": [
+        {
+          "when": {
+            "required": [
+              "fatal"
+            ],
+            "properties": {
+              "fatal": {
+                "const": true
+              }
+            }
+          },
+          "severity": "error"
+        }
+      ],
+      "required_attributes": [
+        "reason",
+        "fatal"
+      ],
+      "optional_attributes": [
+        "profile",
+        "error",
+        "hint"
+      ],
+      "scope": "either",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "session_closed": {
+      "family": "session",
+      "description": "Session closed.",
+      "message": "session closed",
+      "default_severity": "debug",
+      "severity_rules": [
+        {
+          "when": {
+            "required": [
+              "error"
+            ]
+          },
+          "severity": "warn"
+        }
+      ],
+      "required_attributes": [
+        "endpoint"
+      ],
+      "optional_attributes": [
+        "error"
+      ],
+      "scope": "either",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "credential_checked": {
+      "family": "session",
+      "description": "Credentials checked.",
+      "message": "credentials checked",
+      "default_severity": "info",
+      "severity_rules": [
+        {
+          "when": {
+            "required": [
+              "verified"
+            ],
+            "properties": {
+              "verified": {
+                "const": false
+              }
+            }
+          },
+          "severity": "warn"
+        }
+      ],
+      "required_attributes": [
+        "verified"
+      ],
+      "optional_attributes": [
+        "profile",
+        "hint"
+      ],
+      "scope": "either",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "config_resolved": {
+      "family": "configuration",
+      "description": "Value resolved.",
+      "message": "value resolved",
+      "default_severity": "info",
+      "severity_rules": [],
+      "required_attributes": [
+        "option"
+      ],
+      "optional_attributes": [
+        "value",
+        "hint"
+      ],
+      "scope": "either",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "config_warning": {
+      "family": "configuration",
+      "description": "Configuration warning.",
+      "message": "configuration warning",
+      "default_severity": "warn",
+      "severity_rules": [],
+      "required_attributes": [
+        "option"
+      ],
+      "optional_attributes": [
+        "reason",
+        "hint"
+      ],
+      "scope": "either",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "targets_resolved": {
+      "family": "run",
+      "description": "Final expanded target count; includes account/region work units, not profiles.",
+      "message": "targets resolved",
+      "default_severity": "info",
+      "severity_rules": [],
+      "required_attributes": [
+        "count"
+      ],
+      "optional_attributes": [],
+      "scope": "run",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "target_started": {
+      "family": "collection",
+      "description": "Collecting target.",
+      "message": "collecting target",
+      "default_severity": "info",
+      "severity_rules": [],
+      "required_attributes": [
+        "source_type"
+      ],
+      "optional_attributes": [
+        "total"
+      ],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "progress": {
+      "family": "collection",
+      "description": "Collecting.",
+      "message": "collecting",
+      "default_severity": "info",
+      "severity_rules": [],
+      "required_attributes": [
+        "done",
+        "total"
+      ],
+      "optional_attributes": [
+        "phase",
+        "kind"
+      ],
+      "scope": "target",
+      "constraints": [
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "done": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "page_fetched": {
+      "family": "collection",
+      "description": "Page fetched.",
+      "message": "page fetched",
+      "default_severity": "debug",
+      "severity_rules": [],
+      "required_attributes": [
+        "kind",
+        "page",
+        "count"
+      ],
+      "optional_attributes": [],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "item_collected": {
+      "family": "collection",
+      "description": "Item collected.",
+      "message": "item collected",
+      "default_severity": "debug",
+      "severity_rules": [],
+      "required_attributes": [
+        "kind",
+        "count"
+      ],
+      "optional_attributes": [
+        "pages",
+        "elapsed"
+      ],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "item_skipped": {
+      "family": "collection",
+      "description": "A delta of skipped units, grouped by kind, reason and skip_scope; do not sum overlapping detail and summaries.",
+      "message": "item skipped",
+      "default_severity": "warn",
+      "severity_rules": [
+        {
+          "when": {
+            "anyOf": [
+              {
+                "required": [
+                  "skip_scope"
+                ],
+                "properties": {
+                  "skip_scope": {
+                    "const": "instance"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "reason"
+                ],
+                "properties": {
+                  "reason": {
+                    "const": "not_found"
+                  }
+                }
+              }
+            ]
+          },
+          "severity": "debug"
+        },
+        {
+          "when": {
+            "required": [
+              "reason"
+            ],
+            "properties": {
+              "reason": {
+                "enum": [
+                  "out_of_scope",
+                  "unsupported"
+                ]
+              }
+            }
+          },
+          "severity": "info"
+        }
+      ],
+      "required_attributes": [
+        "kind",
+        "reason",
+        "skip_scope",
+        "count"
+      ],
+      "optional_attributes": [
+        "error",
+        "hint",
+        "phase"
+      ],
+      "scope": "target",
+      "constraints": [
+        {
+          "properties": {
+            "count": {
+              "minimum": 1
+            }
+          }
+        }
+      ],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "request_retried": {
+      "family": "transport",
+      "description": "A retry is scheduled; attempt is the next one-based request attempt.",
+      "message": "request retried",
+      "default_severity": "debug",
+      "severity_rules": [],
+      "required_attributes": [
+        "endpoint",
+        "attempt"
+      ],
+      "optional_attributes": [
+        "attempts",
+        "delay",
+        "reason",
+        "kind"
+      ],
+      "scope": "either",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "api_usage": {
+      "family": "transport",
+      "description": "One aggregate per target/kind/endpoint at collection end; failed counts failed attempts, including attempts later recovered.",
+      "message": "api usage",
+      "default_severity": "debug",
+      "severity_rules": [],
+      "required_attributes": [
+        "kind",
+        "requests"
+      ],
+      "optional_attributes": [
+        "pages",
+        "retries",
+        "failed",
+        "elapsed",
+        "endpoint"
+      ],
+      "scope": "either",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "phase_started": {
+      "family": "collection",
+      "description": "Phase started.",
+      "message": "phase started",
+      "default_severity": "debug",
+      "severity_rules": [],
+      "required_attributes": [
+        "phase"
+      ],
+      "optional_attributes": [],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "phase_finished": {
+      "family": "collection",
+      "description": "Phase finished.",
+      "message": "phase finished",
+      "default_severity": "debug",
+      "severity_rules": [
+        {
+          "when": {
+            "required": [
+              "phase"
+            ],
+            "properties": {
+              "phase": {
+                "const": "discovery"
+              }
+            }
+          },
+          "severity": "info"
+        }
+      ],
+      "required_attributes": [
+        "phase",
+        "elapsed"
+      ],
+      "optional_attributes": [
+        "succeeded",
+        "failed",
+        "skipped"
+      ],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "relations_resolved": {
+      "family": "normalization",
+      "description": "Relations resolved.",
+      "message": "relations resolved",
+      "default_severity": "debug",
+      "severity_rules": [],
+      "required_attributes": [
+        "kind",
+        "count"
+      ],
+      "optional_attributes": [
+        "unresolved"
+      ],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "source_anomaly": {
+      "family": "collection",
+      "description": "Source anomaly.",
+      "message": "source anomaly",
+      "default_severity": "warn",
+      "severity_rules": [],
+      "required_attributes": [
+        "kind"
+      ],
+      "optional_attributes": [
+        "count",
+        "detail",
+        "reason"
+      ],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "secret_redacted": {
+      "family": "security",
+      "description": "Secret redacted.",
+      "message": "secret redacted",
+      "default_severity": "warn",
+      "severity_rules": [],
+      "required_attributes": [],
+      "optional_attributes": [
+        "count",
+        "field_path",
+        "rule"
+      ],
+      "scope": "either",
+      "constraints": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "count"
+              ]
+            },
+            {
+              "required": [
+                "field_path"
+              ]
+            }
+          ]
+        },
+        {
+          "properties": {
+            "count": {
+              "minimum": 1
+            }
+          }
+        }
+      ],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "target_collected": {
+      "family": "collection",
+      "description": "Collection produced an OSIRIS JSON normalized candidate topology; publication is not yet confirmed.",
+      "message": "target collected",
+      "default_severity": "info",
+      "severity_rules": [
+        {
+          "when": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "const": "partial"
+              }
+            }
+          },
+          "severity": "warn"
+        }
+      ],
+      "required_attributes": [
+        "resources",
+        "connections",
+        "groups",
+        "discovered",
+        "outcome",
+        "elapsed"
+      ],
+      "optional_attributes": [
+        "requests",
+        "retries",
+        "input_objects"
+      ],
+      "scope": "target",
+      "constraints": [
+        {
+          "properties": {
+            "outcome": {
+              "enum": [
+                "complete",
+                "partial"
+              ]
+            }
+          }
+        }
+      ],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "target_failed": {
+      "family": "collection",
+      "description": "Target failed.",
+      "message": "target failed",
+      "default_severity": "error",
+      "severity_rules": [],
+      "required_attributes": [
+        "error",
+        "elapsed",
+        "reason"
+      ],
+      "optional_attributes": [
+        "hint"
+      ],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "document_written": {
+      "family": "emission",
+      "description": "OSIRIS JSON document successfully written and closed, or fully written to stdout; counts refer to this OSIRIS JSON document only.",
+      "message": "OSIRIS JSON document written",
+      "default_severity": "info",
+      "severity_rules": [],
+      "required_attributes": [
+        "destination",
+        "bytes",
+        "resources",
+        "connections",
+        "groups"
+      ],
+      "optional_attributes": [
+        "path",
+        "fallback"
+      ],
+      "scope": "document",
+      "constraints": [
+        {
+          "properties": {
+            "destination": {
+              "enum": [
+                "file",
+                "stdout"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "destination"
+            ],
+            "properties": {
+              "destination": {
+                "const": "file"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "path"
+              ]
+            }
+          }
+        }
+      ],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "document_failed": {
+      "family": "emission",
+      "description": "OSIRIS JSON document not written.",
+      "message": "OSIRIS JSON document not written",
+      "default_severity": "error",
+      "severity_rules": [],
+      "required_attributes": [
+        "stage",
+        "reason",
+        "error",
+        "destination"
+      ],
+      "optional_attributes": [
+        "path",
+        "hint"
+      ],
+      "scope": "document",
+      "constraints": [
+        {
+          "properties": {
+            "destination": {
+              "enum": [
+                "file",
+                "stdout"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "destination"
+            ],
+            "properties": {
+              "destination": {
+                "const": "stdout"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "path"
+              ]
+            }
+          }
+        }
+      ],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "source_identified": {
+      "family": "collection",
+      "description": "Safe input provenance; labels and paths are sanitized, not raw commands or payloads.",
+      "message": "source identified",
+      "default_severity": "info",
+      "severity_rules": [],
+      "required_attributes": [
+        "source_type"
+      ],
+      "optional_attributes": [
+        "endpoint",
+        "path"
+      ],
+      "scope": "target",
+      "constraints": [
+        {
+          "if": {
+            "required": [
+              "source_type"
+            ],
+            "properties": {
+              "source_type": {
+                "const": "file"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "path"
+                ]
+              },
+              {
+                "properties": {
+                  "scope": {
+                    "required": [
+                      "source"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "normalization_applied": {
+      "family": "normalization",
+      "description": "Non-obvious source type mapping; optional resource correlation identifies an instance.",
+      "message": "OSIRIS JSON normalization applied",
+      "default_severity": "debug",
+      "severity_rules": [],
+      "required_attributes": [
+        "native_type",
+        "osiris_type"
+      ],
+      "optional_attributes": [
+        "mapping",
+        "count"
+      ],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "identity_selected": {
+      "family": "normalization",
+      "description": "Native-ID or derived-tuple identity strategy without logging the tuple or changing canonical algorithms.",
+      "message": "identity selected",
+      "default_severity": "debug",
+      "severity_rules": [],
+      "required_attributes": [
+        "identity_strategy"
+      ],
+      "optional_attributes": [
+        "kind"
+      ],
+      "scope": "target",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "validation_finished": {
+      "family": "emission",
+      "description": "Summary of an actual canonical validator invocation; no OSIRIS JSON producer-generated V-* codes.",
+      "message": "OSIRIS JSON validation finished",
+      "default_severity": "info",
+      "severity_rules": [
+        {
+          "when": {
+            "required": [
+              "validation_result"
+            ],
+            "properties": {
+              "validation_result": {
+                "const": "failed"
+              }
+            }
+          },
+          "severity": "error"
+        },
+        {
+          "when": {
+            "required": [
+              "warnings"
+            ],
+            "properties": {
+              "warnings": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "severity": "warn"
+        }
+      ],
+      "required_attributes": [
+        "validation_level",
+        "validation_result",
+        "errors",
+        "warnings"
+      ],
+      "optional_attributes": [
+        "field_path"
+      ],
+      "scope": "document",
+      "constraints": [],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    },
+    "log_write_failed": {
+      "family": "emission",
+      "description": "Log sink failure reported only to a healthy sink; never recursively to the failing sink.",
+      "message": "log write failed",
+      "default_severity": "error",
+      "severity_rules": [],
+      "required_attributes": [
+        "destination",
+        "reason",
+        "error"
+      ],
+      "optional_attributes": [
+        "path",
+        "hint"
+      ],
+      "scope": "either",
+      "constraints": [
+        {
+          "properties": {
+            "destination": {
+              "enum": [
+                "file",
+                "stderr"
+              ]
+            },
+            "reason": {
+              "const": "io"
+            }
+          }
+        }
+      ],
+      "introduced": "1.1.0-draft.1",
+      "status": "active"
+    }
+  },
+  "reserved_keys": {
+    "policy": "Only registered attributes MAY be emitted at their declared location. Envelope, scope and generator keys are OSIRIS JSON SDK-owned. An alias is forbidden at the canonical location, not globally in unrelated objects.",
+    "prohibited": {
+      "session_id": "Raw session identifiers can be authentication material, including at DEBUG.",
+      "user": "Login names and account display names are excluded; run correlation does not require them.",
+      "target": "Ambiguous identity alias; use registered descriptive scope attributes.",
+      "name": "Ambiguous top-level identity alias; generator.name remains valid.",
+      "provider": "Singular scope alias; use scope.providers.",
+      "payload": "Raw source payloads are prohibited at every severity."
+    }
+  }
+}
