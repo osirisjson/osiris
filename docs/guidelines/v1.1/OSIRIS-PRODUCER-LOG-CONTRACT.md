@@ -4,16 +4,17 @@
 | Authors   | Tia Zanella [skhell](https://github.com/skhell) |
 | Revision  | 1.1.0-DRAFT.1 |
 | Creation date      | 12 December 2026 |
-| Last revision date | 12 December 2026 |
+| Last revision date | 13 December 2026 |
 | Status    | Draft |
-| Document ID | OSIRIS-ADG-PR-LOG-1.0 |
-| Document URI | [OSIRIS-ADG-PR-LOG-1.0](https://github.com/osirisjson/osiris-producers/tree/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.0/OSIRIS-PRODUCER-LOG-CONTRACT.md) |
+| Document ID | OSIRIS-ADG-PR-LOG-1.1 |
+| Document URI | [OSIRIS-ADG-PR-LOG-1.1](https://github.com/osirisjson/osiris/tree/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md) |
 | Document Name | OSIRIS JSON Architecture Producer Log Contract |
-| Specification ID | OSIRIS-1.0 |
-| Specification URI | [OSIRIS-1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
-| Schema URI | [OSIRIS-1.0](../../../schema/v1.0/osiris.schema.json) |
+| OSIRIS Target Specification | [OSIRIS JSON v1.1](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS Target Core schema | [OSIRIS JSON v1.1](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md), section 11.1.8 |
+| OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | Document License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Repository | [github.com/osirisjson/osiris-producers](https://github.com/osirisjson/osiris-producers) |
+| Repository | [github.com/osirisjson/osiris](https://github.com/osirisjson/osiris) |
 
 # Table of contents<!-- omit in toc -->
 

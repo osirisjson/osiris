@@ -5,11 +5,13 @@
 | Authors | Tia Zanella [@skhell](https://github.com/skhell) |
 | Revision | `1.0.0-DRAFT` |
 | Creation date | 12 December 2026 |
-| Last revision date | 12 December 2026 |
+| Last revision date | 13 December 2026 |
 | Status | Draft |
 | Record ID | `ODR-0002` |
-| Target specification | [OSIRIS JSON v1.1](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md), section 11.1.8 |
+| OSIRIS Target Specification | [OSIRIS JSON v1.1](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS Target Core schema | [OSIRIS JSON v1.1](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md), section 11.1.8 |
+| OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 The log contract remains a draft; this decision does not declare a

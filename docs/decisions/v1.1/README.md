@@ -4,9 +4,11 @@
 |---|---|
 | Author | Tia Zanella ([@skhell](https://github.com/skhell)) |
 | Creation date | 25 November 2026 |
-| Last revision date | 12 December 2026 |
-| Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
-| Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
+| Last revision date | 13 December 2026 |
+| OSIRIS Target Specification | [OSIRIS JSON v1.1](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS Target Core schema | [OSIRIS JSON v1.1](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
+| OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 - [Purpose](#purpose)
