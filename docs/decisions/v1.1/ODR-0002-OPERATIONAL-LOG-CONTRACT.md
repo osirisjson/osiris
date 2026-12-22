@@ -5,18 +5,20 @@
 | Authors | Tia Zanella [@skhell](https://github.com/skhell) |
 | Revision | `1.0.0-DRAFT` |
 | Creation date | 12 December 2026 |
-| Last revision date | 13 December 2026 |
+| Last revision date | 22 December 2026 |
 | Status | Draft |
 | Record ID | `ODR-0002` |
-| OSIRIS Target Specification | [OSIRIS JSON v1.1](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| OSIRIS Target Core schema | [OSIRIS JSON v1.1](../../../schema/v1.1/osiris.schema.json) |
-| OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md), section 11.1.8 |
+| OSIRIS Target Specification | [OSIRIS Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS Target Core schema | [OSIRIS v1.1 schema draft](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS Specification baseline | [OSIRIS Specification v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md#1118-logging-and-telemetry) |
 | OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 The log contract remains a draft; this decision does not declare a
 release or completed OSIRIS JSON SDK implementation.
 See the [decision-record process](README.md).
+
+## Table of Contents<!-- omit in toc -->
 
 - [1. Problem and evidence](#1-problem-and-evidence)
 - [2. Proposed decision and rationale](#2-proposed-decision-and-rationale)
@@ -38,14 +40,14 @@ job runs.
 ## 2. Proposed decision and rationale
 
 - Keep the language-neutral artifacts in the OSIRIS specification
-  repository at [`taxonomy/v1.1/log/`](../../../taxonomy/v1.1/log/).
+  repository under [`taxonomy/v1.1/`](../../../taxonomy/v1.1/README.md#source-files-and-generated-schemas).
   This gives implementations a canonical contract without duplicate
   OSIRIS JSON Producer copies.
-- Use [`log.json`](../../../taxonomy/v1.1/log/log.json)
-  as the maintained vocabulary source. After developing the OSIRIS JSON
-  SDK integration generate [`osiris.log.schema.json`](../../../taxonomy/v1.1/log/osiris.log.schema.json)
-  from it; do not edit the generated schema directly. The OSIRIS JSON
-  Producer [Contract guideline](../../guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md)
+- We use [`log/log.json`](../../../taxonomy/v1.1/log/log.json) as the
+  maintained vocabulary source. The OSIRIS JSON SDK will generate
+  `taxonomy/v1.1/osiris.log.schema.json` from it. We make vocabulary
+  changes in the source file. The OSIRIS JSON Producer
+  [Contract guideline](../../guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md)
   owns normative behavior and OSIRIS JSON SDK/CLI requirements.
 - Introduce log as `1.1.0-draft.1`, aligned with work in progress
   OSIRIS Specification v1.1 development. This is the initial log

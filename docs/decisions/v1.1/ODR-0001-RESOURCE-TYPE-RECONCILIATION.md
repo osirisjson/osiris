@@ -5,12 +5,12 @@
 | Authors | Tia Zanella [@skhell](https://github.com/skhell) |
 | Revision | `1.0.0-DRAFT` |
 | Creation date | 25 November 2026 |
-| Last revision date | 13 December 2026 |
+| Last revision date | 22 December 2026 |
 | Status | Draft |
 | Record ID | `ODR-0001` |
-| OSIRIS Target Specification | [OSIRIS JSON v1.1](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| OSIRIS Target Core schema | [OSIRIS JSON v1.1](../../../schema/v1.1/osiris.schema.json) |
-| OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
+| OSIRIS Target Specification | [OSIRIS Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS Target Core schema | [OSIRIS v1.1 schema draft](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS Specification baseline | [OSIRIS Specification v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
 | OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
@@ -19,6 +19,8 @@
 > the specification, approve a taxonomy release, deprecate an identifier
 > or make an unresolved semantic relationship authoritative.
 > See the [taxonomy decision-record process](README.md).
+
+## Table of Contents<!-- omit in toc -->
 
 - [1. Problem and evidence](#1-problem-and-evidence)
 - [2. Scope and invariants](#2-scope-and-invariants)

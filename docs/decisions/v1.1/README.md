@@ -28,7 +28,7 @@ choices: the problem, the options we considered, our proposed solution
 and its effect on existing documents and implementations.
 
 We develop OSIRIS as an open community project. We welcome proposals and 
-eedback from contributors; the project maintainer reviews and records
+feedback from contributors; the project maintainer reviews and records
 the final decision.
 
 An ODR is useful when we reconcile type names, define relationships or
