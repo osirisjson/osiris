@@ -28,24 +28,23 @@ See the [decision-record process](README.md).
 
 ## 1. Problem and evidence
 
-OSIRIS Specification v1.0 defines log expectations, but OSIRIS JSON
-Producers need a shared operational vocabulary and enforceable record
-structure that make life easy for developers without need to parse every
-time the specification to find or understand the taxonomy. Maintaining
-a separate event definitions in prose, schemas and SDK code would allow
-them to diverge. The contract also needs to distinguish an export
-execution from the individual OSIRIS document snapshots produced during
-job runs.
+The OSIRIS JSON Specification v1.0 describes what producers should log.
+To implement those requirements consistently, we need a shared
+operational log vocabulary and a record structure that tools can
+validate. Maintaining separate event definitions in prose, schemas and
+SDK code would allow them to diverge. The contract also needs to
+distinguish a producer run from the individual OSIRIS JSON snapshots
+it generates.
 
 ## 2. Proposed decision and rationale
 
-- Keep the language-neutral artifacts in the OSIRIS specification
-  repository under [`taxonomy/v1.1/`](../../../taxonomy/v1.1/README.md#source-files-and-generated-schemas).
+- We maintain the language-neutral artifacts in the OSIRIS JSON
+  specification repository under [`lexicon/v1.1/`](../../../lexicon/v1.1/).
   This gives implementations a canonical contract without duplicate
   OSIRIS JSON Producer copies.
-- We use [`log/log.json`](../../../taxonomy/v1.1/log/log.json) as the
+- We use [`log/log.json`](../../../lexicon/v1.1/log/log.json) as the
   maintained vocabulary source. The OSIRIS JSON SDK will generate
-  `taxonomy/v1.1/osiris.log.schema.json` from it. We make vocabulary
+  `lexicon/v1.1/osiris.log.schema.json` from it. We make vocabulary
   changes in the source file. The OSIRIS JSON Producer
   [Contract guideline](../../guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md)
   owns normative behavior and OSIRIS JSON SDK/CLI requirements.
@@ -70,11 +69,11 @@ job runs.
 
 ## 3. Implementation plan
 
-1. Maintain the draft taxonomy, derived schema, examples and
-   [taxonomy changelog](../../../taxonomy/v1.1/CHANGELOG.md)
-   together. Develop the OSIRIS JSON SDK implementation for read the
-   taxonomy and autogenerate `osiris.log.schema.json`; Validate complete
-   record examples and rejection cases alongside the tests.
+1. We maintain the draft operational log vocabulary, derived schema,
+   examples and [OSIRIS Lexicon changelog](../../../lexicon/v1.1/CHANGELOG.md)
+   together. The OSIRIS JSON SDK will read the log vocabulary and
+   generate `osiris.log.schema.json`. We will test that the schema
+   accepts complete record examples and rejects invalid records.
 2. During OSIRIS v1.1 Specification editing, reference the canonical
    log artifacts from the log guidance and preserve the
    distinction between operational records and infrastructure-document

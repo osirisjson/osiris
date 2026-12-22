@@ -16,9 +16,9 @@ documents (excluding links, code examples, and tables), we adhere to:
 
 - [RFC 7994](https://datatracker.ietf.org/doc/html/rfc7994#section-4.3)
 
-See the root [`CHANGELOG.md`](../../../CHANGELOG.md) for OSIRIS
-Specification release history and the [taxonomy changelog](../../../taxonomy/v1.1/CHANGELOG.md)
-for taxonomy and machine-readable contract changes.
+See the root [`CHANGELOG.md`](../../../CHANGELOG.md) for the OSIRIS JSON
+Specification release history and the [OSIRIS Lexicon changelog](../../../lexicon/v1.1/CHANGELOG.md)
+for changes to vocabularies and machine-readable contracts.
 
 ---
 
@@ -26,12 +26,12 @@ for taxonomy and machine-readable contract changes.
 
 ### Added
 
-- [OSIRIS-PRODUCER-LOG-CONTRACT](OSIRIS-PRODUCER-LOG-CONTRACT.md), draft
-  `1.1.0-DRAFT.1`, as v1.1 guidelines.
+- [OSIRIS JSON Producer log contract](OSIRIS-PRODUCER-LOG-CONTRACT.md)
+  version `1.1.0-draft.1` in the v1.1 guidelines.
 - Normative logging requirements for OSIRIS JSON Producers output
   streams, text and JSON formats, severity, lifecycle, sensitive data
-  handling and persistence, with references to the canonical taxonomy
-  and generated record schema.
+  handling and persistence, with references to the canonical log
+  vocabulary and the planned SDK-generated record schema.
 - Run-level correlation using one UUIDv7 `run_id` per export execution,
   independent snapshot timestamps and descriptive scope. Target and
   document identifiers remain deferred to the v1.1 discussion notes.

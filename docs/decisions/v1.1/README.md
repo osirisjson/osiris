@@ -4,7 +4,7 @@
 |---|---|
 | Author | Tia Zanella ([@skhell](https://github.com/skhell)) |
 | Creation date | 25 November 2026 |
-| Last revision date | 13 December 2026 |
+| Last revision date | 22 December 2026 |
 | OSIRIS Target Specification | [OSIRIS JSON v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
 | OSIRIS Target Core schema | [OSIRIS JSON v1.1 draft schema](../../../schema/v1.1/osiris.schema.json) |
 | OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
@@ -48,19 +48,19 @@ type.
 | `specification/v1.1/` | Proposed specification changes |
 | `schema/v1.0/` | Current document-validation baseline |
 | `docs/decisions/v1.1/` | Decisions, rationale and supporting evidence |
-| `taxonomy/v1.1/` | Draft machine-readable taxonomy and property guidance |
+| `lexicon/v1.1/` | Draft OSIRIS Lexicon sources and property guidance |
 | `docs/guidelines/v1.0/` | Practical guidance for producers, consumers and tooling |
 | `docs/guidelines/v1.1/` | Eventually revision proposal for guidelines in v1.1 |
 
 We keep approved definitions consistent across the specification and
-taxonomy. ODRs explain the choices behind those definitions. Category
-folders help us organize the taxonomy; moving a file does not rename a
-type. We generate shared reference material from maintained definitions
-rather than editing duplicate catalogues independently.
+the OSIRIS Lexicon. ODRs explain the choices behind those definitions.
+We use category folders to organize the Lexicon. Moving a file does
+not rename a type. We generate shared reference material from the
+maintained definitions.
 
 ## Compatibility
 
-When we change the taxonomy, we preserve these principles:
+When we change the OSIRIS Lexicon, we preserve these principles:
 
 - We accept unknown types that satisfy the applicable schema pattern.
   Resource and group types require at least two segments; connection

@@ -25,7 +25,7 @@ documents (excluding links, code examples, and tables), we adhere to:
 | OSIRIS JSON Specification | v1.1 (draft) | [`specification/v1.1/CHANGELOG.md`](specification/v1.1/CHANGELOG.md) |
 | OSIRIS JSON Guidelines | v1.0 | [`docs/guidelines/v1.0/CHANGELOG.md`](docs/guidelines/v1.0/CHANGELOG.md) |
 | OSIRIS JSON Guidelines | v1.1 (draft) | [`docs/guidelines/v1.1/CHANGELOG.md`](docs/guidelines/v1.1/CHANGELOG.md) |
-| The OSIRIS Lexicon | v1.1 (draft) | [`taxonomy/v1.1/CHANGELOG.md`](taxonomy/v1.1/CHANGELOG.md) |
+| The OSIRIS Lexicon | v1.1 (draft) | [`lexicon/v1.1/CHANGELOG.md`](lexicon/v1.1/CHANGELOG.md) |
 
 Each component records its own changes, this file lists only the
 project-level summary of each release.

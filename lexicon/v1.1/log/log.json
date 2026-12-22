@@ -5,7 +5,7 @@
     "status": "draft",
     "introduced": "2026-12-12",
     "normative_document": "https://github.com/osirisjson/osiris/blob/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md",
-    "schema_file": "osiris.log.schema.json",
+    "schema_file": "../osiris.log.schema.json",
     "schema_id": "osiris.log.schema.json",
     "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
     "description": "OSIRIS JSON language-neutral draft operational logging vocabulary. Only run-level execution correlation is standardized, this is still not a released OSIRIS JSON SDK capability.",

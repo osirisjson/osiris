@@ -2,21 +2,21 @@
 | Field     | Value |
 | --------- | ----- |
 | Authors   | Tia Zanella [skhell](https://github.com/skhell) |
-| Revision  | 1.1.0-DRAFT.1 |
+| Revision  | `1.1.0-DRAFT.1` |
 | Creation date      | 12 December 2026 |
-| Last revision date | 13 December 2026 |
+| Last revision date | 22 December 2026 |
 | Status    | Draft |
 | Document ID | OSIRIS-ADG-PR-LOG-1.1 |
 | Document URI | [OSIRIS-ADG-PR-LOG-1.1](https://github.com/osirisjson/osiris/tree/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md) |
 | Document Name | OSIRIS JSON Architecture Producer Log Contract |
-| OSIRIS Target Specification | [OSIRIS JSON v1.1](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| OSIRIS Target Core schema | [OSIRIS JSON v1.1](../../../schema/v1.1/osiris.schema.json) |
-| OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md), section 11.1.8 |
+| OSIRIS Target Specification | [OSIRIS Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS Target Core schema | [OSIRIS v1.1 schema draft](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS Specification baseline | [OSIRIS Specification v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md#1118-logging-and-telemetry) |
 | OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | Document License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Repository | [github.com/osirisjson/osiris](https://github.com/osirisjson/osiris) |
 
-# Table of contents<!-- omit in toc -->
+## Table of Contents<!-- omit in toc -->
 
 - [1 Introduction and authority](#1-introduction-and-authority)
   - [1.1 Scope and status](#11-scope-and-status)
@@ -58,7 +58,7 @@
 ## 1.1 Scope and status
 
 This draft defines the operational log contract for first-party
-OSIRIS JSON Producers, its vocabulary and record schema are
+OSIRIS JSON Producers. Its vocabulary and record schema are
 language-neutral.
 It applies to live discovery, static ingestion and mixed sources across
 infrastructure domains. It defines the conformance target for the
@@ -83,24 +83,25 @@ Specification v1.0 section 11.1.8.3.
 | Artifact | Authoritative responsibility |
 |---|---|
 | This document | Behavior, semantics, security, lifecycle, compatibility and conformance obligations |
-| [Log taxonomy](../../../taxonomy/v1.1/log/log.json) | Events, families, messages, attribute types and locations, value registries, severity rules and lifecycle metadata |
-| `osiris.log.schema.json` | Auto-generated derived structural constraints for one record of the declared contract version |
+| [Operational log vocabulary](../../../lexicon/v1.1/log/log.json) | Events, families, messages, attribute types and locations, value registries, severity rules and lifecycle metadata |
+| `lexicon/v1.1/osiris.log.schema.json` | Planned SDK-generated schema for one operational record of the declared contract version |
 | OSIRIS JSON SDK | Will allow OSIRIS JSON Producers to implement these artifacts using Go `log/slog` |
 | CI and OSIRIS JSON SDK conformance suite | Verification of structural and runtime behavior |
 
-These three artifacts form one logical contract with separate ownership.
-The canonical taxonomy and schema live in the `osiris` repository under
-`taxonomy/v1.1/log/`; while the OSIRIS JSON SDK  and CLI
-requirements remain in this guide.
+This guide, the operational log vocabulary and the record schema form
+one logical contract. We maintain the log vocabulary in
+`lexicon/v1.1/log/log.json`. The SDK will generate the schema at the
+[OSIRIS Lexicon root](../../../lexicon/v1.1/).
+The OSIRIS JSON SDK and CLI requirements remain in this guide.
 Repository links identify the intended source locations; these draft
 artifacts are not yet a published log release. OSIRIS JSON Producers
 **MUST NOT** maintain an independently edited copy of the registry.
-Vocabulary changes **MUST** begin in the taxonomy; the schema **MUST**
-be auto-regenerated or mechanically compared as described in section
-11.1. OSIRIS JSON Producers **MUST NOT** maintain independent event
-catalogs or handlers. Exhaustive vocabulary tables are deliberately
-absent from this document. Examples are informative and **MUST** be
-checked against the schema.
+Changes to the log vocabulary **MUST** begin in `log/log.json`. The
+schema **MUST** be regenerated or checked against the vocabulary by
+the tooling described in section 11.1. OSIRIS JSON Producers
+**MUST NOT** maintain independent event catalogs or handlers.
+Exhaustive vocabulary tables are deliberately absent from this document.
+Examples are informative and **MUST** be checked against the schema.
 
 The schema is wholly independent of the core OSIRIS JSON
 `osiris.schema.json`: it neither references nor validates OSIRIS
@@ -122,7 +123,7 @@ draft.
   sections 1.2, 2.3-2.4 and 5.
 - [Producer Guidelines](../../../docs/guidelines/v1.0/OSIRIS-PRODUCER-GUIDELINES.md),
   ingestion, identity, security and validation boundaries.
-- [Validation Levels](h../../../docs/guidelines/v1.0/OSIRIS-VALIDATION-LEVELS.md)
+- [Validation Levels](../v1.0/OSIRIS-VALIDATION-LEVELS.md)
   and [Versioning and Releases](../../../docs/guidelines/v1.0/OSIRIS-VERSIONING-AND-RELEASES.md).
 - [Producer SDK](https://github.com/osirisjson/osiris-producers/tree/main/docs/guidelines/v1.0/OSIRIS-PRODUCER-SDK.md) and [test data policy](https://github.com/osirisjson/osiris-producers/tree/dev/docs/policies/OSIRIS-PRODUCER-TEST-DATA-POLICY.md).
 
@@ -204,13 +205,13 @@ be absent.
 
 ## 2.3 JSON envelope and text rendering
 
-The taxonomy's `record` section defines required and optional envelope
-attributes. All event attributes are flat top-level keys; only the
-registered envelope objects `generator` and `scope` are nested. A key
-**MUST NOT** occur twice in any object, including through inherited
-logger attributes. Unknown, misplaced and prohibited alias keys are
-invalid for an OSIRIS JSON Producers claiming this exact contract
-version.
+The `record` section of the log vocabulary defines required and
+optional envelope attributes. All event attributes are top-level keys.
+Only the registered envelope objects `generator` and `scope` are
+nested. A key **MUST NOT** occur twice in any object, including
+through inherited logger attributes. Unknown, misplaced and prohibited
+alias keys are invalid for an OSIRIS JSON Producer claiming this
+exact contract version.
 
 The OSIRIS JSON SDK  **MUST** render timestamps in UTC with exactly 
 millisecond precision. Duration values retain the names `elapsed` and
@@ -228,7 +229,7 @@ target context **MUST** remain visible. Repeated run envelope fields
 **SHOULD** be limited to run start/end records for readability. JSON
 records **MUST** contain the complete envelope every time.
 
-Messages come from the taxonomy, without interpolated vendor data,
+Messages come from the log vocabulary, without interpolated vendor data,
 product prefixes or remediation. Variable data belongs in attributes;
 remediation belongs in `hint`. OSIRIS JSON Consumers **MUST** key on
 `event`, not parse the human-readable message.
@@ -306,9 +307,9 @@ testing; an individual-record schema cannot verify it.
 resolving the invalid equation between a scalar `scope.provider` and
 `metadata.scope.providers`. The singular alias is prohibited. Run scope
 contains safe aggregate dimensions for the planned execution; target
-scope contains typed identifiers for that work unit. The taxonomy's
-`scope_attributes` defines allowed locations. A target logger **MUST**
-replace the run scope object rather than merge singular target values
+scope contains typed identifiers for that work unit. The log vocabulary
+defines allowed locations in `scope_attributes`. A target logger
+**MUST** replace the run scope object rather than merge target values
 into aggregate run scope. Run context **MUST NOT** retain an arbitrary
 last target's identity.
 
@@ -323,7 +324,8 @@ Scope data is descriptive, not a document uniqueness key.
 Typed target context supports host/site, account/region, subscription,
 project, cluster, system and safe source labels. Optional context
 **MAY** be omitted for privacy; a provider-only scope is valid. The
-taxonomy classifies events as run, target, document or either scope.
+log vocabulary assigns each event a scope class of `run`, `target`,
+`document` or `either`.
 These classes control permitted descriptive fields, not serialized
 identity. Events usable at either scope **MAY** carry one consistent run
 or target context, without mixing aggregate run dimensions with singular
@@ -426,15 +428,15 @@ written document.
 
 ## 4.3 Counters and outcomes
 
-The taxonomy defines units and event-specific meanings. At run end,
-`succeeded`, `partial` and `failed` are mutually exclusive **target**
-outcomes assessed after planned document emission. A complete target
-with all planned documents written succeeds. A partial target with all
-planned documents written is partial. Collection failure or any required
-document failure makes that target failed, counted once. A successful
-empty inventory can produce a valid empty document; zero resources is
-not a failure. A collection-only target succeeds if no documents were
-planned by its existing command policy.
+The log vocabulary defines units and event-specific meanings. At the
+end of a run, `succeeded`, `partial` and `failed` are mutually exclusive
+**target** outcomes assessed after planned document emission.
+A complete target with all planned documents written succeeds. A partial
+target with all planned documents written is partial. Collection failure
+or any required document failure makes that target failed, counted once.
+A successful empty inventory can produce a valid empty document; zero
+resources is not a failure. A collection-only target succeeds if no
+documents were planned by its existing command policy.
 
 For `run_finished`, `succeeded + partial + failed == targets`. For an
 aborted run with a resolved plan, add `unprocessed` to that sum. All
@@ -492,13 +494,13 @@ behavior change.
 
 ## 5.1 Severity selection
 
-The taxonomy owns default severity and ordered conditional rules. The
-first matching rule wins; otherwise the default applies. Conditions are
-JSON Schema predicates on the record. OSIRIS JSON Producers **MUST**
-supply the attributes that make selection deterministic, such as
-fatality, credential verification or skipped-item extent. The generated
-record schema checks the resulting severity; it does not select it at
-runtime.
+The log vocabulary defines the default severity and the order of
+conditional rules. The first matching rule wins. If no rule matches,
+the default applies. Conditions are JSON Schema predicates on the
+record. OSIRIS JSON Producers **MUST** supply the attributes that make
+selection deterministic, such as fatality, credential verification or
+skipped-item extent. The generated record schema checks the resulting
+severity; it does not select it at runtime.
 
 Security policy applies at every level. DEBUG never grants permission to
 emit credentials, raw payloads or unreviewed vendor data. The old DEBUG
@@ -548,11 +550,11 @@ source identification, mapping decisions, identity strategy, actual
 canonical validation results and log sink failure. They extend coverage
 through generic events rather than vendor-specific exceptions. OSIRIS
 JSON Producers **MUST NOT** invent events or arbitrary attributes for
-uncovered situations; propose a taxonomy revision through the
-contribution process.
+uncovered situations. Propose a revision to the log vocabulary through
+the contribution process.
 
-The taxonomy log remains a single file. Attribute entries own their
-schema fragments, structural location, sensitivity, unit, lifecycle and
+We maintain the log vocabulary in a single file. Attribute entries
+define schema fragments, location, sensitivity, unit, lifecycle and
 prohibited aliases. Reusable value registries own enumerations. Event
 entries own required/optional event attributes and conditional
 constraints. Envelope requirements and scope class add to event-specific
@@ -736,8 +738,8 @@ ran, a successful validation event **MUST NOT** be fabricated. Failure
 to start the validator is an operational failure, not a fabricated
 schema result. Detailed canonical diagnostics, including rule IDs,
 original diagnostic severity and native field locations, remain in the
-canonical validator report; that report is not redefined or flattened
-into this taxonomy.
+canonical validator report. The log vocabulary does not redefine or
+flatten that report.
 The OSIRIS JSON SDK reports diagnostic locations as RFC 6901 JSON
 Pointers. They **MUST NOT** be copied into a JSONPath attribute without
 an explicit, correct conversion. Detailed diagnostics retain their
@@ -756,19 +758,17 @@ per-rule detail.
 
 # 9 Versioning and compatibility
 
-The log contract has its own SemVer identity, recorded in taxonomy
-metadata and in every JSON record's `log_contract_version`. The initial
-contract uses `1.1.0-draft.1` to align its introduction with OSIRIS
-Specification v1.1; this does not imply a previous log contract
-v1.0 release. Log contract versions evolve independently thereafter.
-Its canonical artifacts reside in the OSIRIS repository at
-`taxonomy/v1.1/log/`. That directory associates them with the
-OSIRIS Specification v1.1 taxonomy development tree; it does not change
-the independent `log_contract_version` or make them OSIRIS core Schema
-requirements. Document revision spelling is editorial and is not the
-machine version. The OSIRIS JSON document `version`,OSIRIS JSON Producer
-`generator.version`, and SDK/module version are distinct and
-**MUST NOT** substitute for the log version.
+We record the log contract's SemVer version in `metadata.version` in
+the log vocabulary and in each JSON record's `log_contract_version`.
+The initial draft, `1.1.0-draft.1`, accompanies the OSIRIS JSON
+Specification v1.1 draft. There was no v1.0 log contract release.
+
+The source vocabulary and planned schema belong to `lexicon/v1.1/`.
+We version the log contract independently of the OSIRIS JSON core
+schema. The revision in this guide's header identifies the document.
+The OSIRIS JSON document `version`, the producer's `generator.version`
+and the SDK module version **MUST NOT** substitute for the log
+contract version.
 
 After stabilization, compatible optional attributes, new event
 identifiers and additional enum values use MINOR releases, provided
@@ -780,13 +780,13 @@ to clarifications and corrections that do not invalidate conforming
 records. A new event **MAY** have its own required attributes without
 changing requirements of existing events.
 
-Deprecation **MUST** be recorded in the taxonomy with status, version,
-rationale and replacement guidance. Deprecated entries remain usable
-through the current MAJOR, for at least one full MINOR transition cycle;
-removal occurs only in a subsequent MAJOR. None of the original event
-identifiers is deprecated by this refactoring. Prohibited aliases
-describe nonconforming historical spellings, not newly removed stable
-fields.
+The log vocabulary **MUST** record the status, version, rationale and
+replacement guidance for each deprecation. Deprecated entries remain
+usable throughout the current MAJOR for at least one full MINOR
+transition cycle. Removal occurs only in a subsequent MAJOR.
+None of the original event identifiers is deprecated by this
+refactoring. Prohibited aliases describe nonconforming historical
+spellings, not newly removed stable fields.
 
 Strict OSIRIS JSON Producers **MUST** validate against the exact
 artifact version they declare. OSIRIS JSON Consumers **SHOULD** tolerate
@@ -798,17 +798,17 @@ A strict OSIRIS JSON Producers schema from an older version **MUST NOT**
 be used as a forward-compatibility rejection gate. Unsupported MAJOR
 versions **MAY** be rejected explicitly; prerelease compatibility
 **MUST** be declared, not assumed. Versioned artifact bundles **MUST**
-retain the exact taxonomy/schema pair for reproducible validation; the
-directory name alone is insufficient.
+retain the exact log vocabulary and matching schema for reproducible
+validation. The directory name alone is insufficient.
 
 # 10 OSIRIS JSON SDK implementation requirements
 
 The OSIRIS JSON SDK **MUST** keep `log/slog` as the implementation
 foundation and expose one shared log path. Typed event helpers and
-constants **SHOULD** be generated from the taxonomy. Generated SDK code
-is a derived build artifact, never an independently edited registry.
-OSIRIS JSON Producer-specific handlers, copied vocabularies and a new
-log framework are prohibited.
+constants **SHOULD** be generated from the log vocabulary. Generated
+SDK code is a derived build artifact, never an independently edited
+registry. OSIRIS JSON Producer-specific handlers, copied vocabularies
+and a new log framework are prohibited.
 
 The OSIRIS JSON SDK **MUST** centralize envelope creation,
 run/target/document context internally, without serializing additional
@@ -831,14 +831,15 @@ persistence in reviewed changes.
 
 ## 11.1 Mandatory test requirements
 
-Every first-party OSIRIS JSON Producers claiming this contract **MUST**
-pass a shared SDK conformance suite and OSIRIS JSON Producer
-integration tests covering:
+Every first-party OSIRIS JSON Producer claiming this contract **MUST**
+pass a shared SDK conformance suite and OSIRIS JSON Producer integration
+tests covering:
 
-- Taxonomy integrity: all event attributes and registry references exist,
-  scope locations are legal, aliases do not collide with canonical keys
-  at the same location, metadata/lifecycle is complete, and conditional
-  requirements and severity branches are reachable.
+- Log vocabulary integrity checks verify that all event attributes
+  and registry references exist, scope locations are legal, aliases
+  do not collide with canonical keys at the same location, lifecycle
+  and other metadata are complete, and conditional requirements and
+  severity branches are reachable.
 - Draft 2020-12 schema validation with `date-time` format assertions,
   positive examples for every event and conditional branch, and negative
   cases for missing/extra/misplaced attributes, wrong types/enums,
@@ -868,23 +869,23 @@ equality across documents, duplicate keys after decoding, secret absence,
 progress rate or counter arithmetic. These require runtime and stream
 checks. The requirements here define the conformance target.
 
-The [OSIRIS JSON SDK](https://github.com/osirisjson/osiris-sdk)
-repository provides an initial draft standard-library Go development
-tooling at `internal/logcontract` to derive and check the schema from
-the canonical taxonomy. From the OSIRIS JSON SDK repository root run:
+The [OSIRIS JSON SDK](https://github.com/osirisjson/osiris-sdk) will
+derive and check the record schema from the operational log vocabulary.
+The following examples illustrate the proposed CLI workflow from the
+SDK repository root.
 
 ```bash
-osirisjson log -taxonomy ../osiris/taxonomy/v1.1/log/log.json
+osirisjson log -vocabulary ../osiris/lexicon/v1.1/log/log.json
 ```
 
-Pass the actual taxonomy path when using a different worktree layout.
-The command checks structural equality with the sibling schema and exits
-nonzero on drift or malformed JSON, including duplicate keys. Add
-`-write` to regenerate the schema after a taxonomy edit.
+Pass the path to `log/log.json` for your worktree layout. The command
+will resolve `metadata.schema_file` relative to the vocabulary file and
+compare the derived schema with `lexicon/v1.1/osiris.log.schema.json`.
+It will exit with a nonzero status on drift, malformed JSON or duplicate
+keys. Add `-write` to regenerate the schema after a vocabulary edit.
 
 ```bash
-# The osiris.log.schema.json file will be auto-generated
-osirisjson log -write ../osiris/taxonomy/v1.1/log/log.json
+osirisjson log -write -vocabulary ../osiris/lexicon/v1.1/log/log.json
 ```
 
 The command contains no independent event or attribute catalog and is
@@ -913,7 +914,7 @@ filesystem path; its element counts refer to that emission, without a
 unique document identifier:
 
 ```json
-{"timestamp":"2026-12-12T09:30:01.000Z","severity":"info","event":"document_written","message":"document written","log_contract_version":"1.1.0-draft.1","run_id":"01a26470-21c0-7d3e-9f1a-2c4b6d8e0f12","generator":{"name":"osirisjson-producer-example","version":"0.7.0"},"scope":{"providers":["example"],"host":"192.0.2.10"},"purpose":"documentation","destination":"stdout","bytes":4096,"resources":128,"connections":240,"groups":12}
+{"timestamp":"2026-12-12T09:30:01.000Z","severity":"info","event":"document_written","message":"OSIRIS JSON document written","log_contract_version":"1.1.0-draft.1","run_id":"01a26470-21c0-7d3e-9f1a-2c4b6d8e0f12","generator":{"name":"osirisjson-producer-example","version":"0.7.0"},"scope":{"providers":["example"],"host":"192.0.2.10"},"purpose":"documentation","destination":"stdout","bytes":4096,"resources":128,"connections":240,"groups":12}
 ```
 
 Static ingestion **MAY** report progress before its total is known:
