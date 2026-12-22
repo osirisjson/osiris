@@ -5,11 +5,13 @@
 | Author | Tia Zanella ([@skhell](https://github.com/skhell)) |
 | Creation date | 25 November 2026 |
 | Last revision date | 13 December 2026 |
-| OSIRIS Target Specification | [OSIRIS JSON v1.1](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| OSIRIS Target Core schema | [OSIRIS JSON v1.1](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS Target Specification | [OSIRIS JSON v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS Target Core schema | [OSIRIS JSON v1.1 draft schema](../../../schema/v1.1/osiris.schema.json) |
 | OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
-| OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
+| OSIRIS Core schema | [OSIRIS JSON v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+## Table of Contents<!-- omit in toc -->
 
 - [Purpose](#purpose)
 - [Where decisions fit](#where-decisions-fit)
@@ -125,6 +127,7 @@ inheritance. Proposed relationships remain provisional until accepted.
 |---|---|---|
 | [ODR-0001](ODR-0001-RESOURCE-TYPE-RECONCILIATION.md) | Reconcile the 63 resource-type identifiers published in OSIRIS Specification v1.0 Chapter 7 and Appendix C | **Draft** |
 | [ODR-0002](ODR-0002-OPERATIONAL-LOG-CONTRACT.md) | Introduce the operational log contract with v1.1, canonical artifact ownership and run-level correlation | **Draft** |
+| [ODR-0003](ODR-0003-OSIRIS-LEXICON.md) | Adopt The OSIRIS Lexicon and define its scope, authority and relationship to the specification and SDK | **Accepted** |
 
 ## Topics for future decisions
 
