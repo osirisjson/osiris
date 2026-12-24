@@ -1,0 +1,53 @@
+name: OSIRIS JSON Specification and Core Schema or Lexicon proposal
+description: Propose a change to the format, core schema, type definitions, property profiles or related contracts.
+title: "proposal: "
+labels: ["enhancement"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For spelling, shared keys, units or value types, use the
+        [OSIRIS JSON Lexicon naming proposal](https://github.com/osirisjson/osiris/issues/new?template=naming.yml).
+        Use synthetic or RFC compliant documentation data in examples.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected component
+      options:
+        - OSIRIS JSON Specification or core schema
+        - OSIRIS JSON Resource, connection or group definition
+        - OSIRIS JSON Resource property profile
+        - OSIRIS JSON Validation rules or diagnostic codes
+        - OSIRIS JSON Operational log vocabulary or contract
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target version and section or file
+      placeholder: "v1.1 working draft, resource lexicon"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case
+      description: What is difficult to represent today? Which existing definitions did you consider?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and example
+      description: For a type, give its kind and intended use. For a rule, show an example that should pass and one that should fail.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Compatibility
+      description: How would existing documents, producers, consumers or validators be affected?
+    validations:
+      required: true

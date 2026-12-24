@@ -1,0 +1,40 @@
+name: OSIRIS JSON Specification or Core Schema discrepancy
+description: Report a contradiction, incorrect rule or example that conflicts with the specification or core schema.
+title: "fix: "
+labels: ["bug"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic or RFC compliant document data and never write
+        credentials and real infrastructure data or identifying details.
+        If the written rules agree but the validator behaves differently,
+        report the [OSIRIS JSON SDK issue](https://github.com/osirisjson/osiris-sdk/issues).
+  - type: input
+    id: location
+    attributes:
+      label: Version and location
+      description: Include the affected OSIRIS JSON Specification section, schema pointer, example or Lexicon entry.
+      placeholder: "v1.1 working draft, section 6.2.2 and schema/v1.1/osiris.schema.json"
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: What conflicts or fails?
+      description: Identify the two statements or show how a rule affects the document.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected interpretation
+      description: Which outcome would you expect, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal synthetic example (optional)
+      render: json

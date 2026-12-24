@@ -1,0 +1,44 @@
+name: OSIRIS JSON Version compatibility
+description: Report a change in meaning, validity or data representation between OSIRIS JSON versions.
+title: "compatibility: "
+labels: ["bug"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Compare two OSIRIS JSON specification, schema or Lexicon revisions.
+        Use synthetic or RFC compliant documentation data values. For
+        differences between validator implementations,refer to [OSIRIS JSON SDK](https://github.com/osirisjson/osiris-sdk/issues).
+  - type: input
+    id: versions
+    attributes:
+      label: Revisions compared
+      placeholder: "v1.0.0 -> v1.1 working draft"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Affected rule, type or property
+      description: Include a section, path, diagnostic code or JSON Pointer if known.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Earlier and current interpretation
+      description: Show the same input under both revisions. Include the expected result and the result you observed.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on existing data or implementations
+      description: Explain what breaks, changes meaning or would need conversion.
+    validations:
+      required: true
+  - type: textarea
+    id: migration
+    attributes:
+      label: Suggested migration or clarification (optional)

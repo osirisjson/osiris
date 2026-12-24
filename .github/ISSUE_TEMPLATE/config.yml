@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and early ideas
+    url: https://github.com/orgs/osirisjson/discussions
+    about: Discuss a use case or ask how to represent an infrastructure component.
+  - name: OSIRIS JSON SDK
+    url: https://github.com/osirisjson/osiris-sdk/issues
+    about: Report a problem with the validator, CLI or SDK implementation.
+  - name: OSIRIS JSON Producers
+    url: https://github.com/osirisjson/osiris-producers/issues
+    about: Report a problem with a provider integration or exported snapshot.
+  - name: OSIRIS JSON Consumers
+    url: https://github.com/osirisjson/osiris-consumers/issues
+    about: Report a problem reading or rendering an OSIRIS JSON snapshot.

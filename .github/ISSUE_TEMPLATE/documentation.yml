@@ -1,0 +1,30 @@
+name: OSIRIS JSON Documentation or example
+description: Suggest clearer wording, flag a broken link or request a worked example.
+title: "docs: "
+labels: ["documentation"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Small editorial fixes can go straight to a pull request.
+        See [CONTRIBUTING.md](https://github.com/osirisjson/osiris/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: location
+    attributes:
+      label: Page, section or file
+      description: Include the version and a link where possible.
+      placeholder: "examples/v1.0/README.md"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Where did you get stuck?
+      description: Describe the missing information, confusing passage or broken link.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording or synthetic example (optional)

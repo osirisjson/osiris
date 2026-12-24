@@ -1,0 +1,77 @@
+name: OSIRIS JSON Lexicon naming proposal
+description: Propose a type spelling, property name, value type, unit or replacement in the OSIRIS JSON Lexicon.
+title: "lexicon(naming): "
+labels: ["enhancement"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [existing issues](https://github.com/osirisjson/osiris/issues) for the name first.
+        Use synthetic data in all examples. A new resource type that already
+        follows the naming rules belongs in a specification or Lexicon proposal.
+  - type: input
+    id: version
+    attributes:
+      label: Lexicon version or revision
+      placeholder: "v1.1 working draft"
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which convention would change?
+      options:
+        - OSIRIS JSON Resource type spelling (resources.json)
+        - OSIRIS JSON Connection type spelling (connections.json)
+        - OSIRIS JSON Group type spelling (groups.json)
+        - OSIRIS JSON Shared property (properties.json)
+        - OSIRIS JSON Specific Resources property (resources.properties.<category>.json)
+        - Unsure which schema applies
+    validations:
+      required: true
+  - type: input
+    id: affected
+    attributes:
+      label: Affected names and resource category
+      description: Include the current key or type, the proposed spelling and any affected profiles.
+      placeholder: "serial_no -> serial_number on network.switch and compute.server"
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Meaning and rationale
+      description: What does the source report? Which existing definitions did you consider, and where do they fall short?
+    validations:
+      required: true
+  - type: textarea
+    id: convention
+    attributes:
+      label: Proposed convention
+      description: Give the spelling or grammar. For properties, include the JSON type, array items and unit where applicable.
+      placeholder: "Use a string for serial_number so an identifier such as 000123 retains its leading zeros."
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example values and expected results
+      description: Show a type string or properties object. Explain which inputs should pass, be flagged or fail in documented and draft modes.
+      placeholder: |
+        {"serial_number":"000123"} passes both checks.
+        {"serial_no":"000123"} passes the documented check and is flagged in draft mode.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Existing data and compatibility
+      description: How should OSIRIS JSON Producers and OSIRIS JSON Consumers handle earlier spellings, units or value types? Mention any ambiguity or data loss.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting references or checks (optional)
+      description: Link the relevant section or profile. If you ran the OSIRIS JSON SDK, include its version, command and sanitized diagnostics.
