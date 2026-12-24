@@ -1,0 +1,51 @@
+# Check the OSIRIS JSON v1.1 core schema and Lexicon with the OSIRIS JSON SDK.
+name: OSIRIS JSON Schema and Lexicon
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev, 'feature/**']
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: OSIRIS JSON SDK validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out specification
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Check out OSIRIS JSON SDK
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: osirisjson/osiris-sdk
+          ref: 91524932f97d33972f4b9ed045d518099f3e8266
+          path: .osiris-sdk
+          persist-credentials: false
+
+      - name: Set up the OSIRIS JSON SDK toolchain
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
+        with:
+          go-version-file: .osiris-sdk/go.mod
+          cache: false
+
+      # The pinned SDK exposes the Lexicon checker inside its Go module.
+      # Use the public CLI instead once it ships the source-check command.
+      - name: Check schema/v1.1 and lexicon/v1.1
+        working-directory: .osiris-sdk
+        env:
+          GOWORK: 'off'
+          GOPROXY: 'off'
+        run: |
+          cp "$GITHUB_WORKSPACE/.github/scripts/check-schema-lexicon.go" ./check-schema-lexicon.go
+          go run -buildvcs=false ./check-schema-lexicon.go "$GITHUB_WORKSPACE"

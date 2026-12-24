@@ -50,7 +50,7 @@ body:
     attributes:
       label: Proposed convention
       description: Give the spelling or grammar. For properties, include the JSON type, array items and unit where applicable.
-      placeholder: "Use a string for serial_number so an identifier such as 000123 retains its leading zeros."
+      placeholder: "Store serial_number as a string to preserve the prefix and leading zeros in TST0000001."
     validations:
       required: true
   - type: textarea
@@ -59,8 +59,8 @@ body:
       label: Example values and expected results
       description: Show a type string or properties object. Explain which inputs should pass, be flagged or fail in documented and draft modes.
       placeholder: |
-        {"serial_number":"000123"} passes both checks.
-        {"serial_no":"000123"} passes the documented check and is flagged in draft mode.
+        {"serial_number":"TST0000001"} passes both checks.
+        {"serial_no":"TST0000001"} passes the documented check and is flagged in draft mode.
     validations:
       required: true
   - type: textarea
