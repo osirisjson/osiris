@@ -5,19 +5,19 @@
 | Authors | Tia Zanella [@skhell](https://github.com/skhell) |
 | Revision | `1.0.0-DRAFT` |
 | Creation date | 25 November 2026 |
-| Last revision date | 22 December 2026 |
+| Last revision date | 24 December 2026 |
 | Status | Draft |
 | Record ID | `ODR-0001` |
-| OSIRIS Target Specification | [OSIRIS Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| OSIRIS Target Core schema | [OSIRIS v1.1 schema draft](../../../schema/v1.1/osiris.schema.json) |
-| OSIRIS Specification baseline | [OSIRIS Specification v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
-| OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
+| OSIRIS JSON Target Specification | [OSIRIS JSON Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS JSON Target Core schema | [OSIRIS JSON v1.1 schema draft](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS JSON Specification baseline | [OSIRIS JSON Specification v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
+| OSIRIS JSON Core schema | [OSIRIS JSON v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 > **Review notice:** This document records a proposed reconciliation of
-> *published OSIRIS Specification v1.0 claims*. It does not itself amend
-> the specification, approve a taxonomy release, deprecate an identifier
-> or make an unresolved semantic relationship authoritative.
+> *published OSIRIS JSON Specification v1.0 claims*. It does not itself
+> amend the specification, approve a taxonomy release, deprecate an
+> identifier or make an unresolved semantic relationship authoritative.
 > See the [taxonomy decision-record process](README.md).
 
 ## Table of Contents<!-- omit in toc -->
@@ -60,9 +60,9 @@ all be resolved by string matching or namespace-prefix substitution.
 ## 2. Scope and invariants
 
 This record addresses resource-type identifiers published in Chapter 7
-or Appendix C of the original OSIRIS Specification v1.0.
+or Appendix C of the original OSIRIS JSON Specification v1.0.
 The original v1.0 baseline is used for the claim register below.
-It is distinct from the current [OSIRIS Specification v1.1 draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md).
+It is distinct from the current [OSIRIS JSON Specification v1.1 draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md).
 The 63-row register is historical evidence and MUST NOT be replaced with
 the fixes and growing v1.1 type inventory.
 
@@ -84,8 +84,8 @@ The proposed reconciliation preserves the following existing rules:
 - IT and OT are classification facets, not automatic instructions to
   rename existing `ot.*`, `power.*`, `security.*`, or `industrial.*`
   identifiers.
-- This OSIRIS Decision Record **does not** impose new required fields or
-  close the set of accepted resource types.
+- This OSIRIS JSON Decision Record **does not** impose new required
+  fields or close the set of accepted resource types.
 
 **Out of scope:** newly proposed OSIRIS JSON v1.1 types, approval of
 deprecations, provider-specific property profiles, registry file layout,
@@ -111,11 +111,11 @@ incorporation into a next normative release.
 | **D7** | 5 Chapter 7 / `ot.*` pairs. | We prefer Chapter 7 terms for discovery where appropriate, review each possible equivalence individually. | `ot.camera` may be narrower than `security.camera`; `ot.access.controller` and `ot.power` need independent scope checks. Proposed deprecation of the `ot.*` identifiers in v1.1. |
 | **D8** | `building.hvac.*` vs `ot.hvac`. | We treat HVAC equipment and the HVAC controller as related but distinct. | Proposed deprecation of the `ot.*` identifiers in v1.1. |
 | **D9** | `industrial.scada` vs `ot.controller.dcs`. | We treat as related but distinct system classes. | Proposed deprecation of the `ot.*` identifiers in v1.1. |
-| **D10** | 5 OT types appear only in Appendix C. | We preserve the exact published strings of OSIRIS Specification v1.0 as claims and add reviewed definitions. | Proposed deprecation of the `ot.*` identifiers in v1.1. |
+| **D10** | 5 OT types appear only in Appendix C. | We preserve the exact published strings of OSIRIS JSON Specification v1.0 as claims and add reviewed definitions. | Proposed deprecation of the `ot.*` identifiers in v1.1. |
 
 **Proposed OT deprecation:** Because OT, IT and IoT describe domains
 rather than resource kinds, we propose deprecating the existing `ot.*`
-resource-type identifiers in OSIRIS v1.1 in favor of domain-neutral
+resource-type identifiers in OSIRIS JSON v1.1 in favor of domain-neutral
 classifications, subject to individual semantic review. Each affected
 type will have documented migration guidance, including a replacement
 where an equivalent exists or an explicit statement that none exists.
@@ -129,8 +129,8 @@ rather than validation aliases or data transformations.
 
 ## 4. Complete published-claim register
 
-Chapter 7 is the section of the *OSIRIS Specification v1.0* in which a
-type is primarily defined. Appendix C is the original Appendix C
+Chapter 7 is the section of the *OSIRIS JSON Specification v1.0* in
+which a type is primarily defined. Appendix C is the original Appendix C
 subsection. A dash (`-`) means the identifier is not listed there.
 
 **Review** describes the remaining reconciliation work; it is not a
@@ -237,5 +237,5 @@ original v1.0 evidence.
 ## References
 
 - [OSIRIS JSON v1.0 specification](../../../specification/v1.0/OSIRIS-JSON-v1.0.md), especially Chapter 4 section 4.2, Chapter 7, Appendix C and Chapter 12.
-- [OSIRIS v1.0 core JSON Schema](../../../schema/v1.0/osiris.schema.json).
+- [OSIRIS JSON v1.0 core JSON Schema](../../../schema/v1.0/osiris.schema.json).
 - [OSIRIS JSON Decision Records](README.md).

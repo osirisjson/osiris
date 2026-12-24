@@ -4,15 +4,15 @@
 | Authors   | Tia Zanella [skhell](https://github.com/skhell) |
 | Revision  | `1.1.0-DRAFT.1` |
 | Creation date      | 12 December 2026 |
-| Last revision date | 22 December 2026 |
+| Last revision date | 24 December 2026 |
 | Status    | Draft |
 | Document ID | OSIRIS-ADG-PR-LOG-1.1 |
-| Document URI | [OSIRIS-ADG-PR-LOG-1.1](https://github.com/osirisjson/osiris/tree/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md) |
+| Document URI | [OSIRIS-ADG-PR-LOG-1.1](https://github.com/osirisjson/osiris/tree/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md) |
 | Document Name | OSIRIS JSON Architecture Producer Log Contract |
-| OSIRIS Target Specification | [OSIRIS Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| OSIRIS Target Core schema | [OSIRIS v1.1 schema draft](../../../schema/v1.1/osiris.schema.json) |
-| OSIRIS Specification baseline | [OSIRIS Specification v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md#1118-logging-and-telemetry) |
-| OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
+| OSIRIS JSON Target Specification | [OSIRIS JSON Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS JSON Target Core schema | [OSIRIS JSON v1.1 schema draft](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS JSON Specification baseline | [OSIRIS JSON Specification v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md#1118-logging-and-telemetry) |
+| OSIRIS JSON Core schema | [OSIRIS JSON v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | Document License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Repository | [github.com/osirisjson/osiris](https://github.com/osirisjson/osiris) |
 
@@ -71,11 +71,11 @@ explicitly informative sections are normative for this draft. Draft
 status identifies an unreleased contract. Runtime conformance requires
 implementation and verification of these requirements.
 
-The canonical OSIRIS Specification remains authoritative for the
+The canonical OSIRIS JSON Specification remains authoritative for the
 infrastructure interchange format. This contract does not add mandatory
-fields to OSIRIS Specification or redefine its diagnostics.
+fields to OSIRIS JSON Specification or redefine its diagnostics.
 The first-party prohibition on raw payload log is intentionally
-stricter than the optional sanitized-debug exception in OSIRIS
+stricter than the optional sanitized-debug exception in OSIRIS JSON
 Specification v1.0 section 11.1.8.3.
 
 ## 1.2 Artifact ownership
@@ -91,7 +91,7 @@ Specification v1.0 section 11.1.8.3.
 This guide, the operational log vocabulary and the record schema form
 one logical contract. We maintain the log vocabulary in
 `lexicon/v1.1/log/log.json`. The SDK will generate the schema at the
-[OSIRIS Lexicon root](../../../lexicon/v1.1/).
+[OSIRIS JSON Lexicon root](../../../lexicon/v1.1/).
 The OSIRIS JSON SDK and CLI requirements remain in this guide.
 Repository links identify the intended source locations; these draft
 artifacts are not yet a published log release. OSIRIS JSON Producers
@@ -104,7 +104,7 @@ Exhaustive vocabulary tables are deliberately absent from this document.
 Examples are informative and **MUST** be checked against the schema.
 
 The schema is wholly independent of the core OSIRIS JSON
-`osiris.schema.json`: it neither references nor validates OSIRIS
+`osiris.schema.json`: it neither references nor validates OSIRIS JSON
 infrastructure documents. Its relative `$id` resolves against the local
 schema file URI. No public log schema endpoint is established or
 implied. Any software **MUST** load the local file with a base URI and
@@ -115,9 +115,9 @@ resolve its internal references offline.
 The following authoritative sources were reviewed when authoring this
 draft.
 
-- [OSIRIS Specification](../../../specification/v1.0/OSIRIS-JSON-v1.0.md),
+- [OSIRIS JSON Specification](../../../specification/v1.0/OSIRIS-JSON-v1.0.md),
   section 11.1.8 and chapter 13.
-- [OSIRIS Core schema](../../../schema/v1.0/osiris.schema.json),
+- [OSIRIS JSON Core schema](../../../schema/v1.0/osiris.schema.json),
   including extensible metadata and plural scope providers.
 - [Architecture Guidelines](../../../docs/guidelines/v1.0/OSIRIS-ARCHITECTURE.md),
   sections 1.2, 2.3-2.4 and 5.
@@ -142,11 +142,11 @@ complete conformance framework specified in Chapter 11.
 
 ## 2.1 Stream boundary
 
-During an export, `stdout` is reserved for the OSIRIS document when that
-destination is selected. Operational diagnostics **MUST** go through the
-run logger to `stderr`. File output **MUST NOT** contain operational
-logs. This contract does not define multi-document stdout framing;
-existing command restrictions on stdout exports remain in force.
+During an export, `stdout` is reserved for the OSIRIS JSON document when
+that destination is selected. Operational diagnostics **MUST** go
+through the run logger to `stderr`. File output **MUST NOT** contain
+operational logs. This contract does not define multi-document stdout
+framing; existing command restrictions on stdout exports remain in force.
 
 In JSON mode, the entire invocation's `stderr` **MUST** contain only
 UTF-8 JSON Lines: one complete object and one newline per record, no
@@ -242,22 +242,23 @@ Every export execution **MUST** allocate one unique lowercase UUIDv7
 `run_id` under [RFC 9562 section 5.7](https://www.rfc-editor.org/info/rfc9562/#section-5.7)
 and use it in every record. Every document written by that execution
 **MUST** carry the same `metadata.run_id` under this
-**first-party producer contract**. The OSIRIS v1.0 Core schema permits
+**first-party producer contract**. The OSIRIS JSON v1.0 Core schema permits
 extra metadata fields but does not require `run_id` (which is evaluated
-for becoming a required field in OSIRIS v1.1 Core schema) and does not
+for becoming a required field in OSIRIS JSON v1.1 Core schema) and does not
 prescribe UUIDv7. This requirement does not change canonical v1.0
-OSIRIS validity and validation mechanism.
+OSIRIS JSON validity and validation mechanism.
 
 UUIDv7 provides approximate creation-time sorting; clock skew and
 concurrent generation prevent a global causal ordering guarantee.
 Resource identities remain deterministic under the OSIRIS JSON Producer
 Guidelines and **MUST NOT** incorporate run randomness.
 
-The OSIRIS JSON SDK  **MUST** allow execution-ID allocation, wall-clock timestamps
-and monotonic elapsed-time sources to be injected for tests. Tests
-**MUST** use valid fixed UUIDv7 values and controlled execution contexts.
-Document reproducibility tests **MUST** control run metadata as well as
-resource identity; normal production exports have different `run_id`.
+The OSIRIS JSON SDK  **MUST** allow execution-ID allocation, wall-clock
+timestamps and monotonic elapsed-time sources to be injected for tests.
+Tests **MUST** use valid fixed UUIDv7 values and controlled execution
+contexts. Document reproducibility tests **MUST** control run metadata
+as well as resource identity; normal production exports have different
+`run_id`.
 
 ## 3.2 Targets and documents
 
@@ -288,8 +289,8 @@ document key.
 
 This version standardizes run-level correlation only. It defines no
 `target_id` or `document_id` log attribute or document metadata binding.
-Those identifiers remain topics for the OSIRIS v1.1 Specification draft,
-outside this contract's current requirements.
+Those identifiers remain topics for the OSIRIS JSON v1.1 Specification
+draft, outside this contract's current requirements.
 Existing resource identifiers describe topology resources and do not
 identify export jobs.
 
@@ -448,7 +449,8 @@ null before expansion.
 
 `documents_written` and `documents_failed` **SHOULD** be considered as
 optional operational log summaries enrichment defined by this log
-contract, not fields required by OSIRIS core Schema or Specification.
+contract, not fields required by OSIRIS JSON core Schema or
+Specification.
 When present, they count document outcomes separately from targets and
 **MUST** agree with the corresponding unfiltered document events.
 Their absence means no summary was supplied, not that the count is zero.
@@ -522,7 +524,7 @@ Severity filtering still applies.
 > 30 seconds since the last progress record **SHOULD** be reported,
 > whichever comes first. For an unknown total, time interval only
 > **SHOULD** be used. These values are implementation guidance, not
-> OSIRIS Specification requirements or fixed conformance thresholds.
+> OSIRIS JSON Specification requirements or fixed conformance thresholds.
 > Other bounded policies **MAY** be used consistently by the OSIRIS JSON
 > SDK without introducing per OSIRIS JSON Producers conventions.
 
@@ -726,8 +728,8 @@ OSIRIS JSON Producers **MUST NOT** duplicate the reference validation
 rules or invent, reinterpret or assign severity to `V-*` diagnostics.
 
 Under the existing OSIRIS JSON Producers integration boundary based on
-OSIRIS Specification v1.0, canonical validation is invoked through the
-CLI as an external process. This log contract introduces no runtime
+OSIRIS JSON Specification v1.0, canonical validation is invoked through
+the CLI as an external process. This log contract introduces no runtime
 dependency on the validation engine. Record-schema checks validate
 operational logs; they do not establish that an OSIRIS JSON snapshot
 document is valid.

@@ -4,11 +4,11 @@
 |---|---|
 | Author | Tia Zanella ([@skhell](https://github.com/skhell)) |
 | Creation date | 25 November 2026 |
-| Last revision date | 22 December 2026 |
-| OSIRIS Target Specification | [OSIRIS JSON v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| OSIRIS Target Core schema | [OSIRIS JSON v1.1 draft schema](../../../schema/v1.1/osiris.schema.json) |
-| OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
-| OSIRIS Core schema | [OSIRIS JSON v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
+| Last revision date | 24 December 2026 |
+| OSIRIS JSON Target Specification | [OSIRIS JSON v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS JSON Target Core schema | [OSIRIS JSON v1.1 draft schema](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS JSON Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
+| OSIRIS JSON Core schema | [OSIRIS JSON v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## Table of Contents<!-- omit in toc -->
@@ -23,13 +23,13 @@
 
 ## Purpose
 
-We use **OSIRIS Decision Records (ODRs)** to explain significant design
-choices: the problem, the options we considered, our proposed solution
-and its effect on existing documents and implementations.
+We use **OSIRIS JSON Decision Records (ODRs)** to explain significant
+design choices: the problem, the options we considered, our proposed
+solution and its effect on existing documents and implementations.
 
-We develop OSIRIS as an open community project. We welcome proposals and 
-feedback from contributors; the project maintainer reviews and records
-the final decision.
+We develop OSIRIS JSON as an open community project. We welcome
+proposals and feedback from contributors; the project maintainer reviews
+and records the final decision.
 
 An ODR is useful when we reconcile type names, define relationships or
 change a modeling convention. Routine wording fixes and documentation
@@ -48,19 +48,19 @@ type.
 | `specification/v1.1/` | Proposed specification changes |
 | `schema/v1.0/` | Current document-validation baseline |
 | `docs/decisions/v1.1/` | Decisions, rationale and supporting evidence |
-| `lexicon/v1.1/` | Draft OSIRIS Lexicon sources and property guidance |
+| `lexicon/v1.1/` | Draft OSIRIS JSON Lexicon sources and property guidance |
 | `docs/guidelines/v1.0/` | Practical guidance for producers, consumers and tooling |
 | `docs/guidelines/v1.1/` | Eventually revision proposal for guidelines in v1.1 |
 
 We keep approved definitions consistent across the specification and
-the OSIRIS Lexicon. ODRs explain the choices behind those definitions.
+the OSIRIS JSON Lexicon. ODRs explain the choices behind those definitions.
 We use category folders to organize the Lexicon. Moving a file does
 not rename a type. We generate shared reference material from the
 maintained definitions.
 
 ## Compatibility
 
-When we change the OSIRIS Lexicon, we preserve these principles:
+When we change the OSIRIS JSON Lexicon, we preserve these principles:
 
 - We accept unknown types that satisfy the applicable schema pattern.
   Resource and group types require at least two segments; connection
@@ -125,9 +125,9 @@ inheritance. Proposed relationships remain provisional until accepted.
 
 | ID | Subject | Status |
 |---|---|---|
-| [ODR-0001](ODR-0001-RESOURCE-TYPE-RECONCILIATION.md) | Reconcile the 63 resource-type identifiers published in OSIRIS Specification v1.0 Chapter 7 and Appendix C | **Draft** |
+| [ODR-0001](ODR-0001-RESOURCE-TYPE-RECONCILIATION.md) | Reconcile the 63 resource-type identifiers published in OSIRIS JSON Specification v1.0 Chapter 7 and Appendix C | **Draft** |
 | [ODR-0002](ODR-0002-OPERATIONAL-LOG-CONTRACT.md) | Introduce the operational log contract with v1.1, canonical artifact ownership and run-level correlation | **Draft** |
-| [ODR-0003](ODR-0003-OSIRIS-LEXICON.md) | Adopt The OSIRIS Lexicon and define its scope, authority and relationship to the specification and SDK | **Accepted** |
+| [ODR-0003](ODR-0003-OSIRIS-JSON-LEXICON.md) | Adopt The OSIRIS JSON Lexicon and define its scope, authority and relationship to the specification and SDK | **Accepted** |
 
 ## Topics for future decisions
 

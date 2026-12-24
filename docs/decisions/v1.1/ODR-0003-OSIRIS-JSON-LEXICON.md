@@ -1,19 +1,20 @@
-# ODR-0003 The OSIRIS Lexicon<!-- omit in toc -->
+# ODR-0003 The OSIRIS JSON Lexicon<!-- omit in toc -->
 
 | Field | Value |
 |---|---|
+| Authors | Tia Zanella [@skhell](https://github.com/skhell) |
 | Revision | `1.0.0` |
 | Creation date | 22 December 2026 |
-| Last revision date | 22 December 2026 |
+| Last revision date | 24 December 2026 |
 | Status | Accepted |
 | Record ID | `ODR-0003` |
-| OSIRIS Target Specification | [OSIRIS JSON v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| OSIRIS Target Core schema | [OSIRIS JSON v1.1 draft schema](../../../schema/v1.1/osiris.schema.json) |
-| OSIRIS Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
-| OSIRIS Core schema | [OSIRIS JSON v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
+| OSIRIS JSON Target Specification | [OSIRIS JSON v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS JSON Target Core schema | [OSIRIS JSON v1.1 draft schema](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS JSON Specification baseline | [OSIRIS JSON v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md) |
+| OSIRIS JSON Core schema | [OSIRIS JSON v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-We adopt **The OSIRIS Lexicon** as the collective name for the shared
+We adopt **The OSIRIS JSON Lexicon** as the collective name for the shared
 vocabularies, taxonomies, naming conventions, property profiles and
 registries maintained by the OSIRIS JSON community.
 
@@ -45,21 +46,21 @@ SDK tooling already recognizes.
 
 ## 2. Decision and scope
 
-**The OSIRIS Lexicon** is the versioned collection of terms, definitions,
-naming conventions and property profiles used to describe infrastructure
-in OSIRIS JSON. It also hosts the vocabularies of associated contracts
-for producer logging and validation diagnostics.
+**The OSIRIS JSON Lexicon** is the versioned collection of terms,
+definitions, naming conventions and property profiles used to describe
+infrastructure in OSIRIS JSON. It also hosts the vocabularies of
+associated contracts for producer logging and validation diagnostics.
 
-We use **The OSIRIS Lexicon for OSIRIS JSON v1.1** as the reference
-title. We use **the OSIRIS Lexicon** in context and **taxonomy** for
-classification.
+We use **The OSIRIS JSON Lexicon for OSIRIS JSON v1.1** as the reference
+title. We use **the OSIRIS JSON Lexicon** in context and **taxonomy**
+for classification.
 
 | Component | What it describes | Where the rules come from |
 |---|---|---|
 | Resource taxonomy | Standard resource types and their meanings | [Chapter 7](../../../specification/v1.1/OSIRIS-JSON-v1.1.md#7-resource-type-taxonomy) |
 | Connection and group vocabularies | Relationships and collections | [Section 5.2](../../../specification/v1.1/OSIRIS-JSON-v1.1.md#52-connection-types) and [Section 6.2](../../../specification/v1.1/OSIRIS-JSON-v1.1.md#62-group-types) |
 | Naming conventions and property profiles | Type spelling, common keys, value shapes and units | The specification and core schema define requirements. Profiles provide guidance. |
-| Operational log vocabulary | OSIRIS JSON Producer events, attributes and severity | The [OSIRIS JSON Producer log contract](../../guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md) governs log records and has its own version. |
+| Operational log vocabulary | OSIRIS JSON Producer events, attributes and severity | The [OSIRIS JSON Producer log contract](../../guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md) governs log records and has its own version. |
 | Validation code registry | Diagnostic identifiers and their rule references | [Chapter 9](../../../specification/v1.1/OSIRIS-JSON-v1.1.md#9-validation) defines document checks. The registry identifies SDK assignments separately. |
 
 A registry indexes definitions for lookup. Hosting a registry or
@@ -69,17 +70,17 @@ OSIRIS JSON snapshot documents.
 
 ## 3. Specification and validation
 
-We introduce The OSIRIS Lexicon in the OSIRIS JSON Specification v1.1.
-We **MAY** reorganize the existing resource type taxonomy and related
-sections as the OSIRIS JSON Specification v1.1 evolves.
+We introduce The OSIRIS JSON Lexicon in the OSIRIS JSON Specification
+v1.1. We **MAY** reorganize the existing resource type taxonomy and
+related sections as the OSIRIS JSON Specification v1.1 evolves.
 
 > [!NOTE]
-> The absence of a type or property from the OSIRIS Lexicon **MUST NOT**
-> by itself make an OSIRIS JSON document non-conformant. OSIRIS JSON
-> Consumers **MUST NOT** require access to a remote Lexicon service to
-> process a document. OSIRIS JSON Consumers **MAY** use the Lexicon for
-> type recognition and property profile checks during Level 3 domain
-> validation.
+> The absence of a type or property from the OSIRIS JSON Lexicon
+> **MUST NOT** by itself make an OSIRIS JSON document non-conformant.
+> OSIRIS JSON Consumers **MUST NOT** require access to a remote Lexicon
+> service to process a document. OSIRIS JSON Consumers **MAY** use the
+> Lexicon for type recognition and property profile checks during Level
+> 3 domain validation.
 
 Level 1 structural checks and Level 2 semantic checks still apply as
 specified. For example, an unrecognized type can satisfy the type
@@ -110,12 +111,12 @@ to rewrite it.
 ## 5. Repository and SDK migration
 
 We move the v1.1 sources from `taxonomy/v1.1/` to `lexicon/v1.1/` at the
-same depth. We keep the relative OSIRIS Core Schema path to `../../schema/v1.1/osiris.schema.json`.
+same depth. We keep the relative OSIRIS JSON Core Schema path to `../../schema/v1.1/osiris.schema.json`.
 We update active links, examples and module descriptions and preserve
 the v1.0 baseline and the historical rationale in earlier decisions.
 
 We keep the existing contract identifiers and the planned schema
-filenames that will be generated by the [OSIRIS SDK](https://github.com/osirisjson/osiris-sdk)
+filenames that will be generated by the [OSIRIS JSON SDK](https://github.com/osirisjson/osiris-sdk)
 `osiris.taxonomy.schema.json`, `osiris.properties.schema.json` and
 `osiris.log.schema.json`. The last validates an individual operational
 record as proposed in [ODR-0002](ODR-0002-OPERATIONAL-LOG-CONTRACT.md).
@@ -123,18 +124,18 @@ We reserve `osiris.lexicon.schema.json` for a future collection manifest
 if needed. This decision introduces no manifest or new generation format.
 
 We maintain definitions in subdirectories and reserve root JSON files
-for outputs generated by the OSIRIS SDK. We leave the `registry.json`
+for outputs generated by the OSIRIS JSON SDK. We leave the `registry.json`
 prototype and the `resources.json`, `connections.json` and `groups.json`
-placeholders out of the release until the OSIRIS SDK can generate them
-from reviewed sources.
+placeholders out of the release until the OSIRIS JSON SDK can generate
+them from reviewed sources.
 
-We rename the draft OSIRIS SDK command `osirisjson taxonomy check` to
-`osirisjson lexicon check` for offline source checks. We keep existing
-`T-*` authoring diagnostics distinct from `V-*` document diagnostic
-codes. The current checker reads `resources/<family>/*.json`,
+We rename the draft OSIRIS JSON SDK command `osirisjson taxonomy check`
+to `osirisjson lexicon check` for offline source checks. We keep
+existing `T-*` authoring diagnostics distinct from `V-*` document
+diagnostic codes. The current checker reads `resources/<family>/*.json`,
 `naming/*.json` and `log/log.json`. We **MUST** document this scope in
-OSIRIS SDK CLI help. We check `validate/validate.json` and generated
-outputs separately until the OSIRIS SDK supports them.
+OSIRIS JSON SDK CLI help. We check `validate/validate.json` and
+generated outputs separately until the OSIRIS JSON SDK supports them.
 
 For the proposed log command, we change `-taxonomy` to `-vocabulary`
 because the argument identifies the single file `log/log.json`.

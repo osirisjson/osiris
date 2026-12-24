@@ -5,13 +5,13 @@
 | Authors | Tia Zanella [@skhell](https://github.com/skhell) |
 | Revision | `1.0.0-DRAFT` |
 | Creation date | 12 December 2026 |
-| Last revision date | 22 December 2026 |
+| Last revision date | 24 December 2026 |
 | Status | Draft |
 | Record ID | `ODR-0002` |
-| OSIRIS Target Specification | [OSIRIS Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
-| OSIRIS Target Core schema | [OSIRIS v1.1 schema draft](../../../schema/v1.1/osiris.schema.json) |
-| OSIRIS Specification baseline | [OSIRIS Specification v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md#1118-logging-and-telemetry) |
-| OSIRIS Core schema | [OSIRIS v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
+| OSIRIS JSON Target Specification | [OSIRIS JSON Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
+| OSIRIS JSON Target Core schema | [OSIRIS JSON v1.1 schema draft](../../../schema/v1.1/osiris.schema.json) |
+| OSIRIS JSON Specification baseline | [OSIRIS JSON Specification v1.0](../../../specification/v1.0/OSIRIS-JSON-v1.0.md#1118-logging-and-telemetry) |
+| OSIRIS JSON Core schema | [OSIRIS JSON v1.0 schema](../../../schema/v1.0/osiris.schema.json) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 The log contract remains a draft; this decision does not declare a
@@ -46,10 +46,10 @@ it generates.
   maintained vocabulary source. The OSIRIS JSON SDK will generate
   `lexicon/v1.1/osiris.log.schema.json` from it. We make vocabulary
   changes in the source file. The OSIRIS JSON Producer
-  [Contract guideline](../../guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md)
+  [Contract guideline](../../guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md)
   owns normative behavior and OSIRIS JSON SDK/CLI requirements.
 - Introduce log as `1.1.0-draft.1`, aligned with work in progress
-  OSIRIS Specification v1.1 development. This is the initial log
+  OSIRIS JSON Specification v1.1 development. This is the initial log
   contract, without an implied earlier v1.0 release. Later log
   versions evolve independently; `log_contract_version`, OSIRIS JSON
   document snapshot `version` and software versions remain separate
@@ -70,15 +70,15 @@ it generates.
 ## 3. Implementation plan
 
 1. We maintain the draft operational log vocabulary, derived schema,
-   examples and [OSIRIS Lexicon changelog](../../../lexicon/v1.1/CHANGELOG.md)
+   examples and [OSIRIS JSON Lexicon changelog](../../../lexicon/v1.1/CHANGELOG.md)
    together. The OSIRIS JSON SDK will read the log vocabulary and
    generate `osiris.log.schema.json`. We will test that the schema
    accepts complete record examples and rejects invalid records.
-2. During OSIRIS v1.1 Specification editing, reference the canonical
-   log artifacts from the log guidance and preserve the
+2. During OSIRIS JSON v1.1 Specification editing, reference the
+   canonical log artifacts from the log guidance and preserve the
    distinction between operational records and infrastructure-document
-   validation. This record does not itself amend the OSIRIS
-   Specification or OSIRIS core Schema.
+   validation. This record does not itself amend the OSIRIS JSON
+   Specification or OSIRIS JSON core Schema.
 3. Implement the contract in the OSIRIS JSON SDK repository, then
    upgrade OSIRIS JSON Producers and enforce the documented runtime
    conformance requirements.
@@ -86,21 +86,21 @@ it generates.
 ## 4. Compatibility and deferred work
 
 The log schema `osiris.log.schema.json` validates operational records
-independently of the OSIRIS core schema `osiris.schema.json`. This
+independently of the OSIRIS JSON core schema `osiris.schema.json`. This
 decision imposes no new required fields on current OSIRIS JSON document
-snapshots that follow OSIRIS v1.0 Specification and changes no existing
-CLI behavior. OSIRIS JSON Producers claiming the log contract follow
-its run-correlation requirements.
+snapshots that follow OSIRIS JSON v1.0 Specification and changes no
+existing CLI behavior. OSIRIS JSON Producers claiming the log contract
+follow its run-correlation requirements.
 Validation diagnostics remain owned by the OSIRIS JSON SDK; the log
 contract does not redefine `V-*` codes.
 
 ## 5. Notes 
 `target_id`, `document_id` fields and their metadata bindings will be
-explored during authoring of OSIRIS Specification v1.1 and OSIRIS JSON
-Producers tests.
+explored during authoring of OSIRIS JSON Specification v1.1 and OSIRIS
+JSON Producers tests.
 Additional components will be explored such as tamper-evident auditor
 evidence, including detached signatures, OpenPGP/GPG and other portable
 approaches. A UUID does not represent an integrity proof. No signing
 format, cryptographic dependency or method is selected by this decision;
-portable, vendor-neutral OSIRIS document snapshots remain the objective
-and main goal of the project and direction.
+portable, vendor-neutral OSIRIS JSON document snapshots remain the
+objective and main goal of the project and direction.
