@@ -25,7 +25,7 @@ documents (excluding links, code examples, and tables), we adhere to:
 | OSIRIS JSON Specification | v1.1 (draft) | [`specification/v1.1/CHANGELOG.md`](specification/v1.1/CHANGELOG.md) |
 | OSIRIS JSON Guidelines | v1.0 | [`docs/guidelines/v1.0/CHANGELOG.md`](docs/guidelines/v1.0/CHANGELOG.md) |
 | OSIRIS JSON Guidelines | v1.1 (draft) | [`docs/guidelines/v1.1/CHANGELOG.md`](docs/guidelines/v1.1/CHANGELOG.md) |
-| The OSIRIS Lexicon | v1.1 (draft) | [`lexicon/v1.1/CHANGELOG.md`](lexicon/v1.1/CHANGELOG.md) |
+| The OSIRIS JSON Lexicon | v1.1 (draft) | [`lexicon/v1.1/CHANGELOG.md`](lexicon/v1.1/CHANGELOG.md) |
 
 Each component records its own changes, this file lists only the
 project-level summary of each release.
@@ -35,21 +35,24 @@ project-level summary of each release.
 ## [Unreleased]
 
 Development of OSIRIS JSON Specification v1.1 with its core schema and
-The OSIRIS Lexicon.
+The OSIRIS JSON Lexicon.
 
 ### Added
 
 - OSIRIS JSON Specification v1.1 working draft, based on OSIRIS JSON
   Specification v1.0.0
 - OSIRIS JSON v1.1 draft core schema, based on the v1.0 core schema
-- [OSIRIS Decision Records](docs/decisions/v1.1/README.md) for v1.1:
+- [OSIRIS JSON Decision Records](docs/decisions/v1.1/README.md) for v1.1
   resource type reconciliation (ODR-0001), the operational log
-  contract (ODR-0002) and the adoption of The OSIRIS Lexicon (ODR-0003)
+  contract (ODR-0002) and the adoption of The OSIRIS JSON Lexicon
+  (ODR-0003)
 - OSIRIS JSON Producer log contract `1.1.0-draft.1` and its
   machine-readable operational log vocabulary
 
 ### Changed
 
+- Standardized the project name from “OSIRIS” to “OSIRIS JSON” in the
+  v1.1 documentation, including the Decision Records and guidelines.
 - README with a specification overview and a Cisco ACI example
 - Maintainers page and contribution channels, with questions and
   feedback routed to GitHub Discussions
