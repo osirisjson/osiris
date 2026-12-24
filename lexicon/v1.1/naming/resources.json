@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://osirisjson.org/lexicon/v1.1/naming/resources.json",
+  "title": "OSIRIS JSON v1.1 Resource Type Naming Conventions",
+  "description": "Defines naming conventions for OSIRIS JSON resource types. Resource types follow a hierarchical structure of at least two dot-separated lowercase alphanumeric segments, beginning with the resource family.",
+  "$comment": "Validate the resource's type string. Prefer a singular resource name, such as network.router. Add a segment for a more specific type, such as network.router.port.",
+  "type": "string",
+  "pattern": "^[a-z0-9]+(?:\\.[a-z0-9]+)+$",
+  "examples": [
+    "network.router",
+    "network.router.port",
+    "network.vpc"
+  ]
+}

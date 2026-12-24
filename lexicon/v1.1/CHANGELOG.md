@@ -1,8 +1,8 @@
 # Changelog
 
-We record notable changes to the OSIRIS Lexicon for OSIRIS JSON v1.1
-here, including taxonomies, vocabularies, registry schemas, generated
-artifacts and the operational log contract.
+We record notable changes to the OSIRIS JSON Lexicon for OSIRIS JSON
+v1.1 here, including taxonomies, vocabularies, registry schemas,
+generated artifacts and the operational log contract.
 
 The format follows:
 
@@ -25,6 +25,20 @@ Specification release history.
 
 ### Added
 
+- Draft [naming conventions](naming/README.md) for OSIRIS JSON v1.1
+  using JSON Schema Draft 2020-12.
+- Naming schemas for [resource](naming/resources.json),
+  [connection](naming/connections.json) and [group](naming/groups.json)
+  types.
+- [Shared property definitions](naming/properties.json) covering key
+  spelling, value types, measurement units and recursive checks for
+  nested objects and arrays.
+- [Specific Network property definitions](naming/resources.properties.network.json)
+  that reuse the shared conventions through JSON Schema references.
+- Separate checks for documented and proposed conventions so reviewers
+  can evaluate new properties, alternative spellings and value types.
+- Contributor guidance for naming proposals, property coverage and
+  offline validation using the OSIRIS JSON SDK.
 - Draft operational log vocabulary for contract `1.1.0-draft.1` in
   [`log/log.json`](log/log.json).
 - Log: canonical event families, attribute definitions, value
@@ -40,13 +54,13 @@ Specification release history.
   predicates; raw session identifiers and arbitrary vendor payloads are
   prohibited.
 - Log: deferred target/document identifiers and their metadata
-  bindings to OSIRIS Specification v1.1 proposals. Scope describes
+  bindings to OSIRIS JSON Specification v1.1 proposals. Scope describes
   coverage, not unique document identity.
 - Document outcome totals are optional operational summaries. They add
   no fields to the OSIRIS JSON core schema. The proposal to require
   `run_id` in v1.1 snapshot metadata remains under review.
 
 The operational log contract remains unreleased. The OSIRIS JSON SDK
-will generate `osiris.log.schema.json` at the OSIRIS Lexicon root
+will generate `osiris.log.schema.json` at the OSIRIS JSON Lexicon root
 (`lexicon/v1.1/`). SDK implementation, runtime conformance testing and
 adoption by OSIRIS JSON Producers remain pending.

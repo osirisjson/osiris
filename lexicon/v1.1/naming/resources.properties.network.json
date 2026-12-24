@@ -1,0 +1,1625 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://osirisjson.org/lexicon/v1.1/naming/resources.properties.network.json",
+  "title": "OSIRIS JSON v1.1 Network Resource Property Naming Conventions",
+  "description": "Checks optional properties of network resources. The resource profile determines which properties apply and how to interpret them.",
+  "$comment": "All keys are optional. The four entries in properties apply only when those keys are present. They select the documented single values for keys that also accept arrays in draft mode. Both modes apply #/$defs/network, which inherits the shared rules from properties.json. Use #/$defs/proposals to check a draft profile.",
+  "$ref": "#/$defs/network",
+  "type": "object",
+  "properties": {
+    "management_ip": { "$ref": "#/$defs/management/$defs/management_ip" },
+    "ip_address": { "$ref": "#/$defs/addressing/$defs/ip_address" },
+    "subnet_id": { "$ref": "#/$defs/subnets/$defs/subnet_id" },
+    "vlan_id": { "$ref": "#/$defs/vlans/$defs/vlan_id" }
+  },
+  "$defs": {
+    "management": {
+      "$defs": {
+        "management_ip": {
+          "$comment": "Use this key for a single management address. An address used for regular traffic may serve a different role.",
+          "description": "IP address used to administer a resource.",
+          "type": "string",
+          "examples": ["192.0.2.52"]
+        },
+        "management_ips": {
+          "$comment": "Array order does not identify a primary address.",
+          "description": "List of IP addresses used to administer a resource.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["192.0.2.1", "192.0.2.2"]]
+        },
+        "draftManagementIp": {
+          "$comment": "The draft also accepts an array under the singular key. Use primary_management_ip only when the source designates a specific primary address.",
+          "description": "One management IP address or a list of management IP addresses.",
+          "anyOf": [
+            { "$ref": "#/$defs/management/$defs/management_ip" },
+            { "$ref": "#/$defs/addressList" }
+          ],
+          "examples": [["192.0.2.10", "2001:db8::10"]]
+        },
+        "primary_management_ip": {
+          "$comment": "Use the source designation. Do not infer the primary address from list order.",
+          "description": "Management address explicitly designated as primary.",
+          "$ref": "#/$defs/address",
+          "examples": ["192.0.2.10"]
+        }
+      }
+    },
+    "addressing": {
+      "$defs": {
+        "ip_address": {
+          "$comment": "Keep the prefix when the source includes it and the profile supports it. Use subnet_mask for a separately reported mask.",
+          "description": "IPv4 or IPv6 address assigned to a resource, with a prefix length where the profile allows it.",
+          "type": "string",
+          "examples": ["192.0.2.1", "2001:db8::1", "198.51.100.2/30"]
+        },
+        "ip_addresses": {
+          "$comment": "Preserve the representation defined by the resource profile. For example, an interface can use a list and a gateway port can group addresses under private_ip and public_ip.",
+          "description": "Assigned IP addresses, listed individually or grouped by role.",
+          "type": ["array", "object"],
+          "items": { "type": "string" },
+          "examples": [["192.0.2.10"], {"public_ip": "203.0.113.10"}]
+        },
+        "draftIpAddress": {
+          "$comment": "For a list, keep the array even for a single entry. Use primary_ip_address only when the source explicitly selects one.",
+          "description": "One assigned IP address or a list of addresses without prefix lengths.",
+          "anyOf": [
+            { "$ref": "#/$defs/addressing/$defs/ip_address" },
+            { "$ref": "#/$defs/addressList" }
+          ],
+          "examples": [["192.0.2.1", "2001:db8::1"]]
+        },
+        "primary_ip_address": {
+          "$comment": "Follow the profile when reporting a prefix. A firewall port may include it in the address, while a router port may report subnet_mask separately.",
+          "description": "Address explicitly designated as primary. The type profile specifies whether it can include a prefix length.",
+          "type": "string",
+          "examples": ["192.0.2.1", "198.51.100.2/30"]
+        },
+        "private_ip": {
+          "$comment": "Preserve the address role reported by the source. Keep private and public addresses separate.",
+          "description": "One or more IP addresses assigned on the private side of a resource.",
+          "type": ["string", "array"],
+          "items": { "type": "string" },
+          "examples": ["192.0.2.45", ["192.0.2.45", "2001:db8::45"]]
+        },
+        "private_ip_address": {
+          "$comment": "Keep the address role supplied by the source. An endpoint may have one address or several.",
+          "description": "Proposed spelling for private_ip. The resource profile determines whether it holds one address or an array.",
+          "$ref": "#/$defs/addressOrList",
+          "examples": ["192.0.2.45", ["192.0.2.45", "2001:db8::45"]]
+        },
+        "public_ip": {
+          "$comment": "Use the address supplied by the source. A separately managed allocation can have its own network.ip resource.",
+          "description": "IP address assigned on the public side of a resource.",
+          "type": "string",
+          "examples": ["203.0.113.10"]
+        },
+        "public_ip_address": {
+          "$comment": "A client can report one public address. A NAT service can report a list.",
+          "description": "Proposed spelling for public_ip. The resource profile determines whether it holds one address or an array.",
+          "$ref": "#/$defs/addressOrList",
+          "examples": ["203.0.113.10", ["203.0.113.10"]]
+        }
+      }
+    },
+    "subnets": {
+      "$defs": {
+        "subnet_id": {
+          "$comment": "Use the identifier to refer to the subnet. Report its address range in cidr on the subnet itself.",
+          "description": "Identifier of the subnet associated with the resource.",
+          "type": "string",
+          "examples": ["example::TEST-SUBNET-01"]
+        },
+        "draftSubnetId": {
+          "$comment": "A resource can belong to several subnets. Keep each identifier separate and use cidr for network prefixes.",
+          "description": "Identifier of one associated subnet or a list of subnet identifiers.",
+          "anyOf": [
+            { "$ref": "#/$defs/subnets/$defs/subnet_id" },
+            {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          ],
+          "examples": [["example::TEST-SUBNET-01"]]
+        },
+        "subnet": {
+          "$comment": "Use subnet_id when the source supplies a reference to a subnet resource.",
+          "description": "IP network prefix associated with the resource.",
+          "type": "string",
+          "examples": ["192.0.2.0/24"]
+        },
+        "subnet_mask": {
+          "$comment": "Pair the mask with its address. Use the representation specified by the profile.",
+          "description": "Subnet mask or prefix length associated with an IP address.",
+          "type": "string",
+          "examples": ["/24"]
+        },
+        "cidr": {
+          "$comment": "Include the prefix length. A virtual network can span multiple address blocks.",
+          "description": "One or more IP network prefixes in CIDR notation.",
+          "type": ["string", "array"],
+          "items": { "type": "string" },
+          "examples": ["192.0.2.0/24", ["192.0.2.0/24", "2001:db8::/64"]]
+        }
+      }
+    },
+    "vlans": {
+      "$defs": {
+        "vlan_id": {
+          "$comment": "Check the resource profile before converting a value such as \"100\". A numeric tag and a resource identifier carry different meanings.",
+          "description": "Integer VLAN tag or string reference to a VLAN resource.",
+          "type": ["string", "integer"],
+          "examples": ["example::TEST-VLAN-100", 100]
+        },
+        "draftVlanId": {
+          "$comment": "A bridge domain can span several VLANs. Preserve string references when a profile identifies a VLAN resource.",
+          "description": "VLAN tag, VLAN resource reference or list of integer tags.",
+          "anyOf": [
+            { "$ref": "#/$defs/vlans/$defs/vlan_id" },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4094
+              }
+            }
+          ],
+          "examples": [[100, 200]]
+        },
+        "vlan": {
+          "$comment": "A port can carry one or several VLANs. Keep a text assignment when the profile uses that form.",
+          "description": "VLAN assignment reported for the resource.",
+          "type": ["string", "integer", "array"],
+          "items": { "type": "integer" },
+          "examples": [100, [10, 20, 30], "300"]
+        },
+        "vlan_name": {
+          "$comment": "Use vlan_id to carry its tag or resource identifier.",
+          "description": "Human-readable name of a VLAN.",
+          "type": "string",
+          "examples": ["TEST-VLAN-100"]
+        },
+        "native_vlan": {
+          "$comment": "Use the numeric tag applied to untagged traffic on the trunk.",
+          "description": "Native VLAN on a trunk port.",
+          "type": "integer",
+          "examples": [1]
+        },
+        "native_vlan_id": {
+          "$comment": "Keep the reference as text, even when the identifier contains only digits.",
+          "description": "Reference to the VLAN resource used for untagged traffic.",
+          "type": "string",
+          "examples": ["example::TEST-VLAN-10"]
+        },
+        "access_vlan": {
+          "$comment": "Use the numeric tag when the port operates in access mode. Use allowed_vlans for a trunk list.",
+          "description": "VLAN ID assigned in access mode.",
+          "type": "integer",
+          "examples": [100]
+        },
+        "allowed_vlans": {
+          "$comment": "Omit an unavailable list. A source range needs an explicit mapping before it can be represented as individual tags.",
+          "description": "VLAN tags permitted on the port.",
+          "type": "array",
+          "items": { "type": "integer" },
+          "examples": [[100, 200]]
+        },
+        "vlan_filtering": {
+          "$comment": "Use the filtering setting. Keep individual port assignments with the relevant ports.",
+          "description": "Whether the resource filters traffic according to VLAN membership.",
+          "type": "boolean",
+          "examples": [true]
+        }
+      }
+    },
+    "links": {
+      "$defs": {
+        "admin_status": {
+          "$comment": "Record the configured state. A port can be administratively up while oper_status is down.",
+          "description": "Administrative state of the port or interface.",
+          "type": "string",
+          "examples": ["up"]
+        },
+        "oper_status": {
+          "$comment": "Use the observed state of the link. Retain the configured state in admin_status.",
+          "description": "Observed operational state of the port or interface.",
+          "type": "string",
+          "examples": ["up"]
+        },
+        "oper_status_reason": {
+          "$comment": "Preserve the source explanation alongside oper_status.",
+          "description": "Optional explanation of the observed operational state.",
+          "type": "string",
+          "examples": ["link-down"]
+        },
+        "last_change": {
+          "$comment": "Use the time of the last observed operational transition, even if the snapshot was collected later.",
+          "description": "Timestamp of the latest observed operational state change, when available.",
+          "type": "string",
+          "format": "date-time",
+          "examples": ["2026-12-13T10:00:00Z"]
+        },
+        "fault_status": {
+          "$comment": "Preserve the details for each fault. Record OSIRIS JSON Producer execution events in the operational log.",
+          "description": "Faults reported for the resource at snapshot time.",
+          "type": "array",
+          "items": { "type": "object" },
+          "examples": [
+            [
+              {
+                "severity": "warning",
+                "original_severity": "warning",
+                "acknowledged": false,
+                "cause": "interface-physical-down",
+                "code": "F0546",
+                "description": "Physical interface reported down",
+                "occurred_at": "2026-11-23T09:58:36.871+00:00",
+                "last_updated_at": "2026-11-23T10:00:57.963+00:00"
+              }
+            ]
+          ]
+        },
+        "poe_enabled": {
+          "$comment": "Use the configured setting when available. Report observed power delivery separately in poe_status.",
+          "description": "Whether the source reports Power over Ethernet (PoE) as enabled on the port.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "poe_status": {
+          "$comment": "A port can have Power over Ethernet enabled while supplying no power.",
+          "description": "Observed PoE power-delivery status, where applicable.",
+          "type": "string",
+          "examples": ["supplying"]
+        },
+        "spanning_tree_state": {
+          "$comment": "Use the observed port state. The spanning-tree mode is a separate bridge setting.",
+          "description": "Spanning Tree Protocol state of the port.",
+          "type": "string",
+          "examples": ["forwarding"]
+        },
+        "stp_mode": {
+          "$comment": "Use the bridge configuration. Individual ports can report a separate spanning_tree_state.",
+          "description": "Configured spanning-tree mode.",
+          "type": "string",
+          "examples": ["rstp"]
+        }
+      }
+    },
+    "connections": {
+      "$defs": {
+        "local_gateway_ip": {
+          "$comment": "Choose the local end from the perspective of the exported resource. Keep the same orientation for local_subnets.",
+          "description": "IP address of the gateway at the local end of a connection.",
+          "type": "string",
+          "examples": ["198.51.100.10"]
+        },
+        "remote_gateway_ip": {
+          "$comment": "For a VPN, use the gateway at the far end of the tunnel. Keep the same orientation for remote_subnets.",
+          "description": "IP address of the gateway at the remote end of a connection.",
+          "type": "string",
+          "examples": ["203.0.113.45"]
+        },
+        "local_ip_address": {
+          "$comment": "For a tunnel, use the address at the exported end. Use the same orientation for remote_ip_address.",
+          "description": "IP address at the local end of a connection.",
+          "type": "string",
+          "examples": ["198.51.100.10"]
+        },
+        "remote_ip_address": {
+          "$comment": "Use the endpoint opposite local_ip_address. The remote address may be unknown for a multipoint tunnel.",
+          "description": "IP address at the remote end of a connection.",
+          "type": "string",
+          "examples": ["203.0.113.45"]
+        },
+        "local_subnets": {
+          "$comment": "Choose the local endpoint as the reference point for both subnet lists.",
+          "description": "Network prefixes reachable on the local side of a connection.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["192.0.2.0/24"]]
+        },
+        "remote_subnets": {
+          "$comment": "For a VPN, list the prefixes routed through the gateway at the far end.",
+          "description": "Network prefixes reachable through the remote endpoint.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["198.51.100.0/24"]]
+        },
+        "peer_resource_id": {
+          "$comment": "For example, two separately modeled VPN gateways can each reference the other gateway.",
+          "description": "Identifier of the resource at the other end of a connection.",
+          "type": "string",
+          "examples": ["example::TEST-VPN-02"]
+        },
+        "asn": {
+          "$comment": "Use the number assigned to the local routing domain. Both ends of an internal BGP session share the same number.",
+          "description": "Local BGP autonomous system number.",
+          "type": "integer",
+          "examples": [65001]
+        },
+        "peer_asn": {
+          "$comment": "Pair this with asn to identify the routing domains at both ends of a BGP session.",
+          "description": "Autonomous system number of the remote BGP speaker.",
+          "type": "integer",
+          "examples": [64513]
+        }
+      }
+    },
+    "resolvers": {
+      "$defs": {
+        "dns_servers": {
+          "$comment": "A DHCP server can distribute resolver addresses that differ from its own listening addresses.",
+          "description": "DNS resolver addresses supplied to clients.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["192.0.2.53", "192.0.2.54"]]
+        },
+        "dns_server": {
+          "$comment": "Keep an array even for one resolver. The documented DHCP spelling is dns_servers.",
+          "description": "Resolver addresses distributed to clients.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["192.0.2.53"]]
+        },
+        "forwarders": {
+          "$comment": "List the resolvers to which this server forwards queries. Its own listening addresses go in listen_addresses.",
+          "description": "Upstream DNS resolver addresses.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["198.51.100.53", "203.0.113.53"]]
+        }
+      }
+    },
+    "availability": {
+      "$defs": {
+        "ha_enabled": {
+          "$comment": "Report whether high availability is configured. Use ha_role for the current role of a member.",
+          "description": "Whether high availability is configured.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "ha_role": {
+          "$comment": "Use the current role reported by the member. It may change after failover.",
+          "description": "Role of a member in a high-availability deployment.",
+          "type": "string",
+          "examples": ["active"]
+        },
+        "ha_mode": {
+          "$comment": "Describe how members operate together. Use ha_role for the role of one member.",
+          "description": "High-availability operating mode.",
+          "type": "string",
+          "examples": ["active-active"]
+        },
+        "failover_mode": {
+          "$comment": "For example, an active-passive pair can keep one member on standby. Use ha_role for the current role of a member.",
+          "description": "Configured method for handing over service when a member fails.",
+          "type": "string",
+          "examples": ["active-passive"]
+        }
+      }
+    },
+    "wireless": {
+      "$defs": {
+        "bands": {
+          "$comment": "List the supported bands for this wireless network. An individual radio may operate on only one band.",
+          "description": "Supported wireless frequency bands.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["5GHz", "6GHz"]]
+        },
+        "band": {
+          "$comment": "Follow the profile for a single operating band or a list of supported bands. Keep the documented bands spelling when reading existing data.",
+          "description": "Operating band of a radio or supported bands of a wireless network.",
+          "type": ["string", "array"],
+          "items": { "type": "string" },
+          "examples": ["5GHz", ["5GHz", "6GHz"]]
+        },
+        "channel": {
+          "$comment": "Interpret the channel number together with the radio band and regulatory domain.",
+          "description": "Operating radio channel number.",
+          "type": "integer",
+          "examples": [36]
+        },
+        "channel_width_mhz": {
+          "$comment": "Use MHz for the width. The channel number belongs in channel.",
+          "description": "Configured or observed channel width in MHz.",
+          "type": "integer",
+          "x_osiris_unit": "MHz",
+          "examples": [80]
+        }
+      }
+    },
+    "network": {
+      "description": "Network properties checked in both modes. Shared names and nested values follow properties.json.",
+      "$ref": "properties.json",
+      "properties": {
+        "management_ips": { "$ref": "#/$defs/management/$defs/management_ips" },
+        "ip_addresses": { "$ref": "#/$defs/addressing/$defs/ip_addresses" },
+        "private_ip": { "$ref": "#/$defs/addressing/$defs/private_ip" },
+        "public_ip": { "$ref": "#/$defs/addressing/$defs/public_ip" },
+        "subnet": { "$ref": "#/$defs/subnets/$defs/subnet" },
+        "subnet_mask": { "$ref": "#/$defs/subnets/$defs/subnet_mask" },
+        "cidr": { "$ref": "#/$defs/subnets/$defs/cidr" },
+        "vlan": { "$ref": "#/$defs/vlans/$defs/vlan" },
+        "native_vlan": { "$ref": "#/$defs/vlans/$defs/native_vlan" },
+        "native_vlan_id": { "$ref": "#/$defs/vlans/$defs/native_vlan_id" },
+        "name": {
+          "$comment": "Use this key when the profile preserves a source label separately from the top-level resource name.",
+          "description": "Name reported for the resource in its properties object.",
+          "type": "string",
+          "examples": ["TEST-VLAN-100"]
+        },
+        "description": {
+          "$comment": "Preserve the source text. For an interface, keep its local identifier in interface_name.",
+          "description": "Descriptive text supplied for the resource.",
+          "type": "string",
+          "examples": ["Management and client-side network"]
+        },
+        "vendor": {
+          "$comment": "Preserve this key where the profile uses it. Use manufacturer for the known hardware maker.",
+          "description": "Vendor name reported for the resource.",
+          "type": "string",
+          "examples": ["Cisco"]
+        },
+        "parent_resource_id": {
+          "$comment": "For example, an interface on a load balancer can reference the load balancer by its resource ID.",
+          "description": "OSIRIS JSON identifier of the resource that owns or contains this resource.",
+          "type": "string",
+          "examples": ["example::TEST-LOADBALANCER-01"]
+        },
+        "status": {
+          "$comment": "Keep the original value here when the profile calls for it. Use the top-level status for the normalized state.",
+          "description": "Operational state as reported by the source.",
+          "type": "string",
+          "examples": ["online"]
+        },
+        "mode": {
+          "$comment": "Examples include a controller-managed access point or a routed interface. Interpret the mode in the context of its resource type.",
+          "description": "Operating mode of the network resource.",
+          "type": "string",
+          "examples": ["controller-managed"]
+        },
+        "port": {
+          "$comment": "For example, a DNS resolver can listen on port 53 and an HTTPS service on port 443. Use port_name for a device port label.",
+          "description": "Transport port number used by a service or endpoint.",
+          "type": "integer",
+          "examples": [53, 443]
+        },
+        "port_count": {
+          "$comment": "Count the ports reported by the device, such as a router, switch or gateway. The snapshot may include only some of them as separate resources.",
+          "description": "Total number of ports reported for a device or appliance.",
+          "type": "integer",
+          "examples": [4, 48]
+        },
+        "port_name": {
+          "$comment": "Preserve the name assigned by the device, including slot and port numbers. Use port for a transport port number.",
+          "description": "Device-local name or identifier of a network port.",
+          "type": "string",
+          "examples": ["GigabitEthernet0"]
+        },
+        "port_type": {
+          "$comment": "Use the meaning defined by the profile. For example, one device may classify a port by medium and another by role.",
+          "description": "Physical medium, interface type or functional role of a port.",
+          "type": "string",
+          "examples": ["ethernet"]
+        },
+        "port_mode": {
+          "$comment": "For example, an access port carries a single VLAN and a trunk can carry several.",
+          "description": "Configured forwarding mode of a network port.",
+          "type": "string",
+          "examples": ["access"]
+        },
+        "interface_name": {
+          "$comment": "Preserve the device-local spelling, including any subinterface suffix.",
+          "description": "Name or identifier of the interface on the device.",
+          "type": "string",
+          "examples": ["eth0"]
+        },
+        "interface_type": {
+          "$comment": "Interpret the classification in context. A device can distinguish physical and virtual ports, while a host can distinguish primary and secondary interfaces.",
+          "description": "Interface classification reported by the source.",
+          "type": "string",
+          "examples": ["physical"]
+        },
+        "mac_address": {
+          "$comment": "Use the hardware address of the resource being exported. An access point and its ports may have different addresses.",
+          "description": "Hardware address of the device, interface or port.",
+          "type": "string",
+          "examples": ["00:00:5E:00:53:FF"]
+        },
+        "admin_status": { "$ref": "#/$defs/links/$defs/admin_status" },
+        "oper_status": { "$ref": "#/$defs/links/$defs/oper_status" },
+        "speed_mbps": {
+          "$comment": "Convert link speed to megabits per second. Preserve fractional values where the profile allows them.",
+          "description": "Link speed in megabits per second.",
+          "type": "number",
+          "x_osiris_unit": "Mbps",
+          "examples": [2500]
+        },
+        "duplex": {
+          "$comment": "Keep auto when it is the configured mode. Only report a negotiated mode when the source provides it.",
+          "description": "Reported duplex mode or configured setting.",
+          "type": "string",
+          "examples": ["full"]
+        },
+        "mtu": {
+          "$comment": "Report the size in bytes for this interface. A parent and its subinterface can have different values.",
+          "description": "Maximum transmission unit in bytes.",
+          "type": "integer",
+          "x_osiris_unit": "bytes",
+          "examples": [1500]
+        },
+        "encapsulation": {
+          "$comment": "Use the framing method reported by the source, such as dot1q or PPP.",
+          "description": "Encapsulation used on a network interface or link.",
+          "type": "string",
+          "examples": ["dot1q"]
+        },
+        "poe_enabled": { "$ref": "#/$defs/links/$defs/poe_enabled" },
+        "spanning_tree_state": { "$ref": "#/$defs/links/$defs/spanning_tree_state" },
+        "ip_version": {
+          "$comment": "For example, a DHCP service can support IPv4, IPv6 or both. Follow the profile for the spelling of dual-stack values.",
+          "description": "IP version or versions supported by a resource.",
+          "type": "string",
+          "examples": ["ipv4"]
+        },
+        "ipv6_enabled": {
+          "$comment": "A resource can have IPv6 enabled before it receives an address.",
+          "description": "Whether IPv6 is enabled on the resource.",
+          "type": "boolean",
+          "examples": [false]
+        },
+        "layer3_capable": {
+          "$comment": "A device can support routing even when routing is disabled.",
+          "description": "Whether the resource supports Layer 3 routing.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "routing_protocol": {
+          "$comment": "Keep the array for one protocol. Use the protocols configured for this routing context.",
+          "description": "List of routing protocols enabled on the resource.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["bgp", "ospf"]]
+        },
+        "bgp_enabled": {
+          "$comment": "Report the configured setting even when the BGP session is down.",
+          "description": "Whether Border Gateway Protocol (BGP) routing is enabled.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "asn": { "$ref": "#/$defs/connections/$defs/asn" },
+        "wan_ip": {
+          "$comment": "A WAN address can be private. Preserve the role reported by the source.",
+          "description": "IP address on a wide area network (WAN) interface.",
+          "type": "string",
+          "examples": ["203.0.113.10"]
+        },
+        "vpc_id": {
+          "$comment": "A virtual private cloud (VPC) is a logically isolated network. For a peering connection, use source_vpc_id and peer_vpc_id to identify both networks.",
+          "description": "Identifier of the virtual network that contains the resource.",
+          "type": "string",
+          "examples": ["example::TEST-VPC-01"]
+        },
+        "source_vpc_id": {
+          "$comment": "Peering connects two virtual networks so they can exchange traffic. Keep this side as the source even when traffic flows in the opposite direction.",
+          "description": "Identifier of the virtual network that initiated the peering connection.",
+          "type": "string",
+          "examples": ["example::TEST-VPC-01"]
+        },
+        "peer_vpc_id": {
+          "$comment": "Pair this with source_vpc_id. For example, when TEST-VPC-01 requests peering with TEST-VPC-02, the peer is TEST-VPC-02.",
+          "description": "Identifier of the virtual network on the other side of a peering connection.",
+          "type": "string",
+          "examples": ["example::TEST-VPC-02"]
+        },
+        "peer_account": {
+          "$comment": "Use the account that owns the network identified by peer_vpc_id. Both networks can belong to the same account.",
+          "description": "Identifier of the account, subscription or project that owns the remote virtual network.",
+          "type": "string",
+          "examples": ["TEST-ACCOUNT-02"]
+        },
+        "peer_region": {
+          "$comment": "A region is a geographic area defined by the provider. Both networks can share a region. MXP represents a sample region code.",
+          "description": "Cloud region hosting the remote virtual network in a peering connection.",
+          "type": "string",
+          "examples": ["MXP"]
+        },
+        "availability_zone": {
+          "$comment": "A region can contain several zones with separate power and networking. Preserve the zone identifier supplied by the provider.",
+          "description": "Provider-defined location within a cloud region where the resource is deployed.",
+          "type": "string",
+          "examples": ["OFFICE-00"]
+        },
+        "allow_forwarded_traffic": {
+          "$comment": "For example, a router in the remote network may forward packets from a branch. Check the setting in each direction.",
+          "description": "Whether this network accepts traffic that the peer forwards on behalf of another source.",
+          "type": "boolean",
+          "examples": [false]
+        },
+        "allow_gateway_transit": {
+          "$comment": "For example, the peer may use a local VPN gateway to reach a branch. Report the permission configured on this side of the peering.",
+          "description": "Whether the remote network can reach other networks through the local gateway.",
+          "type": "boolean",
+          "examples": [false]
+        },
+        "dns_resolution_enabled": {
+          "$comment": "Check each direction separately. Use dns_enabled for the local network setting.",
+          "description": "Whether names in one network can resolve to private addresses across the peering connection.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "public": {
+          "$comment": "Report the routing scope. Individual resources can still have separate access controls.",
+          "description": "Whether a network or subnet has public routing.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "gateway_type": {
+          "$comment": "Use the function the gateway performs, such as VPN or NAT, even when the appliance is virtual.",
+          "description": "Primary function of the gateway.",
+          "type": "string",
+          "examples": ["sd-wan"]
+        },
+        "vpn_type": {
+          "$comment": "Use protocol to identify the tunneling protocol.",
+          "description": "How a virtual private network (VPN) connects its endpoints, for example site-to-site or remote access.",
+          "type": "string",
+          "examples": ["site-to-site"]
+        },
+        "local_gateway_ip": { "$ref": "#/$defs/connections/$defs/local_gateway_ip" },
+        "remote_gateway_ip": { "$ref": "#/$defs/connections/$defs/remote_gateway_ip" },
+        "local_subnets": { "$ref": "#/$defs/connections/$defs/local_subnets" },
+        "remote_subnets": { "$ref": "#/$defs/connections/$defs/remote_subnets" },
+        "listen_addresses": {
+          "$comment": "For a DNS resolver, list the addresses clients query here. Use forwarders for upstream servers.",
+          "description": "Local IP addresses on which the service accepts requests.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["203.0.113.53", "2001:db8::53"]]
+        },
+        "service_name": {
+          "$comment": "Use the target service identifier. Keep the local endpoint label in the resource name.",
+          "description": "Name or identifier of the service reached through an endpoint.",
+          "type": "string",
+          "examples": ["TEST-SERVICE-01"]
+        },
+        "endpoint_type": {
+          "$comment": "Use the connectivity mechanism here. Identify the service reached through it in service_name.",
+          "description": "Connectivity mechanism used to reach the target service.",
+          "type": "string",
+          "examples": ["interface"]
+        },
+        "load_balancer_type": {
+          "$comment": "Use the service classification, such as physical, application or network. Record the distribution policy in algorithm.",
+          "description": "Type of load balancing service.",
+          "type": "string",
+          "examples": ["application"]
+        },
+        "scheme": {
+          "$comment": "For example, an internal service accepts traffic from a private network. An internet-facing service has a public entry point.",
+          "description": "How clients can reach the service or endpoint.",
+          "type": "string",
+          "examples": ["internet-facing"]
+        },
+        "algorithm": {
+          "$comment": "For example, round-robin assigns requests to each available target in turn.",
+          "description": "Algorithm used to distribute traffic.",
+          "type": "string",
+          "examples": ["round-robin"]
+        },
+        "dns_enabled": {
+          "$comment": "Use dns_resolution_enabled for name resolution across a peering connection.",
+          "description": "Whether DNS resolution is enabled for the resource.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "domain_name": {
+          "$comment": "For a DNS zone use its apex. For DHCP use the suffix offered to clients.",
+          "description": "DNS domain associated with the resource.",
+          "type": "string",
+          "examples": ["example.org"]
+        },
+        "zone_type": {
+          "$comment": "Use the zone’s DNS role, such as primary or secondary. Access scope belongs in visibility.",
+          "description": "Role of the DNS zone.",
+          "type": "string",
+          "examples": ["primary"]
+        },
+        "visibility": {
+          "$comment": "Use visibility for the zone's resolution scope. Use zone_type for its DNS role and associated_networks for the networks linked to a private zone.",
+          "description": "Public or private resolution scope of a DNS zone.",
+          "type": "string",
+          "examples": ["public", "private"]
+        },
+        "associated_networks": {
+          "$comment": "For a private DNS zone, list the networks permitted to query it.",
+          "description": "Virtual network identifiers associated with the resource.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["example::TEST-VPC-01"]]
+        },
+        "name_servers": {
+          "$comment": "List the authoritative servers delegated for the zone. Use forwarders for a resolver’s upstream servers.",
+          "description": "Authoritative name servers for the zone.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["ns1.example.org", "ns2.example.org"]]
+        },
+        "record_count": {
+          "$comment": "Use the total reported for the zone, even when the snapshot contains only selected records.",
+          "description": "Number of resource records in the DNS zone.",
+          "type": "integer",
+          "examples": [42]
+        },
+        "dnssec_enabled": {
+          "$comment": "Use the signing setting on the zone. A resolver reports validation separately.",
+          "description": "Whether DNSSEC signing is enabled for the zone.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "dnssec_validation": {
+          "$comment": "Use the resolver setting even when the queried zone is unsigned.",
+          "description": "Whether the DNS resolver validates DNSSEC.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "forwarders": { "$ref": "#/$defs/resolvers/$defs/forwarders" },
+        "dns_servers": { "$ref": "#/$defs/resolvers/$defs/dns_servers" },
+        "scopes": {
+          "$comment": "Preserve subnet references or CIDR ranges as supplied by the DHCP service.",
+          "description": "Subnet IDs or CIDR ranges managed by the DHCP server.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["192.0.2.0/24", "198.51.100.0/24"]]
+        },
+        "lease_time_seconds": {
+          "$comment": "Convert the source duration to seconds. Individual leases can have a different remaining lifetime.",
+          "description": "Default DHCP lease duration in seconds.",
+          "type": "integer",
+          "x_osiris_unit": "seconds",
+          "examples": [86400]
+        },
+        "firewall_id": {
+          "$comment": "Identify the firewall that owns this resource. A security zone assignment belongs in zone.",
+          "description": "Identifier of the parent firewall.",
+          "type": "string",
+          "examples": ["example::TEST-FIREWALL-01"]
+        },
+        "firewall_type": {
+          "$comment": "Describe how the firewall is deployed. Keep product names in model.",
+          "description": "Firewall deployment model.",
+          "type": "string",
+          "examples": ["hardware"]
+        },
+        "zone": {
+          "$comment": "For example, a firewall interface can belong to a security zone. Use zone_id for a DNS zone reference.",
+          "description": "Security zone associated with the resource.",
+          "type": "string",
+          "examples": ["untrust"]
+        },
+        "direction": {
+          "$comment": "Ingress enters the protected resource and egress leaves it. For example, a cloud security group can apply separate rules to each direction.",
+          "description": "Direction of traffic relative to the resource or policy being described.",
+          "type": "string",
+          "examples": ["ingress"]
+        },
+        "rule_count": {
+          "$comment": "Use the reported total, even when only some rules appear in the snapshot.",
+          "description": "Number of rules reported for a policy or rule collection.",
+          "type": "integer",
+          "examples": [5]
+        },
+        "controller_id": {
+          "$comment": "Omit this key when the resource operates independently.",
+          "description": "Reference to the controller that manages this resource.",
+          "type": "string",
+          "examples": ["example::TEST-CONTROLLER-01"]
+        },
+        "controller_type": {
+          "$comment": "Choose the control domain, such as WLAN or SDN. Put the appliance model in model.",
+          "description": "Network domain managed by the controller.",
+          "type": "string",
+          "examples": ["wlan"]
+        },
+        "accesspoint_id": {
+          "$comment": "Use the access point that owns the resource. Use controller_id for the managing controller.",
+          "description": "Reference to the parent wireless access point.",
+          "type": "string",
+          "examples": ["example::TEST-AP-01"]
+        },
+        "ssid": {
+          "$comment": "Use hidden to indicate whether the access point suppresses the SSID in beacons.",
+          "description": "Configured wireless network name, whether or not it appears in beacons.",
+          "type": "string",
+          "examples": ["TEST-WIFI-01"]
+        },
+        "hidden": {
+          "$comment": "A hidden wireless SSID can still be active. Read the broadcast setting independently of operational status.",
+          "description": "Whether the access point suppresses the wireless SSID in beacons.",
+          "type": "boolean",
+          "examples": [false]
+        },
+        "security_mode": {
+          "$comment": "Use the authentication and encryption mode configured for the wireless network.",
+          "description": "Wireless authentication and encryption standard.",
+          "type": "string",
+          "examples": ["wpa3-enterprise"]
+        },
+        "bands": { "$ref": "#/$defs/wireless/$defs/bands" },
+        "supported_standards": {
+          "$comment": "For example, an access point can support several IEEE 802.11 standards even when a client uses only one.",
+          "description": "Standards supported by the resource.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["802.11ax", "802.11ac"]]
+        },
+        "ha_role": { "$ref": "#/$defs/availability/$defs/ha_role" },
+        "failover_mode": { "$ref": "#/$defs/availability/$defs/failover_mode" }
+      }
+    },
+    "specificationExamples": {
+      "description": "Names seen in OSIRIS JSON Specification examples. These illustrative values use synthetic data and add no validation rules.",
+      "type": "object",
+      "properties": {
+        "dns_hostnames": {
+          "$comment": "Read this boolean as the virtual network’s DNS hostname setting.",
+          "description": "Whether DNS hostnames are enabled for the virtual network.",
+          "examples": [true]
+        },
+        "dns_name": {
+          "$comment": "Use the hostname clients resolve to reach the service. Its display name can be different.",
+          "description": "DNS hostname assigned to the resource.",
+          "examples": ["TEST-LB-01.example.com"]
+        },
+        "ha_enabled": {
+          "$comment": "Keep the high-availability setting separate from the current role of a member.",
+          "description": "Whether high availability is configured.",
+          "examples": [true]
+        },
+        "vpn_id": {
+          "$comment": "Preserve the identifier as text, including a value of \"0\".",
+          "description": "Source identifier of the virtual private network (VPN).",
+          "examples": ["0"]
+        },
+        "local_ip_address": {
+          "$comment": "Interpret local relative to the exported VPN or tunnel endpoint.",
+          "description": "Local endpoint address, also described by local_gateway_ip for a VPN.",
+          "examples": ["198.51.100.10"]
+        },
+        "remote_ip_address": {
+          "$comment": "Interpret remote relative to the exported VPN or tunnel endpoint.",
+          "description": "Remote endpoint address, also described by remote_gateway_ip for a VPN.",
+          "examples": ["203.0.113.45"]
+        },
+        "peer_resource_id": {
+          "$comment": "For example, use the remote gateway identifier when the peer is modeled separately.",
+          "description": "Identifier of the remote resource in a peering or tunnel relationship.",
+          "examples": ["example::TEST-GATEWAY-02"]
+        },
+        "peer_asn": {
+          "$comment": "Read this as the remote BGP autonomous system number. The local value is asn.",
+          "description": "Autonomous system number of the remote BGP speaker.",
+          "examples": [65515]
+        },
+        "vlan_name": {
+          "$comment": "Keep the VLAN label as text. Use vlan_id for the tag or resource reference.",
+          "description": "VLAN label, also reported as name on a VLAN resource.",
+          "examples": ["TEST-VLAN-100", "TEST-VLAN-200"]
+        },
+        "band": {
+          "$comment": "A radio can report one operating band. The SSID profile can list several supported bands.",
+          "description": "Frequency band reported for the wireless network or radio.",
+          "examples": ["5GHz"]
+        },
+        "security": {
+          "$comment": "Keep the wireless security mode as reported. An SSID may expose a more specific security_mode.",
+          "description": "Wireless security mode reported by the source.",
+          "examples": ["WPA3 Enterprise (CCM 128)"]
+        },
+        "security_level": {
+          "$comment": "Read this alongside the radio’s security mode when the source reports a separate classification.",
+          "description": "Security classification reported for the wireless network or radio.",
+          "examples": ["Enterprise"]
+        },
+        "client_connection_type": {
+          "$comment": "Use the attachment medium observed for the client, such as a wired connection.",
+          "description": "Medium through which the client connects to the network.",
+          "examples": ["Wired"]
+        },
+        "client_operating_system": {
+          "$comment": "Keep the operating system identification supplied by the source. Omit it if the client cannot be identified.",
+          "description": "Operating system identified for the client.",
+          "examples": ["Linux"]
+        },
+        "connected_at": {
+          "$comment": "Use the start time of the observed client connection. A later inventory snapshot can describe the same connection.",
+          "description": "Time at which the observed client connection began.",
+          "examples": ["2026-08-06T16:42:48.711Z"]
+        }
+      }
+    },
+    "proposals": {
+      "title": "Proposed network property names and additional value forms",
+      "description": "Optional network properties and additional value forms under review. Existing documented forms remain valid.",
+      "$ref": "#/$defs/network",
+      "type": "object",
+      "propertyNames": {
+        "description": "Flag alternatives for review while preserving private_ip, public_ip and management_ips.",
+        "not": {
+          "anyOf": [
+            {
+              "enum": ["mgmt_ip"],
+              "x_osiris_replacement": "management_ip"
+            },
+            {
+              "enum": ["private_ips", "private_ip_addresses"],
+              "x_osiris_replacement": "private_ip_address"
+            },
+            {
+              "enum": ["public_ips", "public_ip_addresses"],
+              "x_osiris_replacement": "public_ip_address"
+            }
+          ]
+        }
+      },
+      "properties": {
+        "management_ip": { "$ref": "#/$defs/management/$defs/draftManagementIp" },
+        "primary_management_ip": { "$ref": "#/$defs/management/$defs/primary_management_ip" },
+        "ip_address": { "$ref": "#/$defs/addressing/$defs/draftIpAddress" },
+        "primary_ip_address": { "$ref": "#/$defs/addressing/$defs/primary_ip_address" },
+        "private_ip_address": { "$ref": "#/$defs/addressing/$defs/private_ip_address" },
+        "public_ip_address": { "$ref": "#/$defs/addressing/$defs/public_ip_address" },
+        "subnet_id": { "$ref": "#/$defs/subnets/$defs/draftSubnetId" },
+        "vlan_id": { "$ref": "#/$defs/vlans/$defs/draftVlanId" },
+        "vlan_name": { "$ref": "#/$defs/vlans/$defs/vlan_name" },
+        "access_vlan": { "$ref": "#/$defs/vlans/$defs/access_vlan" },
+        "allowed_vlans": { "$ref": "#/$defs/vlans/$defs/allowed_vlans" },
+        "vlan_filtering": { "$ref": "#/$defs/vlans/$defs/vlan_filtering" },
+        "address": {
+          "$comment": "Use this on an independently managed network.ip resource. Use an interface property for addresses attached only to a port.",
+          "description": "IPv4 or IPv6 address without a prefix length.",
+          "$ref": "#/$defs/address",
+          "examples": ["192.0.2.1"]
+        },
+        "allocation_type": {
+          "$comment": "Describe how the address was assigned. Use allocation_unit for the kind of resource a pool allocates.",
+          "description": "Address allocation model.",
+          "type": "string",
+          "examples": ["static"]
+        },
+        "allocation_unit": {
+          "$comment": "Use the unit issued by the pool, such as an individual address or a prefix.",
+          "description": "Whether the service allocates individual addresses or prefixes.",
+          "type": "string",
+          "examples": ["address"]
+        },
+        "ranges": {
+          "$comment": "Keep each inclusive start and end address together. Use the IP pool profile for the range fields.",
+          "description": "Inclusive address ranges available for allocation.",
+          "type": "array",
+          "items": { "type": "object" },
+          "examples": [[{"start": "192.0.2.100", "end": "192.0.2.199"}]]
+        },
+        "prefixes": {
+          "$comment": "For a prefix pool, retain each source prefix in CIDR notation.",
+          "description": "Source pool prefixes in CIDR notation when allocation is prefix-based.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["2001:db8:100::/48"]]
+        },
+        "delegated_prefix_length": {
+          "$comment": "Use this for uniform prefix allocations. Check the address family and the containing pool prefix.",
+          "description": "Prefix length issued by an IP prefix pool.",
+          "type": "integer",
+          "examples": [64]
+        },
+        "assigned_resource_ids": {
+          "$comment": "Use resource IDs for modeled assignees. A single managed address can be shared by multiple resources.",
+          "description": "OSIRIS JSON IDs of resources to which this address is assigned.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["example::TEST-INTERFACE-01"]]
+        },
+        "next_pool_id": {
+          "$comment": "Reference the configured fallback pool. Omit this key if exhaustion has no known fallback.",
+          "description": "Fallback pool used when the current pool is exhausted.",
+          "type": "string",
+          "examples": ["example::TEST-IP-POOL-02"]
+        },
+        "scope": {
+          "$comment": "Use the classification reported by the source. A public scope alone does not establish access.",
+          "description": "Reachability scope of the address or resource.",
+          "type": "string",
+          "examples": ["public"]
+        },
+        "interface_id": {
+          "$comment": "For a tunnel endpoint, identify the interface hosting it. Use its OSIRIS JSON resource ID when available.",
+          "description": "Reference to the network interface associated with the resource.",
+          "type": "string",
+          "examples": ["example::TEST-INTERFACE-01"]
+        },
+        "oper_status_reason": { "$ref": "#/$defs/links/$defs/oper_status_reason" },
+        "last_change": { "$ref": "#/$defs/links/$defs/last_change" },
+        "fault_status": { "$ref": "#/$defs/links/$defs/fault_status" },
+        "poe_status": { "$ref": "#/$defs/links/$defs/poe_status" },
+        "autonegotiation_enabled": {
+          "$comment": "Keep this setting separate from the speed and duplex mode that the link negotiated.",
+          "description": "Whether Ethernet autonegotiation is enabled.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "fec_mode": {
+          "$comment": "Preserve auto if the source reports automatic selection. It does not identify a negotiated correction mode.",
+          "description": "Forward error correction mode, if exposed by the OSIRIS JSON Producer.",
+          "type": "string",
+          "examples": ["auto"]
+        },
+        "transceiver_medium": {
+          "$comment": "Describe the physical medium in use. The interface name alone may not identify the installed medium.",
+          "description": "Physical medium used by the port, when applicable.",
+          "type": "string",
+          "examples": ["optical"]
+        },
+        "aggregation_mode": {
+          "$comment": "For an LACP aggregate, report the participation mode separately in lacp_mode.",
+          "description": "Link aggregation mechanism used by the interface.",
+          "type": "string",
+          "examples": ["lacp"]
+        },
+        "lacp_mode": {
+          "$comment": "Use this when the aggregate uses LACP. Static aggregation has no LACP participation mode.",
+          "description": "LACP participation mode when LACP is used.",
+          "type": "string",
+          "examples": ["active"]
+        },
+        "minimum_links": {
+          "$comment": "This is a configured threshold. The current number of active links can differ.",
+          "description": "Minimum number of active links needed for the aggregate to operate.",
+          "type": "integer",
+          "examples": [1]
+        },
+        "stp_mode": { "$ref": "#/$defs/links/$defs/stp_mode" },
+        "mac_learning_enabled": {
+          "$comment": "Report whether the device learns which port reaches a source MAC address. The policy for unknown destinations is separate.",
+          "description": "Whether source MAC learning is enabled.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "arp_flood_enabled": {
+          "$comment": "Read this setting on the bridge domain. Unknown unicast traffic has its own forwarding policy.",
+          "description": "Whether ARP flooding is enabled.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "igmp_snooping_enabled": {
+          "$comment": "Use the bridge setting. The absence of observed multicast groups says nothing about whether snooping is enabled.",
+          "description": "Whether IGMP snooping is enabled on the bridge.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "unicast_routing_enabled": {
+          "$comment": "Use the configured state. A device can support routing while the feature is disabled.",
+          "description": "Whether the resource routes unicast traffic.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "unknown_unicast_action": {
+          "$comment": "Use the forwarding policy for a destination MAC address absent from the forwarding database.",
+          "description": "Handling of unknown destination MAC addresses.",
+          "type": "string",
+          "examples": ["flood"]
+        },
+        "vrf_id": {
+          "$comment": "Use the OSIRIS JSON resource ID when the routing instance is modeled separately.",
+          "description": "Identifier of the virtual routing and forwarding (VRF) instance associated with the resource.",
+          "type": "string",
+          "examples": ["example::TEST-VRF-01"]
+        },
+        "route_distinguisher": {
+          "$comment": "Preserve the value used to distinguish VPN routes. Import and export policy uses route targets.",
+          "description": "Route distinguisher when used by the VPN control plane.",
+          "type": "string",
+          "examples": ["64512:100"]
+        },
+        "import_route_targets": {
+          "$comment": "Report the targets used to select imported routes. Export policy can differ.",
+          "description": "Route targets imported into the routing instance.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["64512:100"]]
+        },
+        "export_route_targets": {
+          "$comment": "List the targets attached to exported routes. A VRF can have a different set of import targets.",
+          "description": "Route targets exported from the routing instance.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["64512:100"]]
+        },
+        "address_families": {
+          "$comment": "Keep the array when the VRF supports just one family.",
+          "description": "Address families enabled in this routing context.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["ipv4", "ipv6"]]
+        },
+        "routes": {
+          "$comment": "Keep the destination, next hop and other attributes of each route together. Omit fields missing from the source.",
+          "description": "Entries in the routing table.",
+          "type": "array",
+          "items": { "type": "object" },
+          "examples": [
+            [
+              {
+                "destination": "198.51.100.0/24",
+                "next_hop": "192.0.2.1",
+                "protocol": "static"
+              }
+            ]
+          ]
+        },
+        "route_count": {
+          "$comment": "A filtered export can contain fewer entries in routes than the source reports.",
+          "description": "Total number of routes reported by the source.",
+          "type": "integer",
+          "examples": [1]
+        },
+        "local_ip_address": { "$ref": "#/$defs/connections/$defs/local_ip_address" },
+        "remote_ip_address": { "$ref": "#/$defs/connections/$defs/remote_ip_address" },
+        "peer_resource_id": { "$ref": "#/$defs/connections/$defs/peer_resource_id" },
+        "peer_asn": { "$ref": "#/$defs/connections/$defs/peer_asn" },
+        "tunnel_key": {
+          "$comment": "Use only the tunnel identifier. Exclude credentials and authentication material.",
+          "description": "Tunnel key or identifier supplied by the source.",
+          "type": "string",
+          "examples": ["100"]
+        },
+        "vni": {
+          "$comment": "A segment can have one VNI. A tunnel endpoint may serve several segments.",
+          "description": "VXLAN network identifier (VNI) or list of identifiers.",
+          "type": ["integer", "array"],
+          "items": { "type": "integer" },
+          "examples": [10100, [10100, 10200]]
+        },
+        "udp_port": {
+          "$comment": "For example, a VXLAN segment can specify the UDP port used for encapsulated traffic.",
+          "description": "UDP destination port used by a service or encapsulation protocol.",
+          "type": "integer",
+          "examples": [4789]
+        },
+        "replication_mode": {
+          "$comment": "For example, a VXLAN segment may replicate at the sending endpoint or use a multicast group.",
+          "description": "Method used to distribute broadcast, unknown unicast and multicast traffic.",
+          "type": "string",
+          "examples": ["ingress-replication"]
+        },
+        "multicast_group": {
+          "$comment": "For example, a VXLAN segment may use a multicast group to distribute traffic to tunnel endpoints. Omit this key when multicast is unused.",
+          "description": "IP multicast group used for traffic replication.",
+          "type": "string"
+        },
+        "cluster_type": {
+          "$comment": "Use the coordination model reported by the source, such as a stack. Keep the high-availability mode in ha_mode.",
+          "description": "Coordination model of a network cluster.",
+          "type": "string",
+          "examples": ["stack"]
+        },
+        "member_count": {
+          "$comment": "A filtered snapshot can contain fewer entries in member_ids than the reported total.",
+          "description": "Total number of members reported for the collection.",
+          "type": "integer",
+          "examples": [2]
+        },
+        "member_ids": {
+          "$comment": "For example, a cluster can list devices and a bridge can list interfaces.",
+          "description": "OSIRIS JSON identifiers of the members represented in the snapshot.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["example::TEST-SWITCH-01", "example::TEST-SWITCH-02"]]
+        },
+        "ha_enabled": { "$ref": "#/$defs/availability/$defs/ha_enabled" },
+        "ha_mode": { "$ref": "#/$defs/availability/$defs/ha_mode" },
+        "policy_id": {
+          "$comment": "Use the OSIRIS JSON resource ID when the policy appears in the topology.",
+          "description": "Identifier of the policy that contains this rule.",
+          "type": "string",
+          "examples": ["example::TEST-SECURITY-GROUP-01"]
+        },
+        "enabled": {
+          "$comment": "An enabled rule may have no matching traffic. Keep the configured setting separate from observed activity.",
+          "description": "Whether the resource or rule is configured to operate.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "sequence": {
+          "$comment": "Preserve the source number. Use the resource profile to interpret ordering.",
+          "description": "Rule sequence number.",
+          "type": "integer",
+          "examples": [10]
+        },
+        "priority": {
+          "$comment": "Preserve the source value. The resource profile determines whether higher or lower values take precedence.",
+          "description": "Priority assigned to a rule or resource.",
+          "type": "integer",
+          "examples": [100]
+        },
+        "address_family": {
+          "$comment": "A rule may apply to one address family even when the routing context supports several.",
+          "description": "Address family to which this rule or policy applies.",
+          "type": "string",
+          "examples": ["ipv4"]
+        },
+        "source_cidrs": {
+          "$comment": "List the original source prefixes matched by the rule. Keep translated addresses separate.",
+          "description": "Source IP prefixes when the rule matches addresses.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["192.0.2.0/24"]]
+        },
+        "destination_cidrs": {
+          "$comment": "Use the prefixes matched before translation. Put configured NAT outputs in translated_addresses.",
+          "description": "Destination IP prefixes when the rule matches addresses.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["198.51.100.0/24"]]
+        },
+        "source_ports": {
+          "$comment": "Preserve single ports and inclusive ranges as strings.",
+          "description": "Matched source transport ports or inclusive ranges as strings.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["1024-65535"]]
+        },
+        "destination_ports": {
+          "$comment": "Keep individual ports and inclusive ranges as strings. Omit the list when there is no port constraint.",
+          "description": "Destination transport ports or ranges matched by the rule.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["443", "8000-8080"]]
+        },
+        "action": {
+          "$comment": "Interpret this together with the match conditions. A policy can also define default_action for unmatched traffic.",
+          "description": "Action applied when traffic matches the rule.",
+          "type": "string",
+          "examples": ["allow"]
+        },
+        "default_action": {
+          "$comment": "Report the fallback only when it is known for the relevant policy and attachment.",
+          "description": "Action applied when no rule matches the traffic.",
+          "type": "string",
+          "examples": ["deny"]
+        },
+        "rules": {
+          "$comment": "Preserve the evaluation order and duplicate entries. Follow the profile for the fields of each rule.",
+          "description": "Ordered entries that define how a policy handles traffic.",
+          "type": "array",
+          "items": { "type": "object" },
+          "examples": [
+            [
+              {
+                "sequence": 10,
+                "action": "allow",
+                "protocol": "tcp",
+                "source_cidrs": ["192.0.2.0/24"],
+                "destination_ports": ["443"]
+              },
+              {
+                "sequence": 20,
+                "action": "deny",
+                "protocol": "any"
+              }
+            ]
+          ]
+        },
+        "bindings": {
+          "$comment": "For an access control list (ACL), keep each interface identifier paired with the direction in which the list applies.",
+          "description": "Associations between a policy and its interfaces.",
+          "type": "array",
+          "items": { "type": "object" },
+          "examples": [[{"interface_id": "example::TEST-GATEWAY-PORT-01", "direction": "ingress"}]]
+        },
+        "nat_type": {
+          "$comment": "Describe the NAT service as a whole. A specific rule describes its behavior in translation_type.",
+          "description": "Translation behavior reported by the source.",
+          "type": "string",
+          "examples": ["snat"]
+        },
+        "translation_type": {
+          "$comment": "Apply this to a single translation rule. Use nat_type when describing the service.",
+          "description": "Translation behavior represented by the rule.",
+          "type": "string",
+          "examples": ["dnat"]
+        },
+        "translated_addresses": {
+          "$comment": "Omit this list when the translator chooses addresses dynamically.",
+          "description": "Configured translated addresses or inclusive address ranges.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["192.0.2.80"]]
+        },
+        "translated_ports": {
+          "$comment": "Keep the translated ports separate from the ports used to match the original packet.",
+          "description": "Configured translated transport ports or inclusive ranges as strings.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["8443"]]
+        },
+        "dns_server": { "$ref": "#/$defs/resolvers/$defs/dns_server" },
+        "dns_fqdn": {
+          "$comment": "Check the resource type. A load balancer reports a fully qualified domain name (FQDN). A virtual network can report a boolean setting.",
+          "description": "DNS hostname or setting that controls whether a virtual network assigns hostnames.",
+          "type": ["string", "boolean"],
+          "examples": ["TEST-LB-01.example.com", true]
+        },
+        "zone_id": {
+          "$comment": "Reference the DNS zone containing this record. Use zone for the security zone of a firewall port.",
+          "description": "Identifier of the owning DNS zone.",
+          "type": "string",
+          "examples": ["example::TEST-DNS-ZONE-01"]
+        },
+        "record_name": {
+          "$comment": "Keep the DNS owner name separate from the containing zone and the record values.",
+          "description": "DNS owner name.",
+          "type": "string",
+          "examples": ["www.example.com"]
+        },
+        "record_class": {
+          "$comment": "Use the class reported for the DNS record. Its data format is identified by record_type.",
+          "description": "DNS record class.",
+          "type": "string",
+          "examples": ["IN"]
+        },
+        "record_type": {
+          "$comment": "Interpret the entries in values according to the DNS record type.",
+          "description": "DNS resource record type.",
+          "type": "string",
+          "examples": ["A"]
+        },
+        "values": {
+          "$comment": "Interpret each value according to record_type. Preserve the order of the fields within a value.",
+          "description": "Values of a DNS record in presentation format.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["192.0.2.80"]]
+        },
+        "ttl_seconds": {
+          "$comment": "Convert the DNS record lifetime to seconds. Preserve zero when explicitly reported.",
+          "description": "Time to live in seconds.",
+          "type": "integer",
+          "x_osiris_unit": "seconds",
+          "examples": [300]
+        },
+        "ntp_version": {
+          "$comment": "Keep the protocol version separate from the time server’s software version.",
+          "description": "NTP protocol version reported by the source.",
+          "type": "integer",
+          "examples": [4]
+        },
+        "upstream_servers": {
+          "$comment": "A configured upstream server may be unreachable at snapshot time.",
+          "description": "Server addresses or DNS names from which the resource obtains a service.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["time.example.org"]]
+        },
+        "stratum": {
+          "$comment": "Keep the value supplied by the time service. Use synchronized for its reported synchronization state.",
+          "description": "NTP stratum reported by the source.",
+          "type": "integer",
+          "examples": [2]
+        },
+        "synchronized": {
+          "$comment": "Report the observed synchronization state. A list of upstream servers alone does not establish synchronization.",
+          "description": "Whether the source reports synchronization to a time reference.",
+          "type": "boolean",
+          "examples": [true]
+        },
+        "ssid_ids": {
+          "$comment": "Reference each modeled wireless network served by this radio.",
+          "description": "OSIRIS JSON IDs of WLAN profiles served by this radio.",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["example::TEST-SSID-01"]]
+        },
+        "radio_index": {
+          "$comment": "Keep the original numbering even when the first radio has index zero.",
+          "description": "Radio index supplied by the device.",
+          "type": "integer",
+          "examples": [0]
+        },
+        "band": { "$ref": "#/$defs/wireless/$defs/band" },
+        "channel": { "$ref": "#/$defs/wireless/$defs/channel" },
+        "channel_width_mhz": { "$ref": "#/$defs/wireless/$defs/channel_width_mhz" },
+        "tx_power_dbm": {
+          "$comment": "Preserve the reported radio power. Calculating radiated power also requires antenna information.",
+          "description": "Reported radio transmit power in dBm.",
+          "type": "number",
+          "x_osiris_unit": "dBm",
+          "examples": [17]
+        },
+        "client_connection_type": {
+          "$comment": "Use the client’s observed connection, even if its device supports other media.",
+          "description": "Observed attachment medium.",
+          "type": "string",
+          "examples": ["wired"]
+        },
+        "client_operating_system": {
+          "$comment": "Keep the operating system identification supplied by the source. Omit it when unknown.",
+          "description": "Operating system reported or identified by the source.",
+          "type": "string",
+          "examples": ["Linux"]
+        },
+        "connected_at": {
+          "$comment": "Preserve the reported connection time with its time zone. Omit it when the source only reports the collection time.",
+          "description": "Start of the observed client connection.",
+          "type": "string",
+          "format": "date-time",
+          "examples": ["2026-12-13T10:00:00Z"]
+        },
+        "carrier": {
+          "$comment": "The carrier operates the circuit. The inventory provider may be a different organization.",
+          "description": "Connectivity service operator.",
+          "type": "string",
+          "examples": ["Example Carrier"]
+        },
+        "circuit_id": {
+          "$comment": "Preserve the reference issued by the operator. A OSIRIS JSON Producer can assign a separate OSIRIS JSON resource ID.",
+          "description": "Circuit reference assigned by the carrier or service operator.",
+          "type": "string",
+          "examples": ["TEST-CIRCUIT-001"]
+        },
+        "circuit_type": {
+          "$comment": "Keep the technology or service class separate from the carrier name and circuit identifier.",
+          "description": "Circuit technology or service class.",
+          "type": "string",
+          "examples": ["ethernet"]
+        },
+        "pon_type": {
+          "$comment": "Use the optical access technology reported by the terminal. The equipment model goes in model.",
+          "description": "Passive optical network technology reported by the device.",
+          "type": "string",
+          "examples": ["gpon"]
+        },
+        "optical_rx_power_dbm": {
+          "$comment": "Keep the sign of the reading. Use optical_tx_power_dbm for the opposite direction.",
+          "description": "Observed optical receive power in dBm.",
+          "type": "number",
+          "x_osiris_unit": "dBm",
+          "examples": [-18.5]
+        },
+        "optical_tx_power_dbm": {
+          "$comment": "Use the transmit reading from this optical terminal. The receive reading is a separate measurement.",
+          "description": "Observed optical transmit power in dBm.",
+          "type": "number",
+          "x_osiris_unit": "dBm",
+          "examples": [2.4]
+        },
+        "modem_id": {
+          "$comment": "Reference the modem that serves the data interface when it is modeled separately.",
+          "description": "Modem serving the cellular data interface.",
+          "type": "string",
+          "examples": ["example::TEST-MODEM-01"]
+        },
+        "modem_type": {
+          "$comment": "Identify the modem family. Use access_technology on the interface for the current radio connection.",
+          "description": "Access technology family implemented by the modem.",
+          "type": "string",
+          "examples": ["cellular"]
+        },
+        "imei": {
+          "$comment": "Preserve leading zeros and keep the equipment identifier separate from SIM identifiers.",
+          "description": "Cellular equipment identifier reported as text.",
+          "type": "string",
+          "examples": ["000000000000000"]
+        },
+        "sim_slot_count": {
+          "$comment": "Count physical slots. Embedded SIM profiles and active connections have separate identities.",
+          "description": "Number of physical SIM slots reported by the modem.",
+          "type": "integer",
+          "examples": [2]
+        },
+        "active_sim_slot": {
+          "$comment": "Preserve the modem’s slot label, including its numbering convention.",
+          "description": "Label of the active physical SIM slot.",
+          "type": "string",
+          "examples": ["SIM1"]
+        },
+        "operator": {
+          "$comment": "Use the serving mobile network. It can differ from the home operator while roaming.",
+          "description": "Serving mobile operator name reported by the source.",
+          "type": "string",
+          "examples": ["Example Mobile"]
+        },
+        "access_technology": {
+          "$comment": "Use the observed technology on the cellular interface. Configured preferences can differ.",
+          "description": "Radio access technology in use on the cellular interface.",
+          "type": "string",
+          "examples": ["lte"]
+        },
+        "registration_status": {
+          "$comment": "Cellular registration alone does not establish an active data connection.",
+          "description": "Mobile network registration state, separate from data connectivity.",
+          "type": "string",
+          "examples": ["registered"]
+        },
+        "roaming": {
+          "$comment": "Use the reported roaming state. A change in the serving operator alone is insufficient to establish it.",
+          "description": "Whether the source reports roaming on the serving network.",
+          "type": "boolean",
+          "examples": [false]
+        },
+        "apn": {
+          "$comment": "Use the APN selected for this data connection. The modem may have other configured APNs.",
+          "description": "Access point name (APN) selected for the cellular data connection.",
+          "type": "string",
+          "examples": ["mobile.example.net"]
+        },
+        "rsrp_dbm": {
+          "$comment": "Report the observed value when the radio technology exposes this measurement.",
+          "description": "Reference signal received power in dBm.",
+          "type": "number",
+          "x_osiris_unit": "dBm",
+          "examples": [-95]
+        },
+        "rsrq_db": {
+          "$comment": "Report quality in dB. Use rsrp_dbm for received power.",
+          "description": "Observed reference-signal received quality.",
+          "type": "number",
+          "x_osiris_unit": "dB",
+          "examples": [-10]
+        },
+        "sinr_db": {
+          "$comment": "Use the radio’s ratio in dB. A signal power reading in dBm measures a different quantity.",
+          "description": "Observed signal-to-interference-plus-noise ratio.",
+          "type": "number",
+          "x_osiris_unit": "dB",
+          "examples": [18.5]
+        }
+      },
+      "examples": [
+        {
+          "primary_ip_address": "192.0.2.1",
+          "ip_address": ["192.0.2.1", "2001:db8::1"]
+        },
+        {
+          "primary_management_ip": "192.0.2.10",
+          "management_ip": ["192.0.2.10", "2001:db8::10"]
+        },
+        {
+          "private_ip_address": "192.0.2.45",
+          "public_ip_address": "203.0.113.10"
+        }
+      ]
+    },
+    "address": {
+      "type": "string",
+      "anyOf": [{"format": "ipv4"}, {"format": "ipv6"}]
+    },
+    "addressList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/address" }
+    },
+    "addressOrList": {
+      "oneOf": [{"$ref": "#/$defs/address"}, {"$ref": "#/$defs/addressList"}]
+    }
+  },
+  "examples": [
+    {
+      "manufacturer": "Cisco",
+      "model": "ASR 1001-X",
+      "version": "IOS XE 17.9.3",
+      "routing_protocol": ["bgp", "ospf"],
+      "management_ip": "192.0.2.1"
+    },
+    {
+      "private_ip": "192.0.2.45"
+    },
+    {
+      "ip_address": "198.51.100.2/30"
+    },
+    {
+      "management_ips": ["192.0.2.52"]
+    }
+  ]
+}

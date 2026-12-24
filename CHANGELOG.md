@@ -48,6 +48,8 @@ The OSIRIS JSON Lexicon.
   (ODR-0003)
 - OSIRIS JSON Producer log contract `1.1.0-draft.1` and its
   machine-readable operational log vocabulary
+- OSIRIS JSON Lexicon v1.1 naming conventions for resource, connection
+  and group types, shared properties and family-specific properties.
 
 ### Changed
 

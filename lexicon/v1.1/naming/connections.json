@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://osirisjson.org/lexicon/v1.1/naming/connections.json",
+  "title": "OSIRIS JSON v1.1 Connection Type Naming Conventions",
+  "description": "Defines naming conventions for OSIRIS JSON connection types. Connection types identify relationships between resources and consist of one or more dot-separated lowercase alphanumeric segments.",
+  "$comment": "Validate the connection's type string. Use a single segment for a general relationship such as contains or a dotted type such as physical.ethernet for a more specific relationship.",
+  "type": "string",
+  "pattern": "^[a-z0-9]+(?:\\.[a-z0-9]+)*$",
+  "examples": [
+    "contains",
+    "dependency",
+    "network",
+    "dataflow",
+    "physical.ethernet"
+  ]
+}

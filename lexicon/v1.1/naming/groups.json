@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://osirisjson.org/lexicon/v1.1/naming/groups.json",
+  "title": "OSIRIS JSON v1.1 Group Type Naming Conventions",
+  "description": "Defines naming conventions for OSIRIS JSON group types. Group types classify collections of resources and consist of at least two dot-separated lowercase alphanumeric segments.",
+  "$comment": "Validate the group's type string. Use type for the classification, such as physical.rack, and name for the display label, such as Rack 12.",
+  "type": "string",
+  "pattern": "^[a-z0-9]+(?:\\.[a-z0-9]+)+$",
+  "examples": [
+    "network.vpc",
+    "physical.rack"
+  ]
+}

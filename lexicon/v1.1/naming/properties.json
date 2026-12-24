@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://osirisjson.org/lexicon/v1.1/naming/properties.json",
+  "title": "OSIRIS JSON v1.1 Shared Property Naming Conventions",
+  "description": "Defines shared property naming conventions, value types and units across OSIRIS JSON resource families. All properties are optional. Additional properties are permitted subject to the applicable naming conventions.",
+  "$comment": "Define each shared property once here. Family schemas inherit these definitions through $ref. Keep constraints specific to a resource type in its profile. Select #/$defs/proposals to review alternative spellings of shared property names.",
+  "type": "object",
+  "propertyNames": { "$ref": "#/$defs/propertyName" },
+  "properties": {
+    "bandwidth_mbps": {
+      "$comment": "For a circuit, report provisioned capacity. Use speed_mbps for the speed of an individual port.",
+      "description": "Bandwidth in megabits per second.",
+      "type": "number",
+      "x_osiris_unit": "Mbps",
+      "examples": [1000]
+    },
+    "manufacturer": {
+      "$comment": "Use the reported hardware manufacturer. Omit this property for logical resources such as a public provider VPC (virtual private cloud) or when the manufacturer is unknown. Do not infer it from provider.name.",
+      "description": "Manufacturer of the equipment.",
+      "type": "string",
+      "examples": ["Dell"]
+    },
+    "model": {
+      "$comment": "Keep the model designation separate from the individual device serial number.",
+      "description": "Model of a device or appliance.",
+      "type": "string",
+      "examples": ["PowerEdge R770"]
+    },
+    "node_count": {
+      "$comment": "Use the count reported for the whole cluster, even if the snapshot includes only some nodes.",
+      "description": "Number of nodes in the cache or cluster.",
+      "type": "integer",
+      "examples": [2]
+    },
+    "protocol": {
+      "$comment": "Follow the resource profile. A VPN can report a single protocol such as ikev2. A load balancer can list several protocols under the same key.",
+      "description": "Protocol or protocols used by the resource.",
+      "type": ["string", "array"],
+      "items": { "type": "string" },
+      "examples": ["nfs", ["nfs", "smb"], "ikev2", ["http", "https"]]
+    },
+    "protocols": {
+      "$comment": "Follow the resource profile when choosing between protocol and protocols. For protocols, use an array even for a single entry.",
+      "description": "Protocols supported by the resource.",
+      "type": "array",
+      "items": { "type": "string" },
+      "examples": [["iscsi", "fc"], ["udp", "tcp", "dot"], ["OMP", "NETCONF", "DTLS"]]
+    },
+    "role": {
+      "$comment": "Interpret the value in context. A WAN port and a recursive DNS resolver describe different functions.",
+      "description": "Function the resource performs in its environment.",
+      "type": "string",
+      "examples": ["hypervisor"]
+    },
+    "serial_number": {
+      "$comment": "Keep leading zeros and any letters supplied by the manufacturer. The provider may use a different native ID.",
+      "description": "Hardware serial number assigned by the manufacturer.",
+      "type": "string",
+      "examples": ["TST0000001", "TST-CHASSIS-01"]
+    },
+    "size_bytes": {
+      "$comment": "Use the source byte count when available. When converting, distinguish decimal GB (1000000000 bytes) from binary GiB (1073741824 bytes).",
+      "description": "Storage capacity or allocation in bytes.",
+      "type": "integer",
+      "minimum": 0,
+      "x_osiris_unit": "bytes",
+      "examples": [100000000000]
+    },
+    "version": {
+      "$comment": "Keep the value as text so build identifiers and trailing zeros survive export.",
+      "description": "Version of the orchestrator, firmware, software, operating system.",
+      "type": "string",
+      "examples": ["1.28.5"]
+    }
+  },
+  "additionalProperties": { "$ref": "#/$defs/nestedValue" },
+  "$defs": {
+    "propertyName": {
+      "description": "Use lowercase snake_case for portable names. Keep the same spelling across exports and include units where applicable.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
+      "examples": ["serial_number", "private_ip"]
+    },
+    "nestedValue": {
+      "description": "Apply shared naming and value rules to nested objects, including objects inside arrays.",
+      "if": { "type": "object" },
+      "then": { "$ref": "#" },
+      "items": { "$ref": "#/$defs/nestedValue" }
+    },
+    "proposals": {
+      "title": "Proposed Shared Property Naming Conventions",
+      "description": "Optional naming checks under review for shared properties.",
+      "$comment": "Review alternative spellings against their proposed replacements. Confirm semantic equivalence before renaming existing properties.",
+      "$ref": "#",
+      "propertyNames": {
+        "not": {
+          "anyOf": [
+            {
+              "enum": ["serial", "serial_no", "serial_num", "serialnumber"],
+              "x_osiris_replacement": "serial_number"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "manufacturer": "Example Networks",
+      "model": "TEST-EDGE-01",
+      "serial_number": "TST0000001"
+    },
+    {
+      "protocol": "nfs",
+      "size_bytes": 100000000000
+    }
+  ]
+}
