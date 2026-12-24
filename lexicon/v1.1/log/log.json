@@ -4,7 +4,7 @@
     "version": "1.1.0-draft.1",
     "status": "draft",
     "introduced": "2026-12-12",
-    "normative_document": "https://github.com/osirisjson/osiris/blob/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.1/OSIRIS-PRODUCER-LOG-CONTRACT.md",
+    "normative_document": "https://github.com/osirisjson/osiris/blob/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md",
     "schema_file": "../osiris.log.schema.json",
     "schema_id": "osiris.log.schema.json",
     "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
@@ -900,7 +900,7 @@
       "unit": "count"
     },
     "discovered": {
-      "description": "Distinct source resource candidates discovered, before OSIRIS filtering and normalization.",
+      "description": "Distinct source resource candidates discovered, before OSIRIS JSON filtering and normalization.",
       "location": "record",
       "schema": {
         "type": "integer",
