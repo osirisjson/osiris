@@ -197,7 +197,7 @@ validates these examples with the [OSIRIS JSON SDK](https://github.com/osirisjso
 
 For a resource module, the SDK checks `osiris_example_resource` against
 the core resource schema, the type's property profile and the applicable
-naming rules. Use a development build that lists `taxonomy check` in
+naming rules. Use a development build that lists `lexicon check` in
 `osirisjson --help`. [ODR-0003](../../../docs/decisions/v1.1/ODR-0003-OSIRIS-JSON-LEXICON.md#5-repository-and-sdk-migration)
 records the planned rename to `lexicon check`.
 
@@ -206,8 +206,8 @@ modes on the same sources. Include the category path to see findings
 in resource examples as well as in the naming schemas.
 
 ```sh
-osirisjson taxonomy check --mode documented lexicon/v1.1/naming lexicon/v1.1/resources/network
-osirisjson taxonomy check --mode draft lexicon/v1.1/naming lexicon/v1.1/resources/network
+osirisjson lexicon check --mode documented lexicon/v1.1/naming lexicon/v1.1/resources/network
+osirisjson lexicon check --mode draft lexicon/v1.1/naming lexicon/v1.1/resources/network
 ```
 
 For example, find `network.interface` in `resources/network/interfaces.json`
