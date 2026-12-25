@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "contract": "osirisjson-log-record-codes",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-25",
+    "description": "Diagnostics for individual lines and records in JSON Lines logs from OSIRIS JSON Producers. These checks have no document validation stage and do not determine whether an OSIRIS JSON snapshot is valid.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "severity_levels": {
+    "error": {
+      "description": "The line or record failed a check, or the validator could not check the declared log contract version.",
+      "action": "For an unsupported version, use a validator that supports the declared contract. Otherwise check the reported line and correct the Producer or the log capture process."
+    }
+  },
+  "codes": {
+    "L-LIN-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Line is not valid JSON",
+      "description": "Each line must contain exactly one UTF-8 JSON value without a byte order mark. An interrupted write can leave an incomplete value on the last line.",
+      "tags": [
+        "line",
+        "syntax"
+      ]
+    },
+    "L-LIN-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Blank line",
+      "description": "Each line must contain a record. Empty lines and lines containing only whitespace are invalid.",
+      "tags": [
+        "line",
+        "syntax"
+      ]
+    },
+    "L-LIN-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Last line has no newline",
+      "description": "Every record, including the last one, must end with a newline. Report this when the last line contains a complete JSON value without its terminator.",
+      "tags": [
+        "line",
+        "syntax"
+      ]
+    },
+    "L-LIN-004": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Repeated member name",
+      "description": "Each member name must be unique within its object, including inside generator and scope. Check for duplicates before a decoder can discard a value.",
+      "tags": [
+        "line",
+        "structural"
+      ]
+    },
+    "L-REC-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Record is not a JSON object",
+      "description": "Each log record must be a JSON object. A valid JSON array, scalar or null cannot represent a record.",
+      "tags": [
+        "record",
+        "structural"
+      ]
+    },
+    "L-REC-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Unsupported log contract version",
+      "description": "The declared log_contract_version is well formed but unsupported by the validator. Report only this record diagnostic and skip further record and event checks. This finding does not establish whether the record conforms to its declared version.",
+      "tags": [
+        "record",
+        "version"
+      ]
+    },
+    "L-REC-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Required record attribute missing",
+      "description": "Every record must include the attributes in record.required of log/log.json. The generator and scope objects must also include their own required members.",
+      "tags": [
+        "record",
+        "required"
+      ]
+    },
+    "L-REC-004": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Unknown or misplaced attribute",
+      "description": "The attribute is unknown or appears in the wrong location. Only registered attributes are allowed at the top level and inside generator and scope. Aliases are prohibited.",
+      "tags": [
+        "record",
+        "structural"
+      ]
+    },
+    "L-REC-005": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Invalid attribute value",
+      "description": "The attribute has the wrong type, format, pattern, range or registered value. Use this code only when no more specific diagnostic describes the same problem.",
+      "tags": [
+        "record",
+        "value"
+      ]
+    },
+    "L-EVT-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Event is not registered",
+      "description": "The event name is absent from the events registry in log/log.json. Skip checks that depend on the event definition.",
+      "tags": [
+        "event",
+        "value"
+      ]
+    },
+    "L-EVT-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Required event attribute missing",
+      "description": "The record is missing an attribute listed in required_attributes for this event.",
+      "tags": [
+        "event",
+        "required"
+      ]
+    },
+    "L-EVT-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Attribute not allowed for this event",
+      "description": "The record contains a registered attribute that neither the common record rules nor this event allows.",
+      "tags": [
+        "event",
+        "structural"
+      ]
+    },
+    "L-EVT-004": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Message differs from the registered event message",
+      "description": "The message must match the static text in the event definition. Put variable data in attributes.",
+      "tags": [
+        "event",
+        "message"
+      ]
+    },
+    "L-EVT-005": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Severity does not follow the event rules",
+      "description": "The severity must follow the first matching severity rule or the event default if none match. It must also be allowed for every attribute present.",
+      "tags": [
+        "event",
+        "severity"
+      ]
+    },
+    "L-EVT-006": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Scope does not match the event",
+      "description": "Events with scope 'run' allow run fields. Events with scope 'target' or 'document' allow target fields. For 'either', use one set without mixing run-only and target-only fields.",
+      "tags": [
+        "event",
+        "scope"
+      ]
+    },
+    "L-EVT-007": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Event constraint not met",
+      "description": "The record violates an event constraint in log/log.json. For example, document_written requires path for a file destination and forbids it for stdout.",
+      "tags": [
+        "event",
+        "constraint"
+      ]
+    }
+  }
+}
