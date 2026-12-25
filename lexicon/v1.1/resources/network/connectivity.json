@@ -1,0 +1,662 @@
+{
+  "metadata": {
+    "contract": "osirisjson-resource-lexicon",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-13",
+    "schema_file": "../../osiris.lexicon.schema.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Draft OSIRIS JSON Lexicon definitions and optional property profiles for connections between networks, sites and services, including peering, private endpoints, VPNs, circuits and tunnels.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "family": "network",
+  "category": "connectivity",
+  "resources": [
+    {
+      "kind": "resource",
+      "type": "network.vpc.peering",
+      "approval_status": "draft",
+      "title": "Virtual Network Peering",
+      "definition": "A managed link between two virtual networks that lets them exchange traffic privately over the provider's network. Each side can have its own access settings.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies the peering itself, for example by a request ID, an approval state or settings that control traffic between the two networks."
+      ],
+      "do_not_use": [
+        "If the source shows only that two networks are connected, describe their relationship with a connection.",
+        "Use network.endpoint for private access to a particular service, network.vpn for a virtual private network service and network.gateway for a device or service that provides transit between networks."
+      ],
+      "related_types": [
+        "network.vpc",
+        "network.gateway",
+        "network.vpn",
+        "network.endpoint"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.vpc.peering. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "source_vpc_id": {
+            "type": "string",
+            "description": "Identifier of the virtual network that requested the peering. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-VPC-01"
+            ]
+          },
+          "peer_vpc_id": {
+            "type": "string",
+            "description": "Identifier of the virtual network at the other end of the peering from source_vpc_id. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-VPC-02"
+            ]
+          },
+          "peer_account": {
+            "type": "string",
+            "description": "Account, subscription or project ID for the owner of the other virtual network. Both networks can belong to the same account.",
+            "examples": [
+              "TEST-ACCOUNT-02"
+            ]
+          },
+          "peer_region": {
+            "type": "string",
+            "description": "Provider's geographic region for the other virtual network. The networks can share a region.",
+            "examples": [
+              "MXP"
+            ]
+          },
+          "allow_forwarded_traffic": {
+            "type": "boolean",
+            "description": "Whether the local network accepts traffic that the peer forwards from elsewhere, for example from a branch office.",
+            "examples": [
+              false
+            ]
+          },
+          "allow_gateway_transit": {
+            "type": "boolean",
+            "description": "Whether the peer may use the local network's gateway to reach other networks, for example an office network connected to that gateway.",
+            "examples": [
+              false
+            ]
+          },
+          "dns_resolution_enabled": {
+            "type": "boolean",
+            "description": "Whether clients can use the Domain Name System (DNS) to resolve names to private addresses across the peering.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-VPC-PEERING-01",
+        "type": "network.vpc.peering",
+        "name": "TEST-VPC-PEERING-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-VPC-PEERING-01"
+        },
+        "status": "active",
+        "properties": {
+          "source_vpc_id": "example::TEST-VPC-01",
+          "peer_vpc_id": "example::TEST-VPC-02",
+          "allow_forwarded_traffic": false,
+          "dns_resolution_enabled": true
+        }
+      },
+      "draft_notes": [
+        "The draft permits OSIRIS JSON or native VPC references. We prefer OSIRIS JSON IDs in new mappings; this advisory preference is not a core referential-integrity rule for properties. Do not infer universal transitivity or DNS behavior across providers."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.endpoint",
+      "approval_status": "draft",
+      "title": "Private Service Endpoint",
+      "definition": "A service endpoint lets clients in a virtual network reach a specific service or resource privately, without sending traffic over the public internet.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source exposes a private way to reach a service, such as a dedicated interface or a gateway route to a storage service. An endpoint can have its own identity without having its own IP address."
+      ],
+      "do_not_use": [
+        "Use network.vpc.peering when two virtual networks agree to exchange traffic.",
+        "If the source identifies only a client, interface or allocated address, use network.client, network.interface or network.ip as appropriate. A private address alone does not establish a service endpoint."
+      ],
+      "related_types": [
+        "network.vpc",
+        "network.subnet",
+        "network.interface",
+        "network.vpc.peering",
+        "network.client",
+        "network.ip"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.endpoint. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "endpoint_type": {
+            "type": "string",
+            "description": "How clients reach the service, for example through a private network interface or a gateway route.",
+            "examples": [
+              "interface"
+            ],
+            "x_osiris_suggested_values": [
+              "interface",
+              "gateway",
+              "private_endpoint",
+              "private_service_connect"
+            ]
+          },
+          "service_name": {
+            "type": "string",
+            "description": "Name or provider identifier of the service reached through the endpoint.",
+            "examples": [
+              "service.example.com"
+            ]
+          },
+          "private_ip_address": {
+            "description": "Private IP address or list of addresses assigned to the endpoint. Omit this field when the endpoint works through routes alone.",
+            "examples": [
+              "192.0.2.45"
+            ],
+            "oneOf": [
+              {
+                "anyOf": [
+                  { "type": "string", "format": "ipv4" },
+                  { "type": "string", "format": "ipv6" }
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "type": "string", "format": "ipv4" },
+                    { "type": "string", "format": "ipv6" }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-ENDPOINT-01",
+        "type": "network.endpoint",
+        "name": "TEST-ENDPOINT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-ENDPOINT-01"
+        },
+        "status": "active",
+        "properties": {
+          "endpoint_type": "interface",
+          "service_name": "service.example.com",
+          "private_ip_address": "192.0.2.45"
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.vpn",
+      "approval_status": "draft",
+      "title": "Virtual Private Network",
+      "definition": "A virtual private network (VPN) service, connection or dedicated gateway that encrypts traffic between sites or between remote users and a network.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a VPN, such as a connection between two offices or a service that gives remote users access to an internal network.",
+        "A dedicated VPN gateway can represent the service when the source manages it as one resource."
+      ],
+      "do_not_use": [
+        "Use network.tunnel for an individual path that carries encapsulated packets when the source distinguishes that path from the VPN service. A VPN can use several tunnels.",
+        "Use network.gateway or network.firewall for the whole device when VPN access is one of its features. Add a VPN resource only if the source identifies it separately."
+      ],
+      "related_types": [
+        "network.gateway",
+        "network.tunnel",
+        "network.tunnel.endpoint",
+        "network.firewall"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.vpn. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "vpn_type": {
+            "type": "string",
+            "description": "VPN connection or routing model. For example, site-to-site describes who connects, while route-based describes how the VPN selects traffic.",
+            "examples": [
+              "site-to-site"
+            ],
+            "x_osiris_suggested_values": [
+              "site-to-site",
+              "point-to-site",
+              "route-based",
+              "policy-based"
+            ]
+          },
+          "protocol": {
+            "type": "string",
+            "description": "Protocol the VPN uses to carry traffic or negotiate encryption keys.",
+            "examples": [
+              "ipsec"
+            ],
+            "x_osiris_suggested_values": [
+              "ipsec",
+              "ikev2",
+              "openvpn",
+              "wireguard"
+            ]
+          },
+          "local_ip_address": {
+            "type": "string",
+            "description": "IP address of the gateway at the local end of the VPN. Use the same point of view for the local and remote subnets.",
+            "examples": [
+              "198.51.100.10"
+            ]
+          },
+          "remote_ip_address": {
+            "type": "string",
+            "description": "IP address of the gateway at the other end of the VPN.",
+            "examples": [
+              "203.0.113.45"
+            ]
+          },
+          "local_subnets": {
+            "type": "array",
+            "description": "Network prefixes on the local side that the remote side can reach through the VPN.",
+            "examples": [
+              [
+                "192.0.2.0/25"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "remote_subnets": {
+            "type": "array",
+            "description": "Network prefixes on the remote side that the local side can reach through the VPN.",
+            "examples": [
+              [
+                "192.0.2.128/25"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "bgp_enabled": {
+            "type": "boolean",
+            "description": "Whether the VPN peers use the Border Gateway Protocol (BGP) to exchange routes.",
+            "examples": [
+              true
+            ]
+          },
+          "asn": {
+            "type": "integer",
+            "description": "Autonomous system number (ASN) identifying the local routing domain in a BGP session.",
+            "examples": [
+              64512
+            ],
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "peer_asn": {
+            "type": "integer",
+            "description": "Autonomous system number (ASN) identifying the routing domain at the other end of the BGP session.",
+            "examples": [
+              64513
+            ],
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "peer_resource_id": {
+            "type": "string",
+            "description": "Identifier of the VPN resource at the other end of the connection. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-VPN-02"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-VPN-01",
+        "type": "network.vpn",
+        "name": "TEST-VPN-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-VPN-01"
+        },
+        "status": "active",
+        "properties": {
+          "vpn_type": "site-to-site",
+          "protocol": "ipsec",
+          "local_ip_address": "198.51.100.10",
+          "remote_ip_address": "203.0.113.45",
+          "local_subnets": [
+            "192.0.2.0/25"
+          ],
+          "remote_subnets": [
+            "192.0.2.128/25"
+          ],
+          "bgp_enabled": true,
+          "asn": 64512,
+          "peer_asn": 64513
+        }
+      },
+      "draft_notes": [
+        "No credentials or private keys belong in the profile."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.circuit",
+      "approval_status": "draft",
+      "title": "Network Circuit",
+      "definition": "A provisioned communications service that carries traffic between locations or networks, such as a leased line, an optical circuit or a dedicated connection to a provider.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source tracks the service separately from the equipment at either end. A circuit reference, contracted capacity or service status can help identify it."
+      ],
+      "do_not_use": [
+        "If only a cable or a link between ports is known, represent it as a connection.",
+        "Use network.tunnel for a logical path that wraps packets for transport over an existing network."
+      ],
+      "related_types": [
+        "network.gateway",
+        "network.router.port",
+        "network.ont",
+        "network.tunnel"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.circuit. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "circuit_id": {
+            "type": "string",
+            "description": "Circuit reference assigned by the carrier or service operator.",
+            "examples": [
+              "TEST-CIRCUIT-001"
+            ]
+          },
+          "carrier": {
+            "type": "string",
+            "description": "Organization supplying the connection. The inventory system named in provider.name may be different.",
+            "examples": [
+              "Example Carrier"
+            ]
+          },
+          "circuit_type": {
+            "type": "string",
+            "description": "Technology or service used for the circuit, such as a leased line or a dedicated carrier connection.",
+            "examples": [
+              "ethernet"
+            ],
+            "x_osiris_suggested_values": [
+              "ethernet",
+              "mpls",
+              "dwdm",
+              "leased-line",
+              "cloud-interconnect"
+            ]
+          },
+          "bandwidth_mbps": {
+            "type": "number",
+            "description": "Capacity provisioned for the circuit in megabits per second. Actual traffic can vary over time.",
+            "examples": [
+              1000
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "Mbps"
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-CIRCUIT-01",
+        "type": "network.circuit",
+        "name": "TEST-CIRCUIT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-CIRCUIT-01"
+        },
+        "status": "active",
+        "properties": {
+          "circuit_id": "TEST-CIRCUIT-001",
+          "carrier": "Example Carrier",
+          "circuit_type": "ethernet",
+          "bandwidth_mbps": 1000
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.tunnel",
+      "approval_status": "draft",
+      "title": "Network Tunnel",
+      "definition": "A path that carries traffic across another network by wrapping the original packets inside an outer protocol.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source tracks the tunnel itself, for example by its local and remote addresses or its operational state. A tunnel can carry encrypted or unencrypted traffic."
+      ],
+      "do_not_use": [
+        "Use network.tunnel.endpoint for one end of the path, network.vxlan for a virtual network segment or network.vpn for the overall private network service.",
+        "Use network.router.port for a router's local tunnel interface. If the source shows only a relationship between two resources, use a connection."
+      ],
+      "related_types": [
+        "network.vpn",
+        "network.vxlan",
+        "network.tunnel.endpoint",
+        "network.router.port"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.tunnel. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "description": "Protocol that wraps packets for transport through the tunnel.",
+            "examples": [
+              "gre"
+            ],
+            "x_osiris_suggested_values": [
+              "gre",
+              "ipip",
+              "vxlan",
+              "geneve",
+              "ipsec"
+            ]
+          },
+          "local_ip_address": {
+            "type": "string",
+            "description": "Local IP address in the outer packet header that carries traffic through the tunnel.",
+            "examples": [
+              "198.51.100.10"
+            ]
+          },
+          "remote_ip_address": {
+            "type": "string",
+            "description": "IP address of the remote tunnel endpoint when the tunnel has a single destination.",
+            "examples": [
+              "203.0.113.10"
+            ]
+          },
+          "tunnel_key": {
+            "type": "string",
+            "description": "Identifier used to distinguish tunnel traffic. Never include secret keys or credentials.",
+            "examples": [
+              "100"
+            ]
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-TUNNEL-01",
+        "type": "network.tunnel",
+        "name": "TEST-TUNNEL-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-TUNNEL-01"
+        },
+        "status": "active",
+        "properties": {
+          "protocol": "gre",
+          "local_ip_address": "198.51.100.10",
+          "remote_ip_address": "203.0.113.10",
+          "mtu": 1476
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.tunnel.endpoint",
+      "approval_status": "draft",
+      "title": "Tunnel Endpoint",
+      "definition": "One end of a tunnel, where a device or service wraps packets for transport or removes the outer headers on arrival.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source tracks where traffic enters or leaves the tunnel. For example, one VXLAN tunnel endpoint can serve several virtual Ethernet segments."
+      ],
+      "do_not_use": [
+        "Use network.tunnel for the entire path and network.vxlan for a segment carried over that path.",
+        "If only the local interface is known, keep its interface type. Create a separate endpoint only when the source distinguishes it from the interface."
+      ],
+      "related_types": [
+        "network.tunnel",
+        "network.vxlan",
+        "network.interface",
+        "network.gateway.port"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.tunnel.endpoint. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "description": "Protocol this endpoint uses to wrap or unwrap packets.",
+            "examples": [
+              "vxlan"
+            ],
+            "x_osiris_suggested_values": [
+              "vxlan",
+              "geneve",
+              "gre",
+              "ipsec"
+            ]
+          },
+          "local_ip_address": {
+            "type": "string",
+            "description": "IP address that other tunnel endpoints use to reach this endpoint over the underlying network.",
+            "examples": [
+              "192.0.2.10"
+            ]
+          },
+          "interface_id": {
+            "type": "string",
+            "description": "Identifier of the interface hosting the tunnel endpoint. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-INTERFACE-01"
+            ]
+          },
+          "vni": {
+            "type": "array",
+            "description": "List of VXLAN network identifiers (VNIs). Each number identifies a virtual Ethernet segment this endpoint serves.",
+            "examples": [
+              [
+                10100,
+                10200
+              ]
+            ],
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16777215
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-TUNNEL-ENDPOINT-01",
+        "type": "network.tunnel.endpoint",
+        "name": "TEST-TUNNEL-ENDPOINT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-TUNNEL-ENDPOINT-01"
+        },
+        "status": "active",
+        "properties": {
+          "protocol": "vxlan",
+          "local_ip_address": "192.0.2.10",
+          "vni": [
+            10100,
+            10200
+          ]
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ],
+      "references": [
+        "https://www.rfc-editor.org/rfc/rfc7348#section-5"
+      ]
+    }
+  ]
+}

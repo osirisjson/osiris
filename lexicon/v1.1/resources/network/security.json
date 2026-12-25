@@ -1,0 +1,889 @@
+{
+  "metadata": {
+    "contract": "osirisjson-resource-lexicon",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-13",
+    "schema_file": "../../osiris.lexicon.schema.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Draft OSIRIS JSON Lexicon definitions and optional property profiles for firewalls, security groups, access control lists and rules that filter traffic or translate addresses and ports.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "family": "network",
+  "category": "security",
+  "resources": [
+    {
+      "kind": "resource",
+      "type": "network.firewall",
+      "approval_status": "draft",
+      "title": "Network Firewall",
+      "definition": "A device or service that inspects network traffic and applies security rules to decide what traffic can pass.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The inventory tracks the system that enforces the policy. It can be a dedicated appliance, software running on a host or a managed service."
+      ],
+      "do_not_use": [
+        "Use network.firewall.port for an interface, network.firewall.rule for one rule and network.security.group for a set of rules applied to selected resources.",
+        "If filtering is one feature of a gateway, identify a separate firewall only when the source does."
+      ],
+      "related_types": [
+        "network.firewall.port",
+        "network.firewall.rule",
+        "network.security.group",
+        "network.cluster"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.firewall. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "description": "Organization that made the hardware. Omit this field for a service with no identified hardware. The inventory provider may be a different organization.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model designation of the device or virtual appliance.",
+            "examples": [
+              "TEST-EDGE-01"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Operating system or firmware version running on this resource.",
+            "examples": [
+              "1.0.0"
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number assigned to the hardware by its manufacturer. Keep letters and leading zeros.",
+            "examples": [
+              "TST0000001"
+            ]
+          },
+          "management_ip": {
+            "type": "string",
+            "description": "IPv4 or IPv6 address used to administer the device. Use its primary management address when the source identifies one.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "firewall_type": {
+            "type": "string",
+            "description": "How the firewall is deployed, for example as hardware, a virtual appliance or a managed public or hyperscaler service.",
+            "examples": [
+              "hardware"
+            ],
+            "x_osiris_suggested_values": [
+              "hardware",
+              "virtual",
+              "cloud-native"
+            ]
+          },
+          "ha_enabled": {
+            "type": "boolean",
+            "description": "Whether the firewall is configured to keep operating if a member fails.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-FIREWALL-01",
+        "type": "network.firewall",
+        "name": "TEST-FIREWALL-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-FIREWALL-01"
+        },
+        "status": "active",
+        "properties": {
+          "manufacturer": "Example Networks",
+          "model": "TEST-FIREWALL",
+          "firewall_type": "hardware",
+          "ha_enabled": true,
+          "management_ip": "192.0.2.20"
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.firewall.rule",
+      "approval_status": "draft",
+      "title": "Firewall Rule",
+      "definition": "An individual filtering rule that matches traffic and specifies what to do with it, for example allowing requests to a service or blocking traffic from a network.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a rule separately within a firewall or policy. It can be tracked even if its position in the policy changes."
+      ],
+      "do_not_use": [
+        "Use network.firewall for a device or service and network.acl or network.security.group for a collection of rules.",
+        "Use network.nat.rule for address or port translation. A log entry describing a packet is an observation of traffic."
+      ],
+      "related_types": [
+        "network.firewall",
+        "network.security.group",
+        "network.acl",
+        "network.nat.rule"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.firewall.rule. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "What the rule does when traffic matches, for example allowing, blocking or logging it.",
+            "examples": [
+              "allow"
+            ],
+            "x_osiris_suggested_values": [
+              "allow",
+              "deny",
+              "reject",
+              "log"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "description": "Traffic direction at the interface or resource where the rule applies. Ingress means incoming traffic and egress means outgoing traffic.",
+            "examples": [
+              "ingress"
+            ],
+            "x_osiris_suggested_values": [
+              "ingress",
+              "egress",
+              "both"
+            ]
+          },
+          "protocol": {
+            "type": "string",
+            "description": "IP protocol name or identifier the rule matches. Use the source's value when the rule matches any protocol.",
+            "examples": [
+              "tcp"
+            ],
+            "x_osiris_suggested_values": [
+              "tcp",
+              "udp",
+              "icmp",
+              "icmpv6",
+              "any"
+            ]
+          },
+          "source_cidrs": {
+            "type": "array",
+            "description": "Source IP networks that match the rule, written as addresses with prefix lengths.",
+            "examples": [
+              [
+                "192.0.2.0/24"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "destination_cidrs": {
+            "type": "array",
+            "description": "Destination IP networks that match the rule, written as addresses with prefix lengths.",
+            "examples": [
+              [
+                "198.51.100.0/24"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "destination_ports": {
+            "type": "array",
+            "description": "Destination transport ports or inclusive ranges written as strings, such as \"443\" or \"8000-8080\". Omit this field when the rule does not restrict ports.",
+            "examples": [
+              [
+                "443",
+                "8000-8080"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "priority": {
+            "type": "integer",
+            "description": "Priority the source assigns to the rule. Check the source's ordering convention before deciding which rule runs first.",
+            "examples": [
+              100
+            ],
+            "minimum": 0
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the rule is enabled.",
+            "examples": [
+              true
+            ]
+          },
+          "policy_id": {
+            "type": "string",
+            "description": "Identifier of the firewall or policy containing the rule. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-SECURITY-GROUP-01"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-FIREWALL-RULE-01",
+        "type": "network.firewall.rule",
+        "name": "TEST-FIREWALL-RULE-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-FIREWALL-RULE-01"
+        },
+        "status": "active",
+        "properties": {
+          "action": "allow",
+          "direction": "ingress",
+          "protocol": "tcp",
+          "source_cidrs": [
+            "192.0.2.0/24"
+          ],
+          "destination_ports": [
+            "443"
+          ],
+          "priority": 100,
+          "enabled": true
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review.",
+        "This is a portable inventory summary, not a policy evaluation language. Vendor match expressions and ordering details belong in extensions when they cannot be represented faithfully."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.security.group",
+      "approval_status": "draft",
+      "title": "Network Security Group",
+      "definition": "A set of security rules applied as a unit to resources such as servers, network interfaces or subnets. The rules control which traffic may enter or leave them.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a security policy that can be assigned to resources, such as a public or hyperscaler security group or an equivalent managed set of rules."
+      ],
+      "do_not_use": [
+        "Use network.acl when the source identifies an ordered access control list, network.firewall.rule for one rule and network.firewall for a device or service.",
+        "Use an OSIRIS JSON group for a collection whose purpose is to organize resources for reporting."
+      ],
+      "related_types": [
+        "network.firewall.rule",
+        "network.firewall",
+        "network.interface",
+        "network.subnet",
+        "network.acl",
+        "network.vpc"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.security.group. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "description": "Whether the group contains rules for inbound traffic, outbound traffic or both.",
+            "examples": [
+              "both"
+            ],
+            "x_osiris_suggested_values": [
+              "ingress",
+              "egress",
+              "both"
+            ]
+          },
+          "rule_count": {
+            "type": "integer",
+            "description": "Total number of rules in the security group, as reported by the source.",
+            "examples": [
+              3
+            ],
+            "minimum": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the security group's purpose in the source system.",
+            "examples": [
+              "Test web service policy"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-SECURITY-GROUP-01",
+        "type": "network.security.group",
+        "name": "TEST-SECURITY-GROUP-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-SECURITY-GROUP-01"
+        },
+        "status": "active",
+        "properties": {
+          "direction": "both",
+          "rule_count": 3,
+          "description": "Test web service policy"
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.acl",
+      "approval_status": "draft",
+      "title": "Network Access Control List",
+      "definition": "An access control list (ACL) is an ordered set of rules for matching and filtering packets or Ethernet frames. The order can affect which action applies.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a named or numbered filtering list. It may also show where the list applies, such as traffic entering or leaving a particular interface."
+      ],
+      "do_not_use": [
+        "Use network.firewall.rule for one separately identified filtering rule, network.security.group for a security group assigned to resources and network.nat.rule for a translation rule.",
+        "A firewall, a policy contract or a group of endpoints alone does not identify an ordered filtering list."
+      ],
+      "related_types": [
+        "network.firewall.rule",
+        "network.security.group",
+        "network.firewall",
+        "network.router.port",
+        "network.switch.port",
+        "network.nat.rule"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.acl. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "address_family": {
+            "type": "string",
+            "description": "Kind of traffic the list filters, for example IPv4 packets, IPv6 packets or Ethernet frames.",
+            "examples": [
+              "ipv4"
+            ],
+            "x_osiris_suggested_values": [
+              "ipv4",
+              "ipv6",
+              "ethernet",
+              "mixed"
+            ]
+          },
+          "rule_count": {
+            "type": "integer",
+            "description": "Total entries in the list as reported by the source. The snapshot may contain fewer entries.",
+            "minimum": 0,
+            "examples": [
+              2
+            ]
+          },
+          "rules": {
+            "type": "array",
+            "description": "Filtering rules in the order the source evaluates them. Preserve repeated entries because their position can affect the result.",
+            "examples": [
+              [
+                {
+                  "sequence": 10,
+                  "action": "allow",
+                  "protocol": "tcp",
+                  "source_cidrs": [
+                    "192.0.2.0/24"
+                  ],
+                  "destination_ports": [
+                    "443"
+                  ]
+                },
+                {
+                  "sequence": 20,
+                  "action": "deny",
+                  "protocol": "any"
+                }
+              ]
+            ],
+            "items": {
+              "type": "object",
+              "description": "A single filtering rule. Its position in the array reflects its evaluation order.",
+              "properties": {
+                "sequence": {
+                  "type": "integer",
+                  "description": "Sequence number within this list. Other lists can reuse the same number.",
+                  "minimum": 0,
+                  "examples": [
+                    10
+                  ]
+                },
+                "action": {
+                  "type": "string",
+                  "description": "Action taken when traffic matches this entry. Map the source action only when the mapping preserves its meaning.",
+                  "examples": [
+                    "allow"
+                  ],
+                  "x_osiris_suggested_values": [
+                    "allow",
+                    "deny",
+                    "reject"
+                  ]
+                },
+                "protocol": {
+                  "type": "string",
+                  "description": "Name or identifier of the IP protocol this entry matches.",
+                  "examples": [
+                    "tcp"
+                  ],
+                  "x_osiris_suggested_values": [
+                    "tcp",
+                    "udp",
+                    "icmp",
+                    "icmpv6",
+                    "any"
+                  ]
+                },
+                "source_cidrs": {
+                  "type": "array",
+                  "description": "Source IP networks that match this entry, written as addresses with prefix lengths.",
+                  "examples": [
+                    [
+                      "192.0.2.0/24"
+                    ]
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "destination_cidrs": {
+                  "type": "array",
+                  "description": "Destination IP networks that match this entry, written as addresses with prefix lengths.",
+                  "examples": [
+                    [
+                      "198.51.100.0/24"
+                    ]
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "source_ports": {
+                  "type": "array",
+                  "description": "Source transport ports or inclusive ranges written as strings. Omit this field when the entry does not restrict source ports.",
+                  "examples": [
+                    [
+                      "1024-65535"
+                    ]
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "destination_ports": {
+                  "type": "array",
+                  "description": "Destination transport ports or inclusive ranges written as strings. Omit this field when the entry does not restrict destination ports.",
+                  "examples": [
+                    [
+                      "443"
+                    ]
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "source_macs": {
+                  "type": "array",
+                  "description": "Source MAC addresses this entry matches in Ethernet frames.",
+                  "examples": [
+                    [
+                      "00:00:5e:00:53:01"
+                    ]
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "destination_macs": {
+                  "type": "array",
+                  "description": "Destination MAC addresses this entry matches in Ethernet frames.",
+                  "examples": [
+                    [
+                      "00:00:5e:00:53:02"
+                    ]
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Whether this rule is enabled in the access control list.",
+                  "examples": [
+                    true
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "examples": [
+                {
+                  "sequence": 10,
+                  "action": "allow",
+                  "protocol": "tcp",
+                  "source_cidrs": [
+                    "192.0.2.0/24"
+                  ],
+                  "destination_ports": [
+                    "443"
+                  ]
+                }
+              ]
+            }
+          },
+          "bindings": {
+            "type": "array",
+            "description": "Interfaces where the source reports that the access control list applies.",
+            "examples": [
+              [
+                {
+                  "interface_id": "example::TEST-GATEWAY-PORT-01",
+                  "direction": "ingress"
+                }
+              ]
+            ],
+            "items": {
+              "type": "object",
+              "description": "One interface where the list applies. Keep other ways of attaching the list in extensions.",
+              "properties": {
+                "interface_id": {
+                  "type": "string",
+                  "description": "Identifier of the interface where the list applies. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+                  "examples": [
+                    "example::TEST-GATEWAY-PORT-01"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "description": "Whether the list filters traffic entering or leaving this interface, or both.",
+                  "examples": [
+                    "ingress"
+                  ],
+                  "x_osiris_suggested_values": [
+                    "ingress",
+                    "egress"
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "examples": [
+                {
+                  "interface_id": "example::TEST-GATEWAY-PORT-01",
+                  "direction": "ingress"
+                }
+              ]
+            }
+          },
+          "default_action": {
+            "type": "string",
+            "description": "Action taken when no entry matches. Report it only when the source establishes the action for the place where this list applies.",
+            "examples": [
+              "deny"
+            ],
+            "x_osiris_suggested_values": [
+              "allow",
+              "deny",
+              "reject"
+            ]
+          },
+          "parent_resource_id": {
+            "type": "string",
+            "description": "Identifier of the device or service that owns the list. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-GATEWAY-01"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-ACL-01",
+        "type": "network.acl",
+        "name": "TEST-ACL-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-ACL-01"
+        },
+        "status": "active",
+        "properties": {
+          "address_family": "ipv4",
+          "rule_count": 2,
+          "rules": [
+            {
+              "sequence": 10,
+              "action": "allow",
+              "protocol": "tcp",
+              "source_cidrs": [
+                "192.0.2.0/24"
+              ],
+              "destination_ports": [
+                "443"
+              ]
+            },
+            {
+              "sequence": 20,
+              "action": "deny",
+              "protocol": "any"
+            }
+          ],
+          "bindings": [
+            {
+              "interface_id": "example::TEST-GATEWAY-PORT-01",
+              "direction": "ingress"
+            }
+          ]
+        }
+      },
+      "draft_notes": [
+        "New lexicon proposal targeting OSIRIS JSON v1.1. No dedicated definition exists in the working specification yet. Supporting references describe source concepts, not an approved OSIRIS JSON mapping.",
+        "The common profile is an inventory summary, not an executable policy evaluator. Preserve native matching expressions, wildcard masks, chain jumps and attachment semantics in extensions whenever normalization would lose meaning.",
+        "A list-local sequence number is not sufficient to invent a standalone rule identity. Do not collapse APIC contract, subject and filter objects into this type without a separately reviewed mapping."
+      ],
+      "references": [
+        "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-access-list-ov-0.html"
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.nat.rule",
+      "approval_status": "draft",
+      "title": "Network Address Translation Rule",
+      "definition": "A network address translation (NAT) rule selects traffic and specifies how to change source or destination addresses, transport port numbers or both.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a configured rule within a device or service. For example, a port forwarding rule can direct requests for a public address to an internal server."
+      ],
+      "do_not_use": [
+        "Use network.nat for the service that applies translation and network.firewall.rule for a rule that only permits or blocks traffic.",
+        "A temporary mapping for one live connection is a result of translation. It does not identify the configured rule."
+      ],
+      "related_types": [
+        "network.nat",
+        "network.firewall.rule",
+        "network.firewall",
+        "network.gateway",
+        "network.ip.pool",
+        "network.router"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.nat.rule. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "translation_type": {
+            "type": "string",
+            "description": "What the rule changes, such as a packet's source address, destination address or destination port.",
+            "examples": [
+              "dnat"
+            ],
+            "x_osiris_suggested_values": [
+              "snat",
+              "dnat",
+              "masquerade",
+              "redirect",
+              "nat64"
+            ]
+          },
+          "protocol": {
+            "type": "string",
+            "description": "Network or transport protocol the rule matches before translation.",
+            "examples": [
+              "tcp"
+            ],
+            "x_osiris_suggested_values": [
+              "tcp",
+              "udp",
+              "any"
+            ]
+          },
+          "source_cidrs": {
+            "type": "array",
+            "description": "Source IP networks that match the rule before translation, written as addresses with prefix lengths.",
+            "examples": [
+              [
+                "192.0.2.0/24"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "destination_cidrs": {
+            "type": "array",
+            "description": "Destination IP networks that match the rule before translation, written as addresses with prefix lengths.",
+            "examples": [
+              [
+                "203.0.113.10/32"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "source_ports": {
+            "type": "array",
+            "description": "Source transport ports or inclusive ranges matched before translation, written as strings.",
+            "examples": [
+              [
+                "1024-65535"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "destination_ports": {
+            "type": "array",
+            "description": "Destination transport ports or inclusive ranges matched before translation, written as strings.",
+            "examples": [
+              [
+                "443"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "translated_addresses": {
+            "type": "array",
+            "description": "Replacement IP addresses or inclusive address ranges configured by the rule. Omit the field when the service selects the address dynamically.",
+            "examples": [
+              [
+                "192.0.2.80"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "translated_ports": {
+            "type": "array",
+            "description": "Replacement transport ports or inclusive ranges after translation, written as strings.",
+            "examples": [
+              [
+                "8443"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "sequence": {
+            "type": "integer",
+            "description": "Rule position or sequence number reported by the source. Evaluation order depends on how that system processes the rules.",
+            "minimum": 0,
+            "examples": [
+              10
+            ]
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the device or service is configured to apply the translation rule.",
+            "examples": [
+              true
+            ]
+          },
+          "parent_resource_id": {
+            "type": "string",
+            "description": "Identifier of the device or service that owns the translation rule. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-GATEWAY-01"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-NAT-RULE-01",
+        "type": "network.nat.rule",
+        "name": "TEST-NAT-RULE-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-NAT-RULE-01"
+        },
+        "status": "active",
+        "properties": {
+          "translation_type": "dnat",
+          "protocol": "tcp",
+          "destination_cidrs": [
+            "203.0.113.10/32"
+          ],
+          "destination_ports": [
+            "443"
+          ],
+          "translated_addresses": [
+            "192.0.2.80"
+          ],
+          "translated_ports": [
+            "8443"
+          ],
+          "sequence": 10,
+          "enabled": true
+        }
+      },
+      "draft_notes": [
+        "New lexicon proposal targeting OSIRIS JSON v1.1. No dedicated definition exists in the working specification yet. Supporting references describe source concepts, not an approved OSIRIS JSON mapping.",
+        "Translation does not establish that traffic is permitted by filtering policy. Preserve native chains, match expressions, direction, ordering and evaluation details in extensions when the common summary is insufficient.",
+        "Represent separate source and destination translation rules separately when the source distinguishes them. Do not infer a complete mapping between address/port ranges from independent arrays."
+      ],
+      "references": [
+        "https://wiki.teltonika-networks.com/view/Port_Forward%3A_Accessing_LAN_devices",
+        "https://wiki.teltonika-networks.com/view/1-to-1_NAT"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1103 @@
+{
+  "metadata": {
+    "contract": "osirisjson-resource-lexicon",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-13",
+    "schema_file": "../../osiris.lexicon.schema.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Draft OSIRIS JSON Lexicon definitions and optional property profiles for network equipment and services, including routers, switches, gateways, controllers and load balancers.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "family": "network",
+  "category": "devices",
+  "resources": [
+    {
+      "kind": "resource",
+      "type": "network.ont",
+      "approval_status": "draft",
+      "title": "Optical Network Terminal",
+      "definition": "An optical network terminal (ONT) connects local equipment to a passive optical network by converting signals between the fiber link and the customer interface.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies the terminal at the customer end of the fiber service. It can be a separate unit or an identifiable function in a combined device."
+      ],
+      "do_not_use": [
+        "Use network.circuit for the provisioned service and network.gateway for a combined gateway when the source does not identify a terminal separately.",
+        "An optical transceiver in a port alone does not identify an ONT."
+      ],
+      "related_types": [
+        "network.gateway",
+        "network.interface",
+        "network.circuit"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.ont. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "description": "Organization that made the hardware. Omit this field for a service with no identified hardware. The inventory provider may be a different organization.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model designation of the device or virtual appliance.",
+            "examples": [
+              "TEST-EDGE-01"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Operating system or firmware version running on this resource.",
+            "examples": [
+              "1.0.0"
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number assigned to the hardware by its manufacturer. Keep letters and leading zeros.",
+            "examples": [
+              "TST0000001"
+            ]
+          },
+          "management_ip": {
+            "type": "string",
+            "description": "IPv4 or IPv6 address used to administer the device. Use its primary management address when the source identifies one.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "pon_type": {
+            "type": "string",
+            "description": "Passive optical network (PON) technology used for the fiber connection.",
+            "examples": [
+              "gpon"
+            ],
+            "x_osiris_suggested_values": [
+              "gpon",
+              "xgs-pon",
+              "epon"
+            ]
+          },
+          "optical_rx_power_dbm": {
+            "type": "number",
+            "description": "Optical signal power measured at the receiver, in decibels relative to one milliwatt (dBm).",
+            "examples": [
+              -18.5
+            ],
+            "x_osiris_unit": "dBm"
+          },
+          "optical_tx_power_dbm": {
+            "type": "number",
+            "description": "Optical signal power at the transmitter, in decibels relative to one milliwatt (dBm).",
+            "examples": [
+              2.4
+            ],
+            "x_osiris_unit": "dBm"
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-ONT-01",
+        "type": "network.ont",
+        "name": "TEST-ONT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-ONT-01"
+        },
+        "status": "active",
+        "properties": {
+          "manufacturer": "Example Networks",
+          "model": "TEST-ONT",
+          "serial_number": "TST0000002",
+          "pon_type": "gpon",
+          "optical_rx_power_dbm": -18.5,
+          "optical_tx_power_dbm": 2.4
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.controller",
+      "approval_status": "draft",
+      "title": "Network Controller",
+      "definition": "A device or software service that directs how other network devices operate, for example by distributing configuration or deciding which clients may connect.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a controller that manages access points, network paths, access policies or industrial network equipment.",
+        "Use the controller's own identity when it runs on a server or virtual machine."
+      ],
+      "do_not_use": [
+        "Use network.accesspoint for a managed access point. Forwarding traffic or hosting controller software alone does not make the host a controller."
+      ],
+      "related_types": [
+        "network.accesspoint",
+        "network.gateway",
+        "network.cluster"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.controller. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "description": "Organization that made the hardware. Omit this field for a service with no identified hardware. The inventory provider may be a different organization.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model designation of the device or virtual appliance.",
+            "examples": [
+              "TEST-EDGE-01"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Operating system or firmware version running on this resource.",
+            "examples": [
+              "1.0.0"
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number assigned to the hardware by its manufacturer. Keep letters and leading zeros.",
+            "examples": [
+              "TST0000001"
+            ]
+          },
+          "primary_management_ip": {
+            "type": "string",
+            "description": "Address the source explicitly designates as primary for managing the controller. Array order alone does not establish a primary address.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "controller_type": {
+            "type": "string",
+            "description": "What the controller manages, such as wireless networks, traffic paths or access to the network.",
+            "examples": [
+              "wlan"
+            ],
+            "x_osiris_suggested_values": [
+              "wlan",
+              "sdn",
+              "iot",
+              "nac"
+            ]
+          },
+          "management_ip": {
+            "type": "array",
+            "description": "List of IPv4 and IPv6 addresses used to manage the controller. Include the primary address when known, even if it is the only one.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "protocol": {
+            "type": "array",
+            "description": "List of protocols or standards the controller supports for communicating with managed devices.",
+            "examples": [
+              [
+                "CAPWAP",
+                "802.11"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "ha_role": {
+            "type": "string",
+            "description": "Current role in a high-availability system, for example active or standby.",
+            "examples": [
+              "active"
+            ],
+            "x_osiris_suggested_values": [
+              "active",
+              "standby",
+              "cluster"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-CONTROLLER-01",
+        "type": "network.controller",
+        "name": "TEST-CONTROLLER-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-CONTROLLER-01"
+        },
+        "status": "active",
+        "properties": {
+          "controller_type": "wlan",
+          "primary_management_ip": "192.0.2.10",
+          "management_ip": [
+            "192.0.2.10",
+            "2001:db8::10"
+          ],
+          "protocol": [
+            "CAPWAP"
+          ],
+          "ha_role": "active"
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.gateway",
+      "approval_status": "draft",
+      "title": "Network Gateway",
+      "definition": "A device or service that gives traffic a way into or out of a network. It may also translate between protocols or combine several network functions.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a general gateway, such as an office gateway that combines internet access, routing and address translation, or a service that connects several networks."
+      ],
+      "do_not_use": [
+        "Use network.gateway.port for one of its interfaces. Use network.router, network.ont or network.modem when the source specifically identifies that equipment.",
+        "Use network.nat or network.vpn for a separately managed translation or private network service. Enabling a feature on the gateway alone does not create another resource."
+      ],
+      "related_types": [
+        "network.gateway.port",
+        "network.router",
+        "network.ont",
+        "network.nat",
+        "network.vpn",
+        "network.modem",
+        "network.firewall"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.gateway. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "description": "Organization that made the hardware. Omit this field for a service with no identified hardware. The inventory provider may be a different organization.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model designation of the device or virtual appliance.",
+            "examples": [
+              "TEST-EDGE-01"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Operating system or firmware version running on this resource.",
+            "examples": [
+              "1.0.0"
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number assigned to the hardware by its manufacturer. Keep letters and leading zeros.",
+            "examples": [
+              "TST0000001"
+            ]
+          },
+          "management_ip": {
+            "type": "string",
+            "description": "IPv4 or IPv6 address used to administer the device. Use its primary management address when the source identifies one.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "gateway_type": {
+            "type": "string",
+            "description": "Main function of the gateway, such as providing internet access or carrying traffic between networks.",
+            "examples": [
+              "sd-wan"
+            ],
+            "x_osiris_suggested_values": [
+              "sd-wan",
+              "vpn",
+              "nat",
+              "iot",
+              "broadband",
+              "transit",
+              "internet"
+            ]
+          },
+          "wan_ip": {
+            "type": "string",
+            "description": "IP address on the wide area network (WAN) side of the gateway. This address can be private.",
+            "examples": [
+              "203.0.113.10"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-GATEWAY-01",
+        "type": "network.gateway",
+        "name": "TEST-GATEWAY-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-GATEWAY-01"
+        },
+        "status": "active",
+        "properties": {
+          "manufacturer": "Example Networks",
+          "model": "TEST-GATEWAY",
+          "gateway_type": "sd-wan",
+          "management_ip": "192.0.2.1",
+          "wan_ip": "203.0.113.10"
+        }
+      },
+      "draft_notes": [
+        "The working specification overlaps gateway, VPN, NAT and ONT mappings. We prefer the specific known function for new mappings; existing gateway mappings remain valid. We do not emit duplicate resources solely to express multiple roles."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.router",
+      "approval_status": "draft",
+      "title": "Network Router",
+      "definition": "A physical or virtual device that uses a routing table to decide where to send IP packets between networks.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The inventory tracks the system responsible for routing traffic, for example a branch router connecting several local networks or a virtual router in a public or hyperscaler environment."
+      ],
+      "do_not_use": [
+        "Use network.router.port for an individual interface, network.routetable for a set of routes and network.vrf for a separate routing context within the router.",
+        "Use network.gateway when the source describes a general gateway whose functions extend beyond routing and does not identify a separate router."
+      ],
+      "related_types": [
+        "network.router.port",
+        "network.gateway",
+        "network.routetable",
+        "network.vrf",
+        "network.cluster"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.router. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "description": "Organization that made the hardware. Omit this field for a service with no identified hardware. The inventory provider may be a different organization.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model designation of the device or virtual appliance.",
+            "examples": [
+              "TEST-EDGE-01"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Operating system or firmware version running on this resource.",
+            "examples": [
+              "1.0.0"
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number assigned to the hardware by its manufacturer. Keep letters and leading zeros.",
+            "examples": [
+              "TST0000001"
+            ]
+          },
+          "management_ip": {
+            "type": "string",
+            "description": "IPv4 or IPv6 address used to administer the device. Use its primary management address when the source identifies one.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "routing_protocol": {
+            "type": "array",
+            "description": "List of routing protocols enabled on the router. Use an array even when only one protocol is enabled.",
+            "examples": [
+              [
+                "bgp",
+                "ospf"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "cisco::TST0000001",
+        "type": "network.router",
+        "name": "TEST-EDGE-ROUTER-01",
+        "provider": {
+          "name": "cisco",
+          "type": "ASR 1001-X",
+          "native_id": "TST0000001"
+        },
+        "status": "active",
+        "properties": {
+          "manufacturer": "Cisco",
+          "model": "ASR 1001-X",
+          "version": "IOS XE 17.9.3",
+          "routing_protocol": [
+            "bgp",
+            "ospf"
+          ],
+          "management_ip": "192.0.2.1"
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.switch",
+      "approval_status": "draft",
+      "title": "Network Switch",
+      "definition": "A physical or virtual device that connects network interfaces and forwards frames between them. Some switches also route IP traffic.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The switch connects end devices, links other switches or connects virtual machines on a host. A switch that also routes traffic can retain this type."
+      ],
+      "do_not_use": [
+        "Use network.switch.port for a single interface and network.cluster for a stack or coordinated system that has its own identity.",
+        "Use network.interface.bridge for a bridge interface configured within a host or device."
+      ],
+      "related_types": [
+        "network.switch.port",
+        "network.cluster",
+        "network.vlan",
+        "network.interface.bridge"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.switch. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "description": "Organization that made the hardware. Omit this field for a service with no identified hardware. The inventory provider may be a different organization.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model designation of the device or virtual appliance.",
+            "examples": [
+              "TEST-EDGE-01"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Operating system or firmware version running on this resource.",
+            "examples": [
+              "1.0.0"
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number assigned to the hardware by its manufacturer. Keep letters and leading zeros.",
+            "examples": [
+              "TST0000001"
+            ]
+          },
+          "management_ip": {
+            "type": "string",
+            "description": "IPv4 or IPv6 address used to administer the device. Use its primary management address when the source identifies one.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "port_count": {
+            "type": "integer",
+            "description": "Total number of ports reported for the device. The snapshot may include only some of them as separate resources.",
+            "examples": [
+              48
+            ],
+            "minimum": 0
+          },
+          "layer3_capable": {
+            "type": "boolean",
+            "description": "Whether the device can route IP traffic between networks, even if routing is currently disabled.",
+            "examples": [
+              true
+            ]
+          },
+          "role": {
+            "type": "string",
+            "description": "Function of the switch in the network, such as connecting end devices or linking other switches.",
+            "examples": [
+              "leaf"
+            ],
+            "x_osiris_suggested_values": [
+              "leaf",
+              "spine",
+              "access",
+              "distribution",
+              "core",
+              "tor"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-SWITCH-01",
+        "type": "network.switch",
+        "name": "TEST-SWITCH-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-SWITCH-01"
+        },
+        "status": "active",
+        "properties": {
+          "manufacturer": "Example Networks",
+          "model": "TEST-SWITCH",
+          "port_count": 48,
+          "layer3_capable": true,
+          "role": "leaf"
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.cluster",
+      "approval_status": "draft",
+      "title": "Network Device Cluster",
+      "definition": "A set of network devices that operate together as one managed system, such as a switch stack or a pair of firewalls sharing a service.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies the system separately from its members, for example through a common configuration, management address or health status."
+      ],
+      "do_not_use": [
+        "Use an OSIRIS JSON group for a collection created only to organize or report on devices.",
+        "Keep each identifiable member under its own device type. Sharing a location or model alone does not make devices a cluster."
+      ],
+      "related_types": [
+        "network.switch",
+        "network.router",
+        "network.firewall",
+        "network.controller"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.cluster. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "cluster_type": {
+            "type": "string",
+            "description": "How the devices work together, for example as a stack or a pair providing the same service.",
+            "examples": [
+              "stack"
+            ],
+            "x_osiris_suggested_values": [
+              "stack",
+              "mlag",
+              "ha",
+              "controller-cluster"
+            ]
+          },
+          "member_ids": {
+            "type": "array",
+            "description": "OSIRIS JSON resource IDs of member devices represented separately in the snapshot.",
+            "examples": [
+              [
+                "example::TEST-SWITCH-01",
+                "example::TEST-SWITCH-02"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "member_count": {
+            "type": "integer",
+            "description": "Total number of members reported for the cluster, including any omitted from the snapshot.",
+            "examples": [
+              2
+            ],
+            "minimum": 0
+          },
+          "ha_mode": {
+            "type": "string",
+            "description": "How members keep the service available, for example by sharing traffic or keeping a standby member ready.",
+            "examples": [
+              "active-active"
+            ],
+            "x_osiris_suggested_values": [
+              "active-active",
+              "active-passive"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-CLUSTER-01",
+        "type": "network.cluster",
+        "name": "TEST-CLUSTER-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-CLUSTER-01"
+        },
+        "status": "active",
+        "properties": {
+          "cluster_type": "stack",
+          "member_count": 2,
+          "ha_mode": "active-active"
+        }
+      },
+      "draft_notes": [
+        "Completes the partial draft definition. MLAG and HA systems do not necessarily share a single control plane; a managed cluster identity distinguishes this resource from a group."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.client",
+      "approval_status": "draft",
+      "title": "Network Client",
+      "definition": "A device observed on a wired or wireless network whose more specific role is unknown or outside the inventory.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "A switch or access point reports a connected device, for example by its network address and connection time, and the source cannot identify it more precisely."
+      ],
+      "do_not_use": [
+        "If the same device already exists in the inventory, link to it instead of creating a second resource for its client role.",
+        "Use network.interface for the attachment point and network.ip for a separately managed address allocation."
+      ],
+      "related_types": [
+        "network.interface",
+        "network.accesspoint",
+        "network.ssid",
+        "network.ip",
+        "network.switch.port"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.client. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "client_connection_type": {
+            "type": "string",
+            "description": "How the client connects to the network, for example through a cable or a wireless link.",
+            "examples": [
+              "wired"
+            ],
+            "x_osiris_suggested_values": [
+              "wired",
+              "wireless"
+            ]
+          },
+          "client_operating_system": {
+            "type": "string",
+            "description": "Operating system the inventory source identifies on the client.",
+            "examples": [
+              "Linux"
+            ]
+          },
+          "connected_at": {
+            "type": "string",
+            "description": "Time the current client connection began, as reported by the source.",
+            "examples": [
+              "2026-12-13T10:00:00Z"
+            ],
+            "format": "date-time"
+          },
+          "private_ip_address": {
+            "type": "string",
+            "description": "Private IP address assigned to the client.",
+            "examples": [
+              "192.0.2.10"
+            ]
+          },
+          "public_ip_address": {
+            "type": "string",
+            "description": "Public IP address associated with the client, when the source identifies one.",
+            "examples": [
+              "203.0.113.10"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "vlan_id": {
+            "type": "integer",
+            "description": "Numeric virtual LAN (VLAN) tag assigned to the resource. A VLAN resource reference uses a different representation.",
+            "examples": [
+              100
+            ],
+            "minimum": 1,
+            "maximum": 4094
+          },
+          "vlan_name": {
+            "type": "string",
+            "description": "Name of the virtual LAN (VLAN) assigned to the client.",
+            "examples": [
+              "TEST-CLIENTS"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-CLIENT-01",
+        "type": "network.client",
+        "name": "TEST-CLIENT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-CLIENT-01"
+        },
+        "status": "active",
+        "properties": {
+          "client_connection_type": "wired",
+          "client_operating_system": "Linux",
+          "private_ip_address": "192.0.2.10",
+          "mac_address": "00:00:5e:00:53:11",
+          "vlan_id": 100
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review.",
+        "The draft example uses a string VLAN tag and title-case attachment medium. This profile proposes an integer VLAN tag and lowercase suggestions; it does not invalidate existing documents or define automatic coercion."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.modem",
+      "approval_status": "draft",
+      "title": "Network Modem",
+      "definition": "A hardware unit that converts data to and from signals used by an access network, such as a cellular, cable or telephone network.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source tracks the modem by its own identifier, such as a serial number. It may be an external device or a module inside a router or gateway."
+      ],
+      "do_not_use": [
+        "Use network.router or network.gateway for the whole device when the source does not identify a separate modem.",
+        "Use network.interface.cellular for a mobile data connection through the modem. A SIM card, subscription or connection profile describes a different part of the service."
+      ],
+      "related_types": [
+        "network.interface.cellular",
+        "network.router",
+        "network.gateway"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.modem. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "description": "Company that made the modem. A different company may have built the device that contains it.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model designation of the device or virtual appliance.",
+            "examples": [
+              "TEST-EDGE-01"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Firmware version of the modem itself. The router or gateway hosting it may run different software.",
+            "examples": [
+              "1.0.0"
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number assigned to the hardware by its manufacturer. Keep letters and leading zeros.",
+            "examples": [
+              "TST0000001"
+            ]
+          },
+          "modem_type": {
+            "type": "string",
+            "description": "Type of access network the modem supports, such as cellular or cable.",
+            "examples": [
+              "cellular"
+            ],
+            "x_osiris_suggested_values": [
+              "cellular",
+              "dsl",
+              "cable",
+              "dial-up"
+            ]
+          },
+          "parent_resource_id": {
+            "type": "string",
+            "description": "Identifier of the device hosting the modem. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-GATEWAY-01"
+            ]
+          },
+          "imei": {
+            "type": "string",
+            "description": "International Mobile Equipment Identity (IMEI) of the cellular modem. Keep the digits as text to preserve leading zeros.",
+            "examples": [
+              "000000000000000"
+            ]
+          },
+          "sim_slot_count": {
+            "type": "integer",
+            "description": "Number of physical SIM card slots in the modem. The number of active connections or electronic SIM profiles can differ.",
+            "minimum": 0,
+            "examples": [
+              2
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-MODEM-01",
+        "type": "network.modem",
+        "name": "TEST-MODEM-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-MODEM-01"
+        },
+        "status": "active",
+        "properties": {
+          "manufacturer": "Example Wireless",
+          "model": "TEST-MODEM",
+          "version": "1.0.0",
+          "serial_number": "TST-MODEM-0001",
+          "modem_type": "cellular",
+          "parent_resource_id": "example::TEST-GATEWAY-01",
+          "sim_slot_count": 2
+        }
+      },
+      "draft_notes": [
+        "New lexicon proposal targeting OSIRIS JSON v1.1. No dedicated definition exists in the working specification yet. Supporting references describe source concepts, not an approved OSIRIS JSON mapping.",
+        "version is the modem firmware version, not the host RutOS or RouterOS version. manufacturer and model describe the modem module, which may have a different manufacturer from the chassis.",
+        "SIM switching and multiple APN interfaces do not imply additional modem hardware. SIM/eSIM profile resources and their identity rules are deferred."
+      ],
+      "references": [
+        "https://wiki.teltonika-networks.com/view/RUTX50_SNMP",
+        "https://manual.mikrotik.com/docs/mobile-networking/lte-5g/"
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.loadbalancer",
+      "approval_status": "draft",
+      "title": "Network Load Balancer",
+      "definition": "A device or service that distributes incoming network or application traffic among several destinations, such as servers handling requests for the same website.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source tracks the system responsible for choosing which server handles each request. It can be an appliance, a software instance or a managed service."
+      ],
+      "do_not_use": [
+        "Use network.loadbalancer.port for one of its network interfaces and network.ip for a separately managed service address.",
+        "A listener, routing rule or pool of servers describes part of the load balancer's configuration. A single listener does not identify another load balancer."
+      ],
+      "related_types": [
+        "network.loadbalancer.port",
+        "network.ip",
+        "network.interface"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.loadbalancer. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "description": "Organization that made the hardware. Omit this field for a service with no identified hardware. The inventory provider may be a different organization.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model designation of the device or virtual appliance.",
+            "examples": [
+              "TEST-EDGE-01"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Operating system or firmware version running on this resource.",
+            "examples": [
+              "1.0.0"
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number assigned to the hardware by its manufacturer. Keep letters and leading zeros.",
+            "examples": [
+              "TST0000001"
+            ]
+          },
+          "management_ip": {
+            "type": "string",
+            "description": "IPv4 or IPv6 address used to administer the device. Use its primary management address when the source identifies one.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "load_balancer_type": {
+            "type": "string",
+            "description": "Service class reported for the load balancer, for example application, network or gateway. This describes the kind of traffic or service it handles.",
+            "examples": [
+              "application"
+            ],
+            "x_osiris_suggested_values": [
+              "application",
+              "network",
+              "gateway"
+            ]
+          },
+          "scheme": {
+            "type": "string",
+            "description": "How the service is exposed, for example internally or through a public entry point. Access rules can still limit who can connect.",
+            "examples": [
+              "internal"
+            ],
+            "x_osiris_suggested_values": [
+              "internet-facing",
+              "internal"
+            ]
+          },
+          "protocol": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "description": "Transport or application protocol, or list of protocols, supported by the load balancer.",
+            "examples": [
+              [
+                "http",
+                "https"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "algorithm": {
+            "type": "string",
+            "description": "Method used to choose a destination for traffic, for example sending requests to each server in turn. Use a value that applies to the whole instance.",
+            "examples": [
+              "round-robin"
+            ],
+            "x_osiris_suggested_values": [
+              "round-robin",
+              "least-connections"
+            ]
+          },
+          "dns_fqdn": {
+            "type": "string",
+            "description": "Fully qualified domain name (FQDN) clients use to reach the load balancer.",
+            "examples": [
+              "lb.example.com"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-LOADBALANCER-01",
+        "type": "network.loadbalancer",
+        "name": "TEST-LOADBALANCER-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-LOADBALANCER-01"
+        },
+        "status": "active",
+        "properties": {
+          "manufacturer": "Kemp",
+          "model": "LoadMaster",
+          "version": "TEST-FIRMWARE",
+          "serial_number": "TST-LM-0001",
+          "management_ip": "192.0.2.10"
+        }
+      },
+      "draft_notes": [
+        "Physical appliances, virtual appliances and managed services share this functional type. Placement in devices.json organizes the source; it does not restrict deployment to hardware.",
+        "Hardware identity properties apply when reported for the appliance. Omit unavailable properties on managed services. Service properties such as algorithm describe the inventoried instance only when the source provides a meaningful instance-wide value.",
+        "Listeners and virtual services are distinct from the appliance and its network interfaces. Their portable resource definitions remain deferred; preserve source configuration in namespaced extensions until a separate mapping is defined."
+      ],
+      "references": [
+        "https://docs.progress.com/bundle/loadmaster-configuration-guide-web-user-interface-wui-ltsf/page/Interfaces.html"
+      ]
+    }
+  ]
+}

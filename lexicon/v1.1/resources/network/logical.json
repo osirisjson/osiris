@@ -1,0 +1,834 @@
+{
+  "metadata": {
+    "contract": "osirisjson-resource-lexicon",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-13",
+    "schema_file": "../../osiris.lexicon.schema.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Draft OSIRIS JSON Lexicon definitions and optional property profiles for subnets, routing tables, isolated routing instances, virtual LANs, bridge domains, IP addresses and allocation pools.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "family": "network",
+  "category": "logical",
+  "resources": [
+    {
+      "kind": "resource",
+      "type": "network.subnet",
+      "approval_status": "draft",
+      "title": "IP Subnet",
+      "definition": "A subdivision of an IP network whose addresses share a network prefix. A subnet can exist on a physical or virtual network.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies the subnet itself, for example a network assigned to an office or a subdivision of a public or hyperscaler virtual network."
+      ],
+      "do_not_use": [
+        "Use network.vlan for a virtual LAN identified by its tag and network.bridge.domain for a separately identified scope for forwarding frames.",
+        "Use network.ip.pool for a set of addresses available for allocation. A prefix on an interface alone does not establish a managed subnet."
+      ],
+      "related_types": [
+        "network.vpc",
+        "network.vlan",
+        "network.routetable",
+        "network.bridge.domain",
+        "network.ip.pool"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.subnet. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "cidr": {
+            "type": "string",
+            "description": "Network address followed by a slash and the prefix length, such as 192.0.2.0/24. This format is called CIDR notation.",
+            "examples": [
+              "192.0.2.0/24"
+            ]
+          },
+          "availability_zone": {
+            "type": "string",
+            "description": "Name of the availability zone containing the subnet, if the platform assigns one. A zone is a location within a provider's region.",
+            "examples": [
+              "OFFICE-00"
+            ]
+          },
+          "public": {
+            "type": "boolean",
+            "description": "Whether the source classifies the subnet as public. Individual devices may still be unreachable from the internet.",
+            "examples": [
+              false
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-SUBNET-01",
+        "type": "network.subnet",
+        "name": "TEST-SUBNET-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-SUBNET-01"
+        },
+        "status": "active",
+        "properties": {
+          "cidr": "192.0.2.0/24",
+          "public": false
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.routetable",
+      "approval_status": "draft",
+      "title": "Route Table",
+      "definition": "A set of routes used to decide where packets should go next based on their destination.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source groups routes under a table name or identifier, for example a table assigned to several subnets. The table can be empty or only partly visible in the export."
+      ],
+      "do_not_use": [
+        "Use network.router for the device and network.vrf for an isolated routing context that can contain one or more tables.",
+        "A single route without an identifiable table does not establish a route table resource."
+      ],
+      "related_types": [
+        "network.router",
+        "network.vrf",
+        "network.subnet",
+        "network.vpc"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.routetable. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "routes": {
+            "type": "array",
+            "description": "Routes visible in this table. Omit details that the source does not report for a route.",
+            "examples": [
+              [
+                {
+                  "destination": "198.51.100.0/24",
+                  "next_hop": "192.0.2.1",
+                  "protocol": "static"
+                }
+              ]
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "destination": {
+                  "type": "string",
+                  "description": "Network address and prefix length that identify the destinations this route covers.",
+                  "examples": [
+                    "198.51.100.0/24"
+                  ]
+                },
+                "next_hop": {
+                  "type": "string",
+                  "description": "IP address of the next device to receive packets for this route, when a next hop is specified.",
+                  "examples": [
+                    "192.0.2.1"
+                  ]
+                },
+                "interface_id": {
+                  "type": "string",
+                  "description": "Identifier of the interface through which packets leave. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+                  "examples": [
+                    "example::TEST-ROUTER-PORT-01"
+                  ]
+                },
+                "protocol": {
+                  "type": "string",
+                  "description": "How the route entered the table, for example through manual configuration, a directly connected network or a routing protocol.",
+                  "examples": [
+                    "static"
+                  ],
+                  "x_osiris_suggested_values": [
+                    "connected",
+                    "static",
+                    "bgp",
+                    "ospf"
+                  ]
+                },
+                "metric": {
+                  "type": "integer",
+                  "description": "Value the routing protocol uses to compare paths to a destination. Its meaning depends on the protocol.",
+                  "examples": [
+                    10
+                  ],
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "route_count": {
+            "type": "integer",
+            "description": "Total number of routes the source reports for the table. The snapshot may include only a subset.",
+            "examples": [
+              1
+            ],
+            "minimum": 0
+          },
+          "vrf_id": {
+            "type": "string",
+            "description": "Identifier of the routing instance containing the table. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-VRF-01"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-ROUTETABLE-01",
+        "type": "network.routetable",
+        "name": "TEST-ROUTETABLE-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-ROUTETABLE-01"
+        },
+        "status": "active",
+        "properties": {
+          "route_count": 1,
+          "routes": [
+            {
+              "destination": "198.51.100.0/24",
+              "next_hop": "192.0.2.1",
+              "protocol": "static"
+            }
+          ]
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.vrf",
+      "approval_status": "draft",
+      "title": "Virtual Routing and Forwarding Instance",
+      "definition": "A virtual routing and forwarding (VRF) instance keeps one set of routing decisions separate from others on the same infrastructure. Different instances can use overlapping IP addresses.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a VRF or equivalent routing context in which a destination can have a different route from the same destination in another context."
+      ],
+      "do_not_use": [
+        "Use network.routetable for a set of routes, network.vlan for a tagged virtual LAN and network.vpc for a public or hyperscaler virtual network. Separate tables alone do not prove separate routing contexts."
+      ],
+      "related_types": [
+        "network.routetable",
+        "network.router",
+        "network.vlan",
+        "network.bridge.domain",
+        "network.vpc"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.vrf. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "route_distinguisher": {
+            "type": "string",
+            "description": "Value that distinguishes routes for the same IP prefix in different private networks when those routes are advertised together.",
+            "examples": [
+              "64512:100"
+            ]
+          },
+          "import_route_targets": {
+            "type": "array",
+            "description": "Route target values used to select which advertised routes this routing instance accepts.",
+            "examples": [
+              [
+                "64512:100"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "export_route_targets": {
+            "type": "array",
+            "description": "Route target values attached to routes this instance advertises so other instances can decide which routes to accept.",
+            "examples": [
+              [
+                "64512:100"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "address_families": {
+            "type": "array",
+            "description": "Address families for which this instance maintains routes, such as IPv4 and IPv6.",
+            "examples": [
+              [
+                "ipv4",
+                "ipv6"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-VRF-01",
+        "type": "network.vrf",
+        "name": "TEST-VRF-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-VRF-01"
+        },
+        "status": "active",
+        "properties": {
+          "route_distinguisher": "64512:100",
+          "import_route_targets": [
+            "64512:100"
+          ],
+          "export_route_targets": [
+            "64512:100"
+          ],
+          "address_families": [
+            "ipv4",
+            "ipv6"
+          ]
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.vlan",
+      "approval_status": "draft",
+      "title": "Virtual LAN",
+      "definition": "A virtual local area network (VLAN) separates devices into a group that shares broadcast traffic on a switched network. Its numeric identifier has meaning within that network.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source inventories the VLAN itself, for example a VLAN that carries traffic for several access ports. Some ports can carry its traffic without adding a tag to each frame."
+      ],
+      "do_not_use": [
+        "Use network.subnet for a range of IP addresses and network.bridge.domain for a forwarding domain identified independently of a VLAN tag.",
+        "Keep a port's VLAN assignment on the port when the source provides no separate VLAN identity. Use an OSIRIS JSON group for a reporting collection."
+      ],
+      "related_types": [
+        "network.subnet",
+        "network.switch.port",
+        "network.vxlan",
+        "network.bridge.domain",
+        "network.interface.bridge"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.vlan. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "vlan_id": {
+            "type": "integer",
+            "description": "Numeric virtual LAN (VLAN) tag assigned to the resource. A VLAN resource reference uses a different representation.",
+            "examples": [
+              100
+            ],
+            "minimum": 1,
+            "maximum": 4094
+          },
+          "name": {
+            "type": "string",
+            "description": "Name assigned to the VLAN in the source system. The resource's top-level name is its display name in the snapshot.",
+            "examples": [
+              "OFFICE-00"
+            ]
+          },
+          "vlan_name": {
+            "type": "string",
+            "description": "Alternative spelling for the VLAN label used by the working draft example. Use the spelling reported by the source until the two forms are reconciled.",
+            "examples": [
+              "OFFICE-00"
+            ]
+          },
+          "subnet": {
+            "type": "string",
+            "description": "IP network prefix associated with the VLAN, if the source identifies one.",
+            "examples": [
+              "192.0.2.0/24"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Description the source provides for the VLAN, such as its intended use.",
+            "examples": [
+              "Test office network"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-VLAN-01",
+        "type": "network.vlan",
+        "name": "TEST-VLAN-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-VLAN-01"
+        },
+        "status": "active",
+        "properties": {
+          "vlan_id": 100,
+          "vlan_name": "OFFICE-00",
+          "subnet": "192.0.2.0/24"
+        }
+      },
+      "draft_notes": [
+        "The working specification table uses properties.name while its example uses properties.vlan_name. Both are documented here pending reconciliation; neither is required. A VLAN tag alone is not globally unique."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.ip",
+      "approval_status": "draft",
+      "title": "Managed IP Address",
+      "definition": "A single IPv4 or IPv6 address managed as a resource in its own right, such as a reservation or a virtual address shared by several devices.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source tracks the address separately from the resources that use it. It may remain allocated while unassigned or move from one interface to another."
+      ],
+      "do_not_use": [
+        "Keep an address reported only as an interface or client attribute in that resource's properties.",
+        "Use network.ip.pool for addresses available for allocation and network.subnet for a network prefix."
+      ],
+      "related_types": [
+        "network.interface",
+        "network.client",
+        "network.loadbalancer",
+        "network.nat",
+        "network.ip.pool",
+        "network.subnet"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.ip. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "IPv4 or IPv6 address without a prefix length.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "ip_version": {
+            "type": "string",
+            "description": "IP version of the address, either IPv4 or IPv6.",
+            "examples": [
+              "ipv4"
+            ],
+            "x_osiris_suggested_values": [
+              "ipv4",
+              "ipv6"
+            ]
+          },
+          "allocation_type": {
+            "type": "string",
+            "description": "How the address is assigned or used, for example as a fixed reservation or an address that can move between devices.",
+            "examples": [
+              "static"
+            ],
+            "x_osiris_suggested_values": [
+              "static",
+              "dynamic",
+              "floating",
+              "virtual"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "description": "Where the source expects the address to be usable, such as on a local link or a public network. Access policies can still restrict traffic.",
+            "examples": [
+              "public"
+            ],
+            "x_osiris_suggested_values": [
+              "public",
+              "private",
+              "link-local"
+            ]
+          },
+          "assigned_resource_ids": {
+            "type": "array",
+            "description": "OSIRIS JSON IDs of resources to which this address is assigned.",
+            "examples": [
+              [
+                "example::TEST-INTERFACE-01"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-IP-01",
+        "type": "network.ip",
+        "name": "TEST-IP-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-IP-01"
+        },
+        "status": "active",
+        "properties": {
+          "address": "203.0.113.10",
+          "ip_version": "ipv4",
+          "allocation_type": "floating",
+          "scope": "public"
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.bridge.domain",
+      "approval_status": "draft",
+      "title": "Layer 2 Bridge Domain",
+      "definition": "A bridge domain defines which devices can exchange Ethernet frames and receive each other's broadcasts. It can cover one or several virtual LANs.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies the domain separately from a switch, bridge interface or VLAN tag. It may specify how to learn device addresses or handle traffic with an unknown destination."
+      ],
+      "do_not_use": [
+        "Use network.vlan when the source identifies only a VLAN and network.interface.bridge for the local bridge joining several interfaces.",
+        "A switch or a group of endpoints that share a policy does not by itself identify a forwarding domain."
+      ],
+      "related_types": [
+        "network.interface.bridge",
+        "network.vlan",
+        "network.vxlan",
+        "network.vrf",
+        "network.subnet",
+        "network.switch.port"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.bridge.domain. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "vrf_id": {
+            "type": "string",
+            "description": "Identifier of the routing instance associated with the domain. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-VRF-01"
+            ]
+          },
+          "vlan_id": {
+            "type": "array",
+            "description": "List of numeric VLAN tags associated with the domain. A single domain can serve several VLANs.",
+            "examples": [
+              [
+                100,
+                200
+              ]
+            ],
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4094
+            },
+            "uniqueItems": true
+          },
+          "vni": {
+            "type": "integer",
+            "description": "VXLAN network identifier (VNI) of the virtual segment that carries traffic for this domain, when the source provides a mapping.",
+            "minimum": 0,
+            "examples": [
+              10100
+            ],
+            "maximum": 16777215
+          },
+          "mac_learning_enabled": {
+            "type": "boolean",
+            "description": "Whether the network learns which port leads to a device by observing the source hardware address (MAC address) of its frames.",
+            "examples": [
+              true
+            ]
+          },
+          "unknown_unicast_action": {
+            "type": "string",
+            "description": "What happens to a frame addressed to a single device whose location is unknown, for example sending the frame to all eligible ports or dropping it.",
+            "examples": [
+              "flood"
+            ],
+            "x_osiris_suggested_values": [
+              "flood",
+              "drop",
+              "proxy"
+            ]
+          },
+          "arp_flood_enabled": {
+            "type": "boolean",
+            "description": "Whether the network sends Address Resolution Protocol (ARP) requests to all eligible ports in the domain to locate an IPv4 neighbor.",
+            "examples": [
+              true
+            ]
+          },
+          "unicast_routing_enabled": {
+            "type": "boolean",
+            "description": "Whether routing is enabled for IP traffic sent to individual destinations in this domain.",
+            "examples": [
+              true
+            ]
+          },
+          "subnet_id": {
+            "type": "array",
+            "description": "OSIRIS JSON resource IDs of subnets associated with the domain and represented separately in the snapshot.",
+            "examples": [
+              [
+                "example::TEST-SUBNET-01"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-BRIDGE-DOMAIN-01",
+        "type": "network.bridge.domain",
+        "name": "TEST-BRIDGE-DOMAIN-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-BRIDGE-DOMAIN-01"
+        },
+        "status": "active",
+        "properties": {
+          "vlan_id": [
+            100,
+            200
+          ],
+          "vni": 10100,
+          "mac_learning_enabled": true,
+          "unknown_unicast_action": "flood",
+          "arp_flood_enabled": true
+        }
+      },
+      "draft_notes": [
+        "New lexicon proposal targeting OSIRIS JSON v1.1. No dedicated definition exists in the working specification yet. Supporting references describe source concepts, not an approved OSIRIS JSON mapping.",
+        "A VLAN-aware bridge interface can support multiple forwarding domains. Do not equate the interface, each VLAN and the bridge domain, or manufacture separate resources unless the source distinguishes their identities.",
+        "ACI fvBD and IOS-XE bridge domains motivate this proposal. Provider mappings require verification of scope and identifiers; no existing OSIRIS JSON Producer mapping is automatically replaced."
+      ],
+      "references": [
+        "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/aci/apic/sw/policy-model-guide/b-Cisco-ACI-Policy-Model-Guide.html",
+        "https://www.cisco.com/c/en/us/td/docs/routers/asr920/configuration/guide/ce/16-12-1/b-ce-xe-16-12-asr920/b-ce-xe-16-11-asr920_chapter_010.html",
+        "https://www.rfc-editor.org/rfc/rfc7348#section-5"
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.ip.pool",
+      "approval_status": "draft",
+      "title": "IP Allocation Pool",
+      "definition": "A set of IP address ranges or network prefixes from which a device or service can allocate addresses or smaller networks.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a pool separately, for example a pool of addresses for clients or a pool of prefixes assigned to downstream routers."
+      ],
+      "do_not_use": [
+        "Use network.subnet for a network subdivision and network.ip for a separately managed address. An individual lease is an assignment from a pool.",
+        "If the source reports only allocation settings inside a service, keep them on that service."
+      ],
+      "related_types": [
+        "network.ip",
+        "network.subnet",
+        "network.dhcp.server",
+        "network.nat",
+        "network.nat.rule"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.ip.pool. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "ip_version": {
+            "type": "string",
+            "description": "IP version of the addresses or prefixes in the pool.",
+            "examples": [
+              "ipv4"
+            ],
+            "x_osiris_suggested_values": [
+              "ipv4",
+              "ipv6"
+            ]
+          },
+          "allocation_unit": {
+            "type": "string",
+            "description": "What the pool assigns to each recipient, either an individual IP address or a network prefix.",
+            "examples": [
+              "address"
+            ],
+            "x_osiris_suggested_values": [
+              "address",
+              "prefix"
+            ]
+          },
+          "ranges": {
+            "type": "array",
+            "description": "Address ranges the pool can assign. Each range includes its first and last address. Keep the order supplied by the source.",
+            "examples": [
+              [
+                {
+                  "start": "192.0.2.100",
+                  "end": "192.0.2.199"
+                }
+              ]
+            ],
+            "items": {
+              "type": "object",
+              "description": "One range of addresses available for allocation. Write both endpoints as IP address strings.",
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "description": "First address the pool can assign from this range.",
+                  "examples": [
+                    "192.0.2.100"
+                  ]
+                },
+                "end": {
+                  "type": "string",
+                  "description": "Last address the pool can assign from this range.",
+                  "examples": [
+                    "192.0.2.199"
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "examples": [
+                {
+                  "start": "192.0.2.100",
+                  "end": "192.0.2.199"
+                }
+              ]
+            },
+            "uniqueItems": true
+          },
+          "prefixes": {
+            "type": "array",
+            "description": "Network prefixes from which the pool assigns smaller networks. Include the prefix length for each network.",
+            "examples": [
+              [
+                "2001:db8:100::/48"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "delegated_prefix_length": {
+            "type": "integer",
+            "description": "Number of network bits in each prefix the pool assigns when all recipients get the same size, for example 64 for an IPv6 /64.",
+            "minimum": 0,
+            "examples": [
+              64
+            ],
+            "maximum": 128
+          },
+          "next_pool_id": {
+            "type": "string",
+            "description": "Identifier of the fallback pool used when this pool runs out of addresses or prefixes. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-IP-POOL-02"
+            ]
+          },
+          "parent_resource_id": {
+            "type": "string",
+            "description": "Identifier of the device or service managing the pool. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-GATEWAY-01"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-IP-POOL-01",
+        "type": "network.ip.pool",
+        "name": "TEST-IP-POOL-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-IP-POOL-01"
+        },
+        "status": "active",
+        "properties": {
+          "ip_version": "ipv4",
+          "allocation_unit": "address",
+          "ranges": [
+            {
+              "start": "192.0.2.100",
+              "end": "192.0.2.199"
+            }
+          ],
+          "parent_resource_id": "example::TEST-GATEWAY-01"
+        }
+      },
+      "draft_notes": [
+        "New lexicon proposal targeting OSIRIS JSON v1.1. No dedicated definition exists in the working specification yet. Supporting references describe source concepts, not an approved OSIRIS JSON mapping.",
+        "Pool configuration does not prove that addresses are in use. Lease records and observed clients remain separate observations.",
+        "The portable profile describes the source allocation model; it does not evaluate address-family consistency, overlapping ranges, prefix containment or pool exhaustion. Preserve any source exclusions and allocation policies in extensions."
+      ],
+      "references": [
+        "https://help.mikrotik.com/docs/spaces/ROS/pages/129531938/IP%2BPools"
+      ]
+    }
+  ]
+}

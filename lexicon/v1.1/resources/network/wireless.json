@@ -1,0 +1,296 @@
+{
+  "metadata": {
+    "contract": "osirisjson-resource-lexicon",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-13",
+    "schema_file": "../../osiris.lexicon.schema.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Draft OSIRIS JSON Lexicon definitions and optional property profiles for wireless access points and the network profiles they provide.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "family": "network",
+  "category": "wireless",
+  "resources": [
+    {
+      "kind": "resource",
+      "type": "network.ssid",
+      "approval_status": "draft",
+      "title": "Wireless Network Profile",
+      "definition": "A wireless network profile defines the network name, called the service set identifier (SSID), and settings such as how clients sign in and which network they join.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "A controller or access point lists the network as a configured profile, even when no clients are connected. Several radios can offer the same profile."
+      ],
+      "do_not_use": [
+        "Use network.accesspoint for the device, network.interface.radio for a radio and network.client for a connected device.",
+        "A name seen in a wireless scan alone does not identify a profile. Different profiles can use the same name."
+      ],
+      "related_types": [
+        "network.accesspoint",
+        "network.interface.radio",
+        "network.controller",
+        "network.vlan",
+        "network.subnet",
+        "network.client"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.ssid. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "ssid": {
+            "type": "string",
+            "description": "Service set identifier (SSID), the network name clients use when joining. Different profiles can use the same name.",
+            "examples": [
+              "TEST-WIFI"
+            ]
+          },
+          "security_mode": {
+            "type": "string",
+            "description": "How clients authenticate and how the wireless network protects traffic, for example with WPA2 or WPA3.",
+            "examples": [
+              "wpa3-enterprise"
+            ],
+            "x_osiris_suggested_values": [
+              "open",
+              "wpa2-psk",
+              "wpa2-enterprise",
+              "wpa3-sae",
+              "wpa3-enterprise"
+            ]
+          },
+          "band": {
+            "type": "array",
+            "description": "List of frequency bands on which this wireless network is available. Use an array even when the profile enables a single band.",
+            "examples": [
+              [
+                "5GHz",
+                "6GHz"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Whether access points omit the network name from their regular announcements. Hiding the name does not provide encryption.",
+            "examples": [
+              false
+            ]
+          },
+          "vlan_id": {
+            "type": "string",
+            "description": "Resource ID of the virtual LAN (VLAN) used by clients joining this network. Preserve it as text even if it contains only digits. Use the OSIRIS JSON resource ID when available and keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-VLAN-01"
+            ]
+          },
+          "subnet_id": {
+            "type": "string",
+            "description": "Identifier of the subnet used by wireless clients. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-SUBNET-01"
+            ]
+          },
+          "controller_id": {
+            "type": "string",
+            "description": "Identifier of the controller managing this wireless network profile. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-CONTROLLER-01"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-SSID-01",
+        "type": "network.ssid",
+        "name": "TEST-SSID-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-SSID-01"
+        },
+        "status": "active",
+        "properties": {
+          "ssid": "TEST-WIFI",
+          "security_mode": "wpa3-enterprise",
+          "band": [
+            "5GHz",
+            "6GHz"
+          ],
+          "hidden": false
+        }
+      },
+      "draft_notes": [
+        "The draft controller_id description names network.wlc, which is not a declared resource type. This profile uses the declared network.controller; it does not register network.wlc as an alias.",
+        "The draft example uses a vendor-specific WLAN type. The example here uses network.ssid. SSID names can repeat across separate sites or profiles; use the source profile identity.",
+        "vlan_id remains a string resource reference here, unlike the integer VLAN tag on network.vlan. Reconcile this naming inconsistency before finalizing the property registry."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.accesspoint",
+      "approval_status": "draft",
+      "title": "Wireless Access Point",
+      "definition": "A wireless access point lets clients join a network over a radio link. A single access point can operate several radios and offer multiple wireless networks.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source tracks a device that lets wireless clients join a network, such as a standalone access point or a mesh node. A combined device can expose an access point function separately."
+      ],
+      "do_not_use": [
+        "Use network.interface.radio for one radio, network.accesspoint.port for a physical port and network.ssid for a wireless network profile.",
+        "Use network.controller for the system managing the access points and network.client for a device using the wireless network."
+      ],
+      "related_types": [
+        "network.accesspoint.port",
+        "network.interface.radio",
+        "network.ssid",
+        "network.controller",
+        "network.client"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.accesspoint. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "description": "Organization that made the hardware. Omit this field for a service with no identified hardware. The inventory provider may be a different organization.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model designation of the device or virtual appliance.",
+            "examples": [
+              "TEST-EDGE-01"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Operating system or firmware version running on this resource.",
+            "examples": [
+              "1.0.0"
+            ]
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number assigned to the hardware by its manufacturer. Keep letters and leading zeros.",
+            "examples": [
+              "TST0000001"
+            ]
+          },
+          "management_ip": {
+            "type": "string",
+            "description": "IPv4 or IPv6 address used to administer the device. Use its primary management address when the source identifies one.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "vendor": {
+            "type": "string",
+            "description": "Vendor name reported for the access point. Use manufacturer for the company that made the hardware when known.",
+            "examples": [
+              "Example Networks"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Base hardware MAC address of the access point.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "description": "How the access point operates or is managed, for example independently, through a controller or as part of a mesh.",
+            "examples": [
+              "controller-managed"
+            ],
+            "x_osiris_suggested_values": [
+              "autonomous",
+              "controller-managed",
+              "cloud-managed",
+              "mesh"
+            ]
+          },
+          "controller_id": {
+            "type": "string",
+            "description": "Identifier of the controller managing the access point. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-CONTROLLER-01"
+            ]
+          },
+          "supported_standards": {
+            "type": "array",
+            "description": "List of wireless standards the access point supports, including any that are currently disabled.",
+            "examples": [
+              [
+                "802.11ac",
+                "802.11ax"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "status": {
+            "type": "string",
+            "description": "Operational state reported by the source. Keep the normalized OSIRIS JSON state in the resource's top-level status field.",
+            "examples": [
+              "online"
+            ],
+            "x_osiris_suggested_values": [
+              "online",
+              "offline",
+              "degraded"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-ACCESSPOINT-01",
+        "type": "network.accesspoint",
+        "name": "TEST-ACCESSPOINT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-ACCESSPOINT-01"
+        },
+        "status": "active",
+        "properties": {
+          "manufacturer": "Example Networks",
+          "model": "TEST-AP",
+          "serial_number": "TST0000003",
+          "mac_address": "00:00:5e:00:53:01",
+          "management_ip": "192.0.2.52",
+          "mode": "controller-managed",
+          "supported_standards": [
+            "802.11ac",
+            "802.11ax"
+          ]
+        }
+      },
+      "draft_notes": [
+        "The draft uses vendor instead of the manufacturer property shared by other network devices; both remain documented pending reconciliation.",
+        "Use network.controller for the managing controller. Resource status and source properties.status are separate fields; new mappings can preserve native state in resource.state."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "metadata": {
+    "contract": "osirisjson-resource-lexicon",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-13",
+    "schema_file": "../../osiris.lexicon.schema.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Draft OSIRIS JSON Lexicon definitions and optional property profiles for isolated public or hyperscaler networks and virtual Ethernet segments carried across IP networks.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "family": "network",
+  "category": "virtual",
+  "resources": [
+    {
+      "kind": "resource",
+      "type": "network.vpc",
+      "approval_status": "draft",
+      "title": "Virtual Private Cloud or Virtual Network",
+      "definition": "A virtual private cloud (VPC), also called a virtual network, provides an isolated network in a public or hyperscaler environment. It can contain subnets and have its own routing and security settings.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a public or hyperscaler network that can contain multiple subnets and has its own network settings. It can exist before any subnet is created."
+      ],
+      "do_not_use": [
+        "Use network.subnet for a subdivision of the network, network.vpc.peering for its peering with another network and network.endpoint for private access to a service.",
+        "Use an OSIRIS JSON group when the record only collects resources for reporting."
+      ],
+      "related_types": [
+        "network.subnet",
+        "network.vpc.peering",
+        "network.endpoint",
+        "network.routetable"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.vpc. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "cidr": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "description": "Network prefix or list of prefixes assigned to the virtual network. Omit this field if the provider assigns address ranges only to individual subnets.",
+            "examples": [
+              [
+                "192.0.2.0/24",
+                "2001:db8::/48"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "dns_enabled": {
+            "type": "boolean",
+            "description": "Whether devices in the virtual network can use the platform's DNS resolution service.",
+            "examples": [
+              true
+            ]
+          },
+          "dns_fqdn": {
+            "type": "boolean",
+            "description": "Whether the platform assigns fully qualified domain names to resources in this virtual network. This setting is a boolean. The load balancer profile uses the same key for a hostname.",
+            "examples": [
+              true
+            ]
+          },
+          "ipv6_enabled": {
+            "type": "boolean",
+            "description": "Whether the virtual network has IPv6 networking enabled.",
+            "examples": [
+              false
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-VPC-01",
+        "type": "network.vpc",
+        "name": "TEST-VPC-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-VPC-01"
+        },
+        "status": "active",
+        "properties": {
+          "cidr": "192.0.2.0/24",
+          "dns_enabled": true,
+          "ipv6_enabled": false
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.vxlan",
+      "approval_status": "draft",
+      "title": "VXLAN Segment",
+      "definition": "A Virtual Extensible LAN (VXLAN) segment lets devices share a virtual Ethernet network across an IP network. A VXLAN network identifier (VNI) distinguishes the segment within that deployment.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies the virtual network by its VNI within a deployment. Several tunnel endpoints can participate in the same segment."
+      ],
+      "do_not_use": [
+        "Use network.tunnel.endpoint for a point where traffic enters or leaves the overlay and network.tunnel for an individual transport path.",
+        "Use network.subnet for the underlying IP network or network.vlan for a local virtual LAN when the source gives no separate VXLAN segment identity."
+      ],
+      "related_types": [
+        "network.vlan",
+        "network.tunnel",
+        "network.tunnel.endpoint",
+        "network.vrf",
+        "network.subnet",
+        "network.bridge.domain"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.vxlan. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "vni": {
+            "type": "integer",
+            "description": "The 24-bit VXLAN network identifier (VNI) used to distinguish this segment from others in the same deployment.",
+            "examples": [
+              10100
+            ],
+            "minimum": 0,
+            "maximum": 16777215
+          },
+          "vlan_id": {
+            "type": "integer",
+            "description": "Numeric tag of the local virtual LAN (VLAN) mapped to the VXLAN segment, if the source reports a mapping.",
+            "examples": [
+              100
+            ],
+            "minimum": 1,
+            "maximum": 4094
+          },
+          "replication_mode": {
+            "type": "string",
+            "description": "How the network distributes traffic that may need to reach several tunnel endpoints, including broadcasts, multicast and frames with unknown destinations.",
+            "examples": [
+              "ingress-replication"
+            ],
+            "x_osiris_suggested_values": [
+              "multicast",
+              "ingress-replication"
+            ]
+          },
+          "multicast_group": {
+            "type": "string",
+            "description": "Group address used on the underlying IP network to deliver traffic to multiple tunnel endpoints when multicast replication is configured."
+          },
+          "udp_port": {
+            "type": "integer",
+            "description": "UDP destination port number used to carry VXLAN traffic between tunnel endpoints.",
+            "examples": [
+              4789
+            ],
+            "minimum": 1,
+            "maximum": 65535
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-VXLAN-01",
+        "type": "network.vxlan",
+        "name": "TEST-VXLAN-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-VXLAN-01"
+        },
+        "status": "active",
+        "properties": {
+          "vni": 10100,
+          "vlan_id": 100,
+          "replication_mode": "ingress-replication",
+          "udp_port": 4789
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ],
+      "references": [
+        "https://www.rfc-editor.org/rfc/rfc7348#section-5"
+      ]
+    }
+  ]
+}

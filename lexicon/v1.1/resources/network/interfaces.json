@@ -1,0 +1,2404 @@
+{
+  "metadata": {
+    "contract": "osirisjson-resource-lexicon",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-13",
+    "schema_file": "../../osiris.lexicon.schema.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Draft OSIRIS JSON Lexicon definitions and optional property profiles for physical and virtual interfaces, including device ports, radios, bridges and combined links.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "family": "network",
+  "category": "interfaces",
+  "resources": [
+    {
+      "kind": "resource",
+      "type": "network.interface",
+      "approval_status": "draft",
+      "title": "Network Interface",
+      "definition": "A physical or virtual point where a resource connects to a network, such as a server's network adapter or a virtual machine's interface.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies an interface separately from its owner and no more specific interface type applies. The owner can also be unknown."
+      ],
+      "do_not_use": [
+        "When the source identifies a device port, choose the matching type, such as network.router.port or network.switch.port.",
+        "For a distinct radio, link aggregate, bridge or mobile data connection, consider network.interface.radio, network.interface.lag, network.interface.bridge or network.interface.cellular."
+      ],
+      "related_types": [
+        "network.router.port",
+        "network.switch.port",
+        "network.gateway.port",
+        "network.firewall.port",
+        "network.loadbalancer.port",
+        "network.accesspoint.port",
+        "network.interface.radio",
+        "network.interface.lag",
+        "network.interface.bridge",
+        "network.interface.cellular"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.interface. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the device or host assigns to the interface. Another device can use the same local name.",
+            "examples": [
+              "Ethernet1/1"
+            ]
+          },
+          "interface_type": {
+            "type": "string",
+            "description": "How the source classifies the interface. Some sources describe its form, such as physical or virtual, and others describe its role, such as primary or secondary.",
+            "examples": [
+              "physical"
+            ],
+            "x_osiris_suggested_values": [
+              "physical",
+              "virtual",
+              "primary",
+              "secondary"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          },
+          "speed_mbps": {
+            "type": "integer",
+            "description": "Link speed in megabits per second. If the distinction matters, record in extensions whether the source reports a configured or negotiated speed.",
+            "examples": [
+              1000
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "Mbps"
+          },
+          "duplex": {
+            "type": "string",
+            "description": "Duplex setting or observed mode. Full duplex allows transmission and reception at the same time. The value auto means the device is configured to negotiate the mode.",
+            "examples": [
+              "full"
+            ],
+            "x_osiris_suggested_values": [
+              "full",
+              "half",
+              "auto",
+              "unknown"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Description entered for the interface, such as its purpose or the equipment it connects to.",
+            "examples": [
+              "Link to TEST-SWITCH-01"
+            ]
+          },
+          "private_ip_address": {
+            "type": "string",
+            "description": "Private IP address the source identifies as primary for this interface.",
+            "examples": [
+              "192.0.2.10"
+            ]
+          },
+          "public_ip_address": {
+            "type": "string",
+            "description": "Public IP address associated with the interface.",
+            "examples": [
+              "203.0.113.10"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-INTERFACE-01",
+        "type": "network.interface",
+        "name": "TEST-INTERFACE-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-INTERFACE-01"
+        },
+        "status": "active",
+        "properties": {
+          "interface_name": "eth0",
+          "interface_type": "virtual",
+          "mac_address": "00:00:5e:00:53:01",
+          "ip_address": [
+            "192.0.2.10"
+          ],
+          "admin_status": "up",
+          "oper_status": "up",
+          "mtu": 1500
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.interface.radio",
+      "approval_status": "draft",
+      "title": "Wireless Radio Interface",
+      "definition": "A wireless interface that sends or receives radio signals. A device can have several radios operating on different channels or frequency bands.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies an individual radio, for example one of the radios on a wireless access point. Channel, frequency or transmit power may help distinguish it."
+      ],
+      "do_not_use": [
+        "Use network.ssid for the wireless network profile, network.accesspoint for the whole device and network.accesspoint.port for a physical connector or wired port.",
+        "Use network.interface.cellular for a mobile data connection through a modem."
+      ],
+      "related_types": [
+        "network.accesspoint",
+        "network.accesspoint.port",
+        "network.ssid",
+        "network.interface.cellular"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.interface.radio. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the access point or host assigns to the radio interface.",
+            "examples": [
+              "radio0"
+            ]
+          },
+          "radio_index": {
+            "type": "integer",
+            "description": "Number the source uses to distinguish radios on the same device. Keep the original numbering.",
+            "examples": [
+              0
+            ],
+            "minimum": 0
+          },
+          "band": {
+            "type": "string",
+            "description": "Frequency band the radio is currently using, such as 5 GHz.",
+            "examples": [
+              "5GHz"
+            ],
+            "x_osiris_suggested_values": [
+              "2.4GHz",
+              "5GHz",
+              "6GHz"
+            ]
+          },
+          "channel": {
+            "type": "integer",
+            "description": "Channel the radio uses within its frequency band and local regulatory region.",
+            "examples": [
+              36
+            ],
+            "minimum": 1
+          },
+          "channel_width_mhz": {
+            "type": "integer",
+            "description": "Width of the radio channel in megahertz (MHz), as configured or observed.",
+            "examples": [
+              80
+            ],
+            "minimum": 1,
+            "x_osiris_unit": "MHz"
+          },
+          "tx_power_dbm": {
+            "type": "number",
+            "description": "Radio transmit power in decibels relative to one milliwatt (dBm). Calculating radiated power also requires antenna information.",
+            "examples": [
+              17
+            ],
+            "x_osiris_unit": "dBm"
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "accesspoint_id": {
+            "type": "string",
+            "description": "Identifier of the access point that hosts the radio. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-ACCESSPOINT-01"
+            ]
+          },
+          "ssid_ids": {
+            "type": "array",
+            "description": "OSIRIS JSON resource IDs of wireless network profiles served by the radio.",
+            "examples": [
+              [
+                "example::TEST-SSID-01"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-INTERFACE-RADIO-01",
+        "type": "network.interface.radio",
+        "name": "TEST-INTERFACE-RADIO-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-INTERFACE-RADIO-01"
+        },
+        "status": "active",
+        "properties": {
+          "interface_name": "radio0",
+          "radio_index": 0,
+          "band": "5GHz",
+          "channel": 36,
+          "channel_width_mhz": 80,
+          "admin_status": "up",
+          "oper_status": "up"
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review.",
+        "The working specification copies WLAN properties and network.ssid provider mappings into this section. This proposal assigns WLAN configuration to network.ssid and physical radio operation to network.interface.radio."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.interface.lag",
+      "approval_status": "draft",
+      "title": "Link Aggregation Interface",
+      "definition": "A link aggregation group (LAG) combines several network links into one logical interface for additional capacity, resilience or both.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies the combined interface, sometimes called a bond or port channel, separately from its member ports."
+      ],
+      "do_not_use": [
+        "Keep individual member ports under their own interface types. If the aggregate already has a device-specific port identity, avoid creating a duplicate.",
+        "Use network.interface.bridge for an interface that forwards frames between ports. Use a group for a collection that has no shared link behavior."
+      ],
+      "related_types": [
+        "network.interface",
+        "network.switch.port",
+        "network.router.port",
+        "network.firewall.port",
+        "network.interface.bridge",
+        "network.loadbalancer.port"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.interface.lag. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the device or host assigns to the interface. Another device can use the same local name.",
+            "examples": [
+              "Ethernet1/1"
+            ]
+          },
+          "interface_type": {
+            "type": "string",
+            "description": "How the source classifies the interface. Some sources describe its form, such as physical or virtual, and others describe its role, such as primary or secondary.",
+            "examples": [
+              "physical"
+            ],
+            "x_osiris_suggested_values": [
+              "physical",
+              "virtual",
+              "primary",
+              "secondary"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          },
+          "speed_mbps": {
+            "type": "integer",
+            "description": "Link speed the source reports for the combined interface, in megabits per second. Individual member links can have different speeds.",
+            "examples": [
+              1000
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "Mbps"
+          },
+          "duplex": {
+            "type": "string",
+            "description": "Duplex setting or observed mode. Full duplex allows transmission and reception at the same time. The value auto means the device is configured to negotiate the mode.",
+            "examples": [
+              "full"
+            ],
+            "x_osiris_suggested_values": [
+              "full",
+              "half",
+              "auto",
+              "unknown"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Description entered for the interface, such as its purpose or the equipment it connects to.",
+            "examples": [
+              "Link to TEST-SWITCH-01"
+            ]
+          },
+          "aggregation_mode": {
+            "type": "string",
+            "description": "How the links are combined, for example by static configuration or negotiation between devices.",
+            "examples": [
+              "lacp"
+            ],
+            "x_osiris_suggested_values": [
+              "lacp",
+              "static"
+            ]
+          },
+          "lacp_mode": {
+            "type": "string",
+            "description": "Whether this device starts or responds to negotiations using the Link Aggregation Control Protocol (LACP).",
+            "examples": [
+              "active"
+            ],
+            "x_osiris_suggested_values": [
+              "active",
+              "passive"
+            ]
+          },
+          "member_ids": {
+            "type": "array",
+            "description": "OSIRIS JSON resource IDs of the interfaces that form the combined link.",
+            "examples": [
+              [
+                "example::TEST-SWITCH-PORT-01",
+                "example::TEST-SWITCH-PORT-02"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "minimum_links": {
+            "type": "integer",
+            "description": "Minimum number of active links needed for the aggregate to operate.",
+            "examples": [
+              1
+            ],
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-INTERFACE-LAG-01",
+        "type": "network.interface.lag",
+        "name": "TEST-INTERFACE-LAG-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-INTERFACE-LAG-01"
+        },
+        "status": "active",
+        "properties": {
+          "interface_name": "Port-Channel10",
+          "interface_type": "virtual",
+          "aggregation_mode": "lacp",
+          "lacp_mode": "active",
+          "minimum_links": 1,
+          "admin_status": "up",
+          "oper_status": "up"
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review.",
+        "We prefer this type for newly modeled aggregate identities. Existing device-specific port types can also describe aggregates under Chapter 7; retain established identities and never emit a second resource just to change the classification."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.router.port",
+      "approval_status": "draft",
+      "title": "Router Port or Interface",
+      "definition": "A physical or logical interface on a router. Examples include an Ethernet port, a logical subdivision of a port (subinterface), a loopback or a local tunnel interface.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The router lists the interface by its own name or identifier, even if the interface exists only in software."
+      ],
+      "do_not_use": [
+        "Use network.router for the whole device. Use network.tunnel for a complete tunnel path or network.tunnel.endpoint for a separately identified termination point.",
+        "For a new mapping of a combined link or mobile data connection, prefer network.interface.lag or network.interface.cellular. Keep a single resource for the interface."
+      ],
+      "related_types": [
+        "network.router",
+        "network.interface",
+        "network.interface.lag",
+        "network.tunnel",
+        "network.tunnel.endpoint",
+        "network.interface.cellular"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.router.port. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the device or host assigns to the interface. Another device can use the same local name.",
+            "examples": [
+              "Ethernet1/1"
+            ]
+          },
+          "interface_type": {
+            "type": "string",
+            "description": "How the source classifies the interface. Some sources describe its form, such as physical or virtual, and others describe its role, such as primary or secondary.",
+            "examples": [
+              "physical"
+            ],
+            "x_osiris_suggested_values": [
+              "physical",
+              "virtual",
+              "primary",
+              "secondary"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          },
+          "speed_mbps": {
+            "type": "integer",
+            "description": "Link speed in megabits per second. If the distinction matters, record in extensions whether the source reports a configured or negotiated speed.",
+            "examples": [
+              1000
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "Mbps"
+          },
+          "duplex": {
+            "type": "string",
+            "description": "Duplex setting or observed mode. Full duplex allows transmission and reception at the same time. The value auto means the device is configured to negotiate the mode.",
+            "examples": [
+              "full"
+            ],
+            "x_osiris_suggested_values": [
+              "full",
+              "half",
+              "auto",
+              "unknown"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Description entered for the interface, such as its purpose or the equipment it connects to.",
+            "examples": [
+              "Link to TEST-SWITCH-01"
+            ]
+          },
+          "primary_ip_address": {
+            "type": "string",
+            "description": "IP address the source identifies as primary on this interface. Use subnet_mask if the source reports its network mask separately.",
+            "examples": [
+              "192.0.2.1"
+            ]
+          },
+          "subnet_mask": {
+            "type": "string",
+            "description": "IPv4 subnet mask or prefix length associated with primary_ip_address.",
+            "examples": [
+              "/24"
+            ]
+          },
+          "encapsulation": {
+            "type": "string",
+            "description": "How the interface wraps traffic for transmission, for example by adding a VLAN tag.",
+            "examples": [
+              "dot1q"
+            ],
+            "x_osiris_suggested_values": [
+              "dot1q",
+              "ppp",
+              "hdlc"
+            ]
+          },
+          "vlan_id": {
+            "type": "integer",
+            "description": "Numeric virtual LAN (VLAN) tag assigned to the resource. A VLAN resource reference uses a different representation.",
+            "examples": [
+              100
+            ],
+            "minimum": 1,
+            "maximum": 4094
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-ROUTER-PORT-01",
+        "type": "network.router.port",
+        "name": "TEST-ROUTER-PORT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-ROUTER-PORT-01"
+        },
+        "status": "active",
+        "properties": {
+          "interface_name": "GigabitEthernet0/0/1",
+          "primary_ip_address": "192.0.2.1",
+          "ip_address": [
+            "192.0.2.1",
+            "2001:db8::1"
+          ],
+          "subnet_mask": "/24",
+          "admin_status": "up",
+          "oper_status": "up",
+          "speed_mbps": 1000,
+          "duplex": "full"
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.switch.port",
+      "approval_status": "draft",
+      "title": "Switch Port or Interface",
+      "definition": "A physical or logical interface on a switch. It may connect an end device, carry traffic for several virtual networks or route IP packets.",
+      "use_when": [
+        "The switch lists the port separately. It can carry one virtual LAN (an access port), carry several (a trunk), route packets or belong to a combined link."
+      ],
+      "do_not_use": [
+        "Use network.switch for the device, network.vlan for a tagged virtual network and network.bridge.domain for a separately managed forwarding domain.",
+        "Use network.interface when the switch role is unknown. Prefer network.interface.lag for a newly identified combined link and avoid duplicating an existing aggregate."
+      ],
+      "related_types": [
+        "network.switch",
+        "network.vlan",
+        "network.interface",
+        "network.interface.lag",
+        "network.bridge.domain"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.switch.port. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the switch assigns to the port, including slot and port numbers when present.",
+            "examples": [
+              "Ethernet1/1",
+              "GigabitEthernet1/0/1"
+            ]
+          },
+          "interface_type": {
+            "type": "string",
+            "description": "Kind of interface the switch reports, such as a physical port, virtual interface or combined link.",
+            "x_osiris_suggested_values": [
+              "physical",
+              "virtual",
+              "port_channel"
+            ],
+            "examples": [
+              "physical"
+            ]
+          },
+          "port_mode": {
+            "type": "string",
+            "description": "How the port handles traffic, for example as an access port for one virtual LAN (VLAN), a trunk for several VLANs or a routed IP interface.",
+            "x_osiris_suggested_values": [
+              "access",
+              "trunk",
+              "routed"
+            ],
+            "examples": [
+              "trunk"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "unknown"
+            ],
+            "examples": [
+              "up"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ],
+            "examples": [
+              "down"
+            ]
+          },
+          "oper_status_reason": {
+            "type": "string",
+            "description": "Reason the switch gives for the current operational state, such as loss of the physical link.",
+            "examples": [
+              "link-down"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "mtu": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "x_osiris_unit": "bytes",
+            "examples": [
+              9000
+            ]
+          },
+          "speed_mbps": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Link speed in megabits per second. If the distinction matters, record in extensions whether the source reports a configured or negotiated speed.",
+            "x_osiris_unit": "Mbps",
+            "examples": [
+              1000,
+              10000,
+              100000
+            ]
+          },
+          "autonegotiation_enabled": {
+            "type": "boolean",
+            "description": "Whether the port negotiates link settings such as speed and duplex with the device at the other end.",
+            "examples": [
+              true
+            ]
+          },
+          "duplex": {
+            "type": "string",
+            "description": "Duplex setting or observed mode. Full duplex allows transmission and reception at the same time. The value auto means the device is configured to negotiate the mode.",
+            "examples": [
+              "full"
+            ],
+            "x_osiris_suggested_values": [
+              "full",
+              "half",
+              "auto",
+              "unknown"
+            ]
+          },
+          "fec_mode": {
+            "type": "string",
+            "description": "Forward error correction (FEC) mode used to recover from transmission errors on the link.",
+            "examples": [
+              "auto"
+            ]
+          },
+          "transceiver_medium": {
+            "type": "string",
+            "description": "Medium carrying the signal, such as copper cable or optical fiber.",
+            "x_osiris_suggested_values": [
+              "copper",
+              "optical",
+              "other",
+              "unknown"
+            ],
+            "examples": [
+              "optical"
+            ]
+          },
+          "poe_enabled": {
+            "type": "boolean",
+            "description": "Whether Power over Ethernet (PoE) is enabled on the port. Use poe_status to report actual power delivery.",
+            "examples": [
+              true
+            ]
+          },
+          "poe_status": {
+            "type": "string",
+            "description": "Observed Power over Ethernet (PoE) state, such as supplying power, idle or in a fault condition.",
+            "x_osiris_suggested_values": [
+              "supplying",
+              "not_supplying",
+              "fault",
+              "unknown"
+            ],
+            "examples": [
+              "supplying"
+            ]
+          },
+          "native_vlan": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4094,
+            "description": "Numeric identifier of the native VLAN used for untagged traffic on a trunk.",
+            "examples": [
+              100
+            ]
+          },
+          "access_vlan": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4094,
+            "description": "Numeric identifier of the VLAN assigned to the port in access mode.",
+            "examples": [
+              100
+            ]
+          },
+          "allowed_vlans": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4094
+            },
+            "uniqueItems": true,
+            "description": "List of individual VLAN tags allowed on the port. Omit the list if the source provides only a range or no assignment.",
+            "examples": [
+              [
+                100,
+                200
+              ]
+            ]
+          },
+          "last_change": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Time the port last changed operational state, as reported by the switch.",
+            "examples": [
+              "2026-12-13T10:00:00Z"
+            ]
+          },
+          "fault_status": {
+            "type": "array",
+            "description": "Faults affecting the port at the time of the snapshot. Keep historical events and OSIRIS JSON Producer execution logs separate.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "severity": {
+                  "type": "string",
+                  "description": "Severity mapped to a common value when the source provides enough information for a reliable mapping.",
+                  "x_osiris_suggested_values": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "warning",
+                    "info",
+                    "unknown"
+                  ],
+                  "examples": [
+                    "warning"
+                  ]
+                },
+                "original_severity": {
+                  "type": "string",
+                  "description": "Original severity label reported by the source.",
+                  "examples": [
+                    "warning"
+                  ]
+                },
+                "acknowledged": {
+                  "type": "boolean",
+                  "description": "Whether someone has acknowledged the fault in the source system.",
+                  "examples": [
+                    false
+                  ]
+                },
+                "cause": {
+                  "type": "string",
+                  "examples": [
+                    "interface-physical-down"
+                  ],
+                  "description": "Reason the source gives for the fault."
+                },
+                "code": {
+                  "type": "string",
+                  "examples": [
+                    "F0546"
+                  ],
+                  "description": "Fault identifier assigned by the source system. OSIRIS JSON validation codes are recorded separately."
+                },
+                "description": {
+                  "type": "string",
+                  "examples": [
+                    "Physical interface reported down"
+                  ],
+                  "description": "Description of the problem affecting the port."
+                },
+                "occurred_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "examples": [
+                    "2026-11-23T09:58:36.871+00:00"
+                  ],
+                  "description": "Time the source reports that the fault occurred."
+                },
+                "last_updated_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "examples": [
+                    "2026-11-23T10:00:57.963+00:00"
+                  ],
+                  "description": "Time the source last updated the fault."
+                }
+              },
+              "additionalProperties": true
+            },
+            "examples": [
+              [
+                {
+                  "severity": "warning",
+                  "original_severity": "warning",
+                  "acknowledged": false,
+                  "cause": "interface-physical-down",
+                  "code": "F0546",
+                  "description": "Physical interface reported down",
+                  "occurred_at": "2026-11-23T09:58:36.871+00:00",
+                  "last_updated_at": "2026-11-23T10:00:57.963+00:00"
+                }
+              ]
+            ]
+          },
+          "vlan": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "description": "VLAN tag or list of tags reported for this port. Prefer access_vlan or allowed_vlans when the source specifies how the port uses them.",
+            "examples": [
+              100
+            ],
+            "minimum": 1,
+            "maximum": 4094,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4094
+            },
+            "uniqueItems": true
+          },
+          "spanning_tree_state": {
+            "type": "string",
+            "description": "Current state of the port under the Spanning Tree Protocol, which helps prevent loops between switches.",
+            "examples": [
+              "forwarding"
+            ],
+            "x_osiris_suggested_values": [
+              "forwarding",
+              "blocking",
+              "learning",
+              "listening",
+              "disabled",
+              "discarding"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Description entered for the interface, such as its purpose or the equipment it connects to.",
+            "examples": [
+              "Link to TEST-SWITCH-01"
+            ]
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "cisco.apic::topology/pod-1/node-101/sys/phys-[eth1/11]",
+        "type": "network.switch.port",
+        "name": "TEST-SWITCH-01:eth1/11",
+        "description": "A simulated switch port that is enabled but has no active physical link.",
+        "provider": {
+          "name": "cisco.apic",
+          "native_id": "topology/pod-1/node-101/sys/phys-[eth1/11]"
+        },
+        "status": "inactive",
+        "state": "down",
+        "properties": {
+          "interface_name": "eth1/11",
+          "interface_type": "physical",
+          "port_mode": "trunk",
+          "admin_status": "up",
+          "oper_status": "down",
+          "mtu": 9000,
+          "speed_mbps": 10000,
+          "autonegotiation_enabled": true,
+          "duplex": "auto",
+          "fec_mode": "inherit",
+          "allowed_vlans": [
+            39,
+            97,
+            167,
+            359,
+            487,
+            615,
+            685,
+            743,
+            800,
+            871,
+            931,
+            999,
+            1058,
+            1127
+          ],
+          "fault_status": [
+            {
+              "severity": "warning",
+              "original_severity": "warning",
+              "acknowledged": false,
+              "cause": "interface-physical-down",
+              "code": "F0546",
+              "description": "Physical interface reported down",
+              "occurred_at": "2026-11-23T09:58:36.871+00:00",
+              "last_updated_at": "2026-11-23T10:00:57.963+00:00"
+            }
+          ]
+        },
+        "extensions": {
+          "osiris.cisco.apic": {
+            "usage": "epg",
+            "native_operational_details": {
+              "oper_phy_en_st": "down",
+              "oper_st_qual": "admin-down",
+              "oper_fec_mode": "inherit",
+              "oper_vlans": "39,97,167,359,487,615,685,743,800,871,931,999,1058,1127",
+              "native_last_link_status_change": "1970-01-01T00:00:00.000+00:00"
+            }
+          }
+        }
+      },
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "draft_notes": [
+        "Retains the original advisory switch-port profile and Cisco APIC simulator example.",
+        "The working specification uses vlan for an integer or array. It remains documented here; access_vlan and allowed_vlans are more explicit alternatives, not automatic replacements.",
+        "duplex now describes the reported setting or mode, including auto as configuration, consistent with Chapter 7 and the retained simulator example."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.gateway.port",
+      "approval_status": "draft",
+      "title": "Gateway Port or Interface",
+      "definition": "A physical or virtual interface on a gateway, such as a local network port or an uplink to a service provider.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The gateway lists a port or virtual interface separately, for example the uplink to a provider or a local management interface."
+      ],
+      "do_not_use": [
+        "Use network.gateway for the complete gateway. Use network.tunnel for a tunnel path or network.tunnel.endpoint for a distinct termination point.",
+        "For a new mapping of a mobile data connection, prefer network.interface.cellular. Keep one resource if the same interface already appears as a gateway port."
+      ],
+      "related_types": [
+        "network.gateway",
+        "network.interface",
+        "network.tunnel.endpoint",
+        "network.interface.cellular",
+        "network.tunnel"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.gateway.port. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the device or host assigns to the interface. Another device can use the same local name.",
+            "examples": [
+              "Ethernet1/1"
+            ]
+          },
+          "interface_type": {
+            "type": "string",
+            "description": "How the source classifies the interface. Some sources describe its form, such as physical or virtual, and others describe its role, such as primary or secondary.",
+            "examples": [
+              "physical"
+            ],
+            "x_osiris_suggested_values": [
+              "physical",
+              "virtual",
+              "primary",
+              "secondary"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          },
+          "speed_mbps": {
+            "type": "integer",
+            "description": "Link speed in megabits per second. If the distinction matters, record in extensions whether the source reports a configured or negotiated speed.",
+            "examples": [
+              1000
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "Mbps"
+          },
+          "duplex": {
+            "type": "string",
+            "description": "Duplex setting or observed mode. Full duplex allows transmission and reception at the same time. The value auto means the device is configured to negotiate the mode.",
+            "examples": [
+              "full"
+            ],
+            "x_osiris_suggested_values": [
+              "full",
+              "half",
+              "auto",
+              "unknown"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Description entered for the interface, such as its purpose or the equipment it connects to.",
+            "examples": [
+              "Link to TEST-SWITCH-01"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "description": "Purpose of the interface, such as connecting a local network, reaching an external network or managing the gateway.",
+            "examples": [
+              "wan"
+            ],
+            "x_osiris_suggested_values": [
+              "wan",
+              "lan",
+              "cellular",
+              "management"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-GATEWAY-PORT-01",
+        "type": "network.gateway.port",
+        "name": "TEST-GATEWAY-PORT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-GATEWAY-PORT-01"
+        },
+        "status": "active",
+        "properties": {
+          "interface_name": "wan1",
+          "role": "wan",
+          "ip_address": [
+            "203.0.113.10"
+          ],
+          "admin_status": "up",
+          "oper_status": "up",
+          "speed_mbps": 1000
+        }
+      },
+      "draft_notes": [
+        "The draft table declares ip_address as an array, but its example uses an object. This profile follows the array form shared with network.interface. Source-specific public/private labels may remain in extensions."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.firewall.port",
+      "approval_status": "draft",
+      "title": "Firewall Port or Interface",
+      "definition": "A physical or logical interface on a firewall. It can carry user traffic, management traffic or traffic between cooperating firewalls.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The firewall exposes the interface by name or identifier. It can have its own address or traffic role even when no security zone is assigned."
+      ],
+      "do_not_use": [
+        "Use network.firewall for the device and network.firewall.rule for a filtering rule. A transport port number in a rule identifies a service or traffic match.",
+        "Prefer network.interface.lag when first mapping an aggregate of several links."
+      ],
+      "related_types": [
+        "network.firewall",
+        "network.firewall.rule",
+        "network.interface.lag"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.firewall.port. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the device or host assigns to the interface. Another device can use the same local name.",
+            "examples": [
+              "Ethernet1/1"
+            ]
+          },
+          "interface_type": {
+            "type": "string",
+            "description": "How the source classifies the interface. Some sources describe its form, such as physical or virtual, and others describe its role, such as primary or secondary.",
+            "examples": [
+              "physical"
+            ],
+            "x_osiris_suggested_values": [
+              "physical",
+              "virtual",
+              "primary",
+              "secondary"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          },
+          "speed_mbps": {
+            "type": "integer",
+            "description": "Link speed in megabits per second. If the distinction matters, record in extensions whether the source reports a configured or negotiated speed.",
+            "examples": [
+              1000
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "Mbps"
+          },
+          "duplex": {
+            "type": "string",
+            "description": "Duplex setting or observed mode. Full duplex allows transmission and reception at the same time. The value auto means the device is configured to negotiate the mode.",
+            "examples": [
+              "full"
+            ],
+            "x_osiris_suggested_values": [
+              "full",
+              "half",
+              "auto",
+              "unknown"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Description entered for the interface, such as its purpose or the equipment it connects to.",
+            "examples": [
+              "Link to TEST-SWITCH-01"
+            ]
+          },
+          "port_type": {
+            "type": "string",
+            "description": "Kind of port or function reported by the firewall, for example a physical port or a management interface.",
+            "examples": [
+              "physical"
+            ],
+            "x_osiris_suggested_values": [
+              "physical",
+              "subinterface",
+              "aggregate",
+              "management"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "description": "How the interface handles traffic, for example routing packets, bridging frames or monitoring a copy of traffic.",
+            "examples": [
+              "layer3"
+            ],
+            "x_osiris_suggested_values": [
+              "layer3",
+              "layer2",
+              "virtual-wire",
+              "tap",
+              "ha"
+            ]
+          },
+          "zone": {
+            "type": "string",
+            "description": "Name of the security zone the firewall assigns to this interface.",
+            "examples": [
+              "untrust"
+            ]
+          },
+          "primary_ip_address": {
+            "type": "string",
+            "description": "Primary IP address of the interface. Include the network prefix length when the firewall reports it as part of the address.",
+            "examples": [
+              "198.51.100.2/30"
+            ]
+          },
+          "vlan_id": {
+            "type": "integer",
+            "description": "Numeric virtual LAN (VLAN) tag assigned to the resource. A VLAN resource reference uses a different representation.",
+            "examples": [
+              100
+            ],
+            "minimum": 1,
+            "maximum": 4094
+          },
+          "firewall_id": {
+            "type": "string",
+            "description": "Identifier of the firewall that owns the interface. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-FIREWALL-01"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-FIREWALL-PORT-01",
+        "type": "network.firewall.port",
+        "name": "TEST-FIREWALL-PORT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-FIREWALL-PORT-01"
+        },
+        "status": "active",
+        "properties": {
+          "interface_name": "ethernet1/1",
+          "port_type": "physical",
+          "mode": "layer3",
+          "zone": "untrust",
+          "primary_ip_address": "198.51.100.2/30",
+          "ip_address": [
+            "198.51.100.2",
+            "2001:db8::2"
+          ],
+          "speed_mbps": 10000
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.loadbalancer.port",
+      "approval_status": "draft",
+      "title": "Load Balancer Port or Interface",
+      "definition": "A physical or virtual network interface on a load balancer, such as a client-facing interface, a link to servers or a management port.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies an interface that belongs to the load balancer, including a virtual adapter or a logical interface for a particular virtual LAN."
+      ],
+      "do_not_use": [
+        "Use network.loadbalancer for the device or service and network.interface.lag for a newly identified combined link.",
+        "A listening port such as TCP port 443, a service address or a traffic rule alone does not identify an interface. Omit the port resource if the service exposes no interfaces."
+      ],
+      "related_types": [
+        "network.loadbalancer",
+        "network.interface",
+        "network.interface.lag",
+        "network.vlan",
+        "network.ip"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.loadbalancer.port. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the device or host assigns to the interface. Another device can use the same local name.",
+            "examples": [
+              "Ethernet1/1"
+            ]
+          },
+          "interface_type": {
+            "type": "string",
+            "description": "How the source classifies the interface. Some sources describe its form, such as physical or virtual, and others describe its role, such as primary or secondary.",
+            "examples": [
+              "physical"
+            ],
+            "x_osiris_suggested_values": [
+              "physical",
+              "virtual",
+              "primary",
+              "secondary"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          },
+          "speed_mbps": {
+            "type": "integer",
+            "description": "Link speed in megabits per second. If the distinction matters, record in extensions whether the source reports a configured or negotiated speed.",
+            "examples": [
+              1000
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "Mbps"
+          },
+          "duplex": {
+            "type": "string",
+            "description": "Duplex setting or observed mode. Full duplex allows transmission and reception at the same time. The value auto means the device is configured to negotiate the mode.",
+            "examples": [
+              "full"
+            ],
+            "x_osiris_suggested_values": [
+              "full",
+              "half",
+              "auto",
+              "unknown"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Description entered for the interface, such as its purpose or the equipment it connects to.",
+            "examples": [
+              "Link to TEST-SWITCH-01"
+            ]
+          },
+          "parent_resource_id": {
+            "type": "string",
+            "description": "Identifier of the load balancer that owns the interface. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-LOADBALANCER-01"
+            ]
+          },
+          "vlan_id": {
+            "type": "integer",
+            "description": "Numeric VLAN tag for an interface that represents one tagged VLAN. Omit this field for an untagged interface or one carrying several VLANs.",
+            "examples": [
+              100
+            ],
+            "minimum": 1,
+            "maximum": 4094
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-LOADBALANCER-PORT-01",
+        "type": "network.loadbalancer.port",
+        "name": "TEST-LOADBALANCER-01:eth0",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-LOADBALANCER-PORT-01"
+        },
+        "status": "active",
+        "properties": {
+          "parent_resource_id": "example::TEST-LOADBALANCER-01",
+          "interface_name": "eth0",
+          "interface_type": "physical",
+          "mac_address": "00:00:5e:00:53:10",
+          "ip_address": [
+            "192.0.2.10"
+          ],
+          "admin_status": "up",
+          "oper_status": "up",
+          "mtu": 1500,
+          "speed_mbps": 1000,
+          "duplex": "full",
+          "description": "Management and client-side network"
+        }
+      },
+      "draft_notes": [
+        "This draft corrects the earlier listener-only interpretation to follow the same device/interface distinction as network.router and network.router.port, or network.switch and network.switch.port.",
+        "The former port, protocol, target_port, ssl_policy, certificate_ids and default_action profile described listeners, not network interfaces. Those fields are removed from the recommended interface profile, not prohibited by the core schema. Existing listener mappings require review; do not relabel their resource identities as appliance interfaces.",
+        "A Kemp LoadMaster Virtual Service, F5 virtual server or public or hyperscaler listener is not an Ethernet port or virtual NIC. Separate portable service definitions remain deferred.",
+        "Existing generic network.interface mappings remain valid. We prefer this device-specific type when the owning load-balancer role is known, without emitting duplicate resources for the same interface."
+      ],
+      "references": [
+        "https://docs.progress.com/bundle/loadmaster-configuration-guide-web-user-interface-wui-ltsf/page/Interfaces.html"
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.accesspoint.port",
+      "approval_status": "draft",
+      "title": "Access Point Port",
+      "definition": "A wired interface or physical connector on a wireless access point, such as an Ethernet uplink or a connector for an external antenna.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The access point lists the port, connector or slot separately, for example an Ethernet port that also receives power over its cable."
+      ],
+      "do_not_use": [
+        "Use network.accesspoint for the whole device, network.interface.radio for an operating radio and network.ssid for a wireless network profile."
+      ],
+      "related_types": [
+        "network.accesspoint",
+        "network.interface.radio",
+        "network.switch.port",
+        "network.ssid"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.accesspoint.port. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the device or host assigns to the interface. Another device can use the same local name.",
+            "examples": [
+              "Ethernet1/1"
+            ]
+          },
+          "interface_type": {
+            "type": "string",
+            "description": "How the source classifies the interface. Some sources describe its form, such as physical or virtual, and others describe its role, such as primary or secondary.",
+            "examples": [
+              "physical"
+            ],
+            "x_osiris_suggested_values": [
+              "physical",
+              "virtual",
+              "primary",
+              "secondary"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          },
+          "speed_mbps": {
+            "type": "integer",
+            "description": "Link speed in megabits per second. If the distinction matters, record in extensions whether the source reports a configured or negotiated speed.",
+            "examples": [
+              1000
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "Mbps"
+          },
+          "duplex": {
+            "type": "string",
+            "description": "Duplex setting or observed mode. Full duplex allows transmission and reception at the same time. The value auto means the device is configured to negotiate the mode.",
+            "examples": [
+              "full"
+            ],
+            "x_osiris_suggested_values": [
+              "full",
+              "half",
+              "auto",
+              "unknown"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Description entered for the interface, such as its purpose or the equipment it connects to.",
+            "examples": [
+              "Link to TEST-SWITCH-01"
+            ]
+          },
+          "accesspoint_id": {
+            "type": "string",
+            "description": "Identifier of the access point that owns the port. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-ACCESSPOINT-01"
+            ]
+          },
+          "port_name": {
+            "type": "string",
+            "description": "Name the access point assigns to the port. It can describe the same interface as interface_name.",
+            "examples": [
+              "GigabitEthernet0"
+            ]
+          },
+          "port_type": {
+            "type": "string",
+            "description": "Physical medium or function of the port, such as an Ethernet uplink or a radio connector.",
+            "examples": [
+              "ethernet"
+            ],
+            "x_osiris_suggested_values": [
+              "ethernet",
+              "sfp",
+              "radio"
+            ]
+          },
+          "poe_enabled": {
+            "type": "boolean",
+            "description": "Whether the source reports Power over Ethernet (PoE) enabled or active. This value alone cannot tell whether the port supplies or receives power.",
+            "examples": [
+              true
+            ]
+          },
+          "native_vlan_id": {
+            "type": "string",
+            "description": "Resource ID of the native or management virtual LAN (VLAN). Keep it as text even if it contains only digits. Use the OSIRIS JSON ID when available and keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-VLAN-01"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-ACCESSPOINT-PORT-01",
+        "type": "network.accesspoint.port",
+        "name": "TEST-ACCESSPOINT-PORT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-ACCESSPOINT-PORT-01"
+        },
+        "status": "active",
+        "properties": {
+          "port_name": "GigabitEthernet0",
+          "port_type": "ethernet",
+          "mac_address": "00:00:5e:00:53:01",
+          "speed_mbps": 2500,
+          "poe_enabled": true,
+          "admin_status": "up",
+          "oper_status": "up"
+        }
+      },
+      "draft_notes": [
+        "Retains port_name and the string resource-reference meaning of native_vlan_id. A physical RF connector and an operational radio can be distinct objects only when the source provides distinct identities."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.interface.bridge",
+      "approval_status": "draft",
+      "title": "Bridge Interface",
+      "definition": "A logical interface that joins other interfaces and forwards frames between them, for example a software bridge connecting virtual machines to a physical network.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies the bridge on a host or network device. It may report member interfaces, filtering settings or the bridge's operational state."
+      ],
+      "do_not_use": [
+        "Use network.bridge.domain for the scope within which frames can travel and network.interface.lag for links that act as one interface.",
+        "Use network.switch or network.router for the whole device."
+      ],
+      "related_types": [
+        "network.interface",
+        "network.interface.lag",
+        "network.bridge.domain",
+        "network.vlan",
+        "network.switch.port",
+        "network.router.port",
+        "network.switch",
+        "network.router"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.interface.bridge. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the device or host assigns to the interface. Another device can use the same local name.",
+            "examples": [
+              "Ethernet1/1"
+            ]
+          },
+          "mac_address": {
+            "type": "string",
+            "description": "Media access control (MAC) address reported for the network interface.",
+            "examples": [
+              "00:00:5e:00:53:01"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "parent_resource_id": {
+            "type": "string",
+            "description": "Identifier of the device hosting the bridge. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-GATEWAY-01"
+            ]
+          },
+          "member_ids": {
+            "type": "array",
+            "description": "OSIRIS JSON resource IDs of the interfaces between which the bridge forwards traffic.",
+            "examples": [
+              [
+                "example::TEST-GATEWAY-PORT-01"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "stp_mode": {
+            "type": "string",
+            "description": "Spanning tree mode the bridge uses to prevent forwarding loops.",
+            "examples": [
+              "rstp"
+            ],
+            "x_osiris_suggested_values": [
+              "none",
+              "stp",
+              "rstp",
+              "mstp"
+            ]
+          },
+          "vlan_filtering": {
+            "type": "boolean",
+            "description": "Whether the bridge uses VLAN membership to decide which ports can exchange frames.",
+            "examples": [
+              true
+            ]
+          },
+          "igmp_snooping_enabled": {
+            "type": "boolean",
+            "description": "Whether the bridge observes Internet Group Management Protocol (IGMP) messages to learn which ports should receive IPv4 multicast traffic.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-INTERFACE-BRIDGE-01",
+        "type": "network.interface.bridge",
+        "name": "TEST-INTERFACE-BRIDGE-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-INTERFACE-BRIDGE-01"
+        },
+        "status": "active",
+        "properties": {
+          "interface_name": "br-lan",
+          "admin_status": "up",
+          "oper_status": "up",
+          "mtu": 1500,
+          "stp_mode": "rstp",
+          "vlan_filtering": true,
+          "igmp_snooping_enabled": true
+        }
+      },
+      "draft_notes": [
+        "New lexicon proposal targeting OSIRIS JSON v1.1. No dedicated definition exists in the working specification yet. Supporting references describe source concepts, not an approved OSIRIS JSON mapping.",
+        "A bridge interface is a local forwarding instance; it is not necessarily one broadcast domain when VLAN filtering is enabled. Record independently inventoried domains with network.bridge.domain only when the source supplies those identities.",
+        "Existing generic-interface mappings remain valid. We prefer this specialization for newly modeled bridge interfaces without emitting a duplicate network.interface resource."
+      ],
+      "references": [
+        "https://manual.mikrotik.com/docs/bridging-and-switching/",
+        "https://wiki.teltonika-networks.com/view/RUTX50_LAN"
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.interface.cellular",
+      "approval_status": "draft",
+      "title": "Cellular Data Interface",
+      "definition": "A data interface that connects a device to a mobile network through a modem. One modem can support several data connections.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a mobile data interface or logical data connection separately, for example an interface on a router using a 4G or 5G network."
+      ],
+      "do_not_use": [
+        "Use network.modem for the hardware and network.interface.radio for a separately inventoried wireless radio. A SIM card, subscription, connection profile or cell site alone does not identify a data interface.",
+        "If the same interface already appears as network.router.port or network.gateway.port, avoid creating another resource for it."
+      ],
+      "related_types": [
+        "network.modem",
+        "network.interface",
+        "network.interface.radio",
+        "network.gateway.port",
+        "network.router.port"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.interface.cellular. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "interface_name": {
+            "type": "string",
+            "description": "Name the device or host assigns to the interface. Another device can use the same local name.",
+            "examples": [
+              "Ethernet1/1"
+            ]
+          },
+          "admin_status": {
+            "type": "string",
+            "description": "Configured state of the interface. An interface can be enabled even when its link is down.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown"
+            ]
+          },
+          "oper_status": {
+            "type": "string",
+            "description": "Observed state of the interface at the time of the snapshot. Use admin_status for the configured state.",
+            "examples": [
+              "up"
+            ],
+            "x_osiris_suggested_values": [
+              "up",
+              "down",
+              "testing",
+              "unknown",
+              "dormant",
+              "not_present",
+              "lower_layer_down"
+            ]
+          },
+          "mtu": {
+            "type": "integer",
+            "description": "Maximum transmission unit (MTU) in bytes. Use the value reported for this interface or path.",
+            "examples": [
+              1500
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "bytes"
+          },
+          "ip_address": {
+            "type": "array",
+            "description": "List of IPv4 or IPv6 addresses assigned to the interface. Leave prefix lengths out of the list.",
+            "examples": [
+              [
+                "192.0.2.10",
+                "2001:db8::10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "modem_id": {
+            "type": "string",
+            "description": "Identifier of the modem providing this data connection. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-MODEM-01"
+            ]
+          },
+          "apn": {
+            "type": "string",
+            "description": "Access Point Name (APN) that selects the mobile data network for this connection.",
+            "examples": [
+              "mobile.example.net"
+            ]
+          },
+          "operator": {
+            "type": "string",
+            "description": "Name of the mobile operator currently serving the interface.",
+            "examples": [
+              "Example Mobile"
+            ]
+          },
+          "access_technology": {
+            "type": "string",
+            "description": "Mobile technology currently in use, such as LTE or 5G. Keep configured preferences separate in extensions.",
+            "examples": [
+              "lte"
+            ],
+            "x_osiris_suggested_values": [
+              "gsm",
+              "umts",
+              "lte",
+              "5g-nsa",
+              "5g-sa"
+            ]
+          },
+          "registration_status": {
+            "type": "string",
+            "description": "Current registration state on the mobile network, for example searching, registered or denied. Registration alone does not establish a data connection.",
+            "examples": [
+              "registered"
+            ],
+            "x_osiris_suggested_values": [
+              "not_registered",
+              "searching",
+              "registered",
+              "denied",
+              "unknown"
+            ]
+          },
+          "roaming": {
+            "type": "boolean",
+            "description": "Whether the device is using a mobile network outside its home network.",
+            "examples": [
+              false
+            ]
+          },
+          "active_sim_slot": {
+            "type": "string",
+            "description": "Label the device assigns to the active physical SIM slot. The same slot can hold different cards over time.",
+            "examples": [
+              "SIM1"
+            ]
+          },
+          "rsrp_dbm": {
+            "type": "number",
+            "description": "Reference signal received power (RSRP) in dBm, a measure of the strength of the mobile network's signal at the receiver.",
+            "examples": [
+              -95
+            ],
+            "x_osiris_unit": "dBm"
+          },
+          "rsrq_db": {
+            "type": "number",
+            "description": "Reference signal received quality (RSRQ) in decibels. This compares the reference signal with the total power received across the measured bandwidth.",
+            "examples": [
+              -10
+            ],
+            "x_osiris_unit": "dB"
+          },
+          "sinr_db": {
+            "type": "number",
+            "description": "Signal-to-interference-plus-noise ratio (SINR) in decibels. Higher values indicate a clearer signal relative to interference and noise.",
+            "examples": [
+              18.5
+            ],
+            "x_osiris_unit": "dB"
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-INTERFACE-CELLULAR-01",
+        "type": "network.interface.cellular",
+        "name": "TEST-INTERFACE-CELLULAR-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-INTERFACE-CELLULAR-01"
+        },
+        "status": "active",
+        "properties": {
+          "interface_name": "lte1",
+          "admin_status": "up",
+          "oper_status": "up",
+          "ip_address": [
+            "192.0.2.10"
+          ],
+          "modem_id": "example::TEST-MODEM-01",
+          "apn": "mobile.example.net",
+          "operator": "Example Mobile",
+          "access_technology": "lte",
+          "registration_status": "registered",
+          "roaming": false,
+          "active_sim_slot": "SIM1",
+          "rsrp_dbm": -95,
+          "rsrq_db": -10,
+          "sinr_db": 18.5
+        }
+      },
+      "draft_notes": [
+        "New lexicon proposal targeting OSIRIS JSON v1.1. No dedicated definition exists in the working specification yet. Supporting references describe source concepts, not an approved OSIRIS JSON mapping.",
+        "An interface, modem and SIM are different identities. Do not assume one modem per interface or one modem per SIM slot. Shared modem measurements are snapshot observations, not evidence of independent radios.",
+        "Existing network.gateway.port and network.router.port mappings remain valid. For new mappings, prefer this specialization when the cellular data role is known; keep the owning device relationship without duplicating the interface."
+      ],
+      "references": [
+        "https://manual.mikrotik.com/docs/mobile-networking/lte-5g/",
+        "https://wiki.teltonika-networks.com/view/RUTX50_Network",
+        "https://wiki.teltonika-networks.com/view/RUTX50_Mobile"
+      ]
+    }
+  ]
+}

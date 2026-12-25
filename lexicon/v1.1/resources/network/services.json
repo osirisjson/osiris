@@ -1,0 +1,780 @@
+{
+  "metadata": {
+    "contract": "osirisjson-resource-lexicon",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-13",
+    "schema_file": "../../osiris.lexicon.schema.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Draft OSIRIS JSON Lexicon definitions and optional property profiles for services that synchronize clocks, resolve names, assign addresses or translate network traffic.",
+    "repository": "https://github.com/osirisjson/osiris"
+  },
+  "family": "network",
+  "category": "services",
+  "resources": [
+    {
+      "kind": "resource",
+      "type": "network.ntp",
+      "approval_status": "draft",
+      "title": "Network Time Service",
+      "definition": "A time service that uses the Network Time Protocol (NTP) to help devices synchronize their clocks.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The inventory tracks a service that other devices contact to set their clocks. It can run on a host, a network device or a managed platform."
+      ],
+      "do_not_use": [
+        "If a device only lists the servers it consults for time, keep those addresses in its settings. The list alone does not identify independently inventoried services.",
+        "Use the host's own resource type for the hardware or virtual machine running the service."
+      ],
+      "related_types": [
+        "network.ip",
+        "network.interface"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.ntp. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "listen_addresses": {
+            "type": "array",
+            "description": "Local IP addresses on which the service accepts requests for the time.",
+            "examples": [
+              [
+                "192.0.2.123"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "port": {
+            "type": "integer",
+            "description": "UDP port number on which the time service accepts requests. Port 123 is common. Report the configured port.",
+            "examples": [
+              123
+            ],
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "ntp_version": {
+            "type": "integer",
+            "description": "Version of the Network Time Protocol (NTP) the service uses.",
+            "examples": [
+              4
+            ],
+            "minimum": 1
+          },
+          "stratum": {
+            "type": "integer",
+            "description": "Position in the NTP time hierarchy. A value of 1 indicates a primary source, 2 through 15 indicate secondary sources and 16 means unsynchronized. Zero is unspecified and values above 16 are reserved.",
+            "examples": [
+              2
+            ],
+            "minimum": 0,
+            "maximum": 255
+          },
+          "upstream_servers": {
+            "type": "array",
+            "description": "IP addresses or DNS names of the servers this service consults to set its clock.",
+            "examples": [
+              [
+                "time.example.com"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "synchronized": {
+            "type": "boolean",
+            "description": "Whether the service reports that its clock is synchronized to a time reference.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-NTP-01",
+        "type": "network.ntp",
+        "name": "TEST-NTP-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-NTP-01"
+        },
+        "status": "active",
+        "properties": {
+          "listen_addresses": [
+            "192.0.2.123"
+          ],
+          "port": 123,
+          "ntp_version": 4,
+          "stratum": 2,
+          "upstream_servers": [
+            "time.example.com"
+          ],
+          "synchronized": true
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ],
+      "references": [
+        "https://www.rfc-editor.org/rfc/rfc5905#section-7.3"
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.dns.server",
+      "approval_status": "draft",
+      "title": "DNS Server or Resolver",
+      "definition": "A Domain Name System (DNS) service that answers queries using records it hosts, looks up answers for clients or forwards queries to another server.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a DNS server or resolver, such as a local service that looks up names for clients or a managed service that answers queries for a domain."
+      ],
+      "do_not_use": [
+        "Use network.dns.zone for a collection of managed names and network.dns.record for a record or record set.",
+        "If the source only lists the DNS servers a client should use, keep those addresses in the client's configuration."
+      ],
+      "related_types": [
+        "network.dns.zone",
+        "network.dns.record",
+        "network.endpoint",
+        "network.dhcp.server"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.dns.server. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "role": {
+            "type": "string",
+            "description": "How the server answers queries, for example using its own records, looking up answers for clients or forwarding queries to another server.",
+            "examples": [
+              "recursive"
+            ],
+            "x_osiris_suggested_values": [
+              "recursive",
+              "authoritative",
+              "forwarder",
+              "hybrid"
+            ]
+          },
+          "listen_addresses": {
+            "type": "array",
+            "description": "Local IP addresses on which the service accepts DNS queries.",
+            "examples": [
+              [
+                "192.0.2.53",
+                "2001:db8::53"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "port": {
+            "type": "integer",
+            "description": "Transport port number on which the service accepts DNS queries. Report the primary port when a single value describes the service.",
+            "examples": [
+              53
+            ],
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "protocol": {
+            "type": "array",
+            "description": "List of protocols clients can use to send queries, such as UDP, TCP or DNS over TLS.",
+            "examples": [
+              [
+                "udp",
+                "tcp"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "forwarders": {
+            "type": "array",
+            "description": "IP addresses of other DNS servers to which this service forwards queries.",
+            "examples": [
+              [
+                "198.51.100.53"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "dnssec_validation": {
+            "type": "boolean",
+            "description": "Whether the resolver checks DNS Security Extensions (DNSSEC) signatures when resolving names.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-DNS-SERVER-01",
+        "type": "network.dns.server",
+        "name": "TEST-DNS-SERVER-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-DNS-SERVER-01"
+        },
+        "status": "active",
+        "properties": {
+          "role": "recursive",
+          "listen_addresses": [
+            "192.0.2.53",
+            "2001:db8::53"
+          ],
+          "port": 53,
+          "protocol": [
+            "udp",
+            "tcp"
+          ],
+          "forwarders": [
+            "198.51.100.53"
+          ],
+          "dnssec_validation": true
+        }
+      }
+    },
+    {
+      "kind": "resource",
+      "type": "network.dns.zone",
+      "approval_status": "draft",
+      "title": "DNS Zone",
+      "definition": "A portion of the Domain Name System (DNS) namespace managed as a unit, with its own records and settings.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a DNS zone, whether it serves public or private clients. A zone can support lookups from names to addresses or reverse lookups from addresses to names."
+      ],
+      "do_not_use": [
+        "Use network.dns.server for the service answering queries and network.dns.record for a single record or record set.",
+        "A domain name in a client's settings alone does not identify a managed zone."
+      ],
+      "related_types": [
+        "network.dns.server",
+        "network.dns.record",
+        "network.vpc"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.dns.zone. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "domain_name": {
+            "type": "string",
+            "description": "DNS name at the root of the zone. For instance, the zone example.com can contain a record for www.example.com.",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "visibility": {
+            "type": "string",
+            "description": "Who can resolve names in this zone, for example public clients or clients on selected private networks.",
+            "examples": [
+              "private"
+            ],
+            "x_osiris_suggested_values": [
+              "public",
+              "private"
+            ]
+          },
+          "zone_type": {
+            "type": "string",
+            "description": "Role the zone plays on the server, such as holding the primary data, maintaining a secondary copy or forwarding queries.",
+            "examples": [
+              "primary"
+            ],
+            "x_osiris_suggested_values": [
+              "primary",
+              "secondary",
+              "forward",
+              "stub"
+            ]
+          },
+          "dnssec_enabled": {
+            "type": "boolean",
+            "description": "Whether the zone signs its records using DNS Security Extensions (DNSSEC). A resolver checks those signatures separately.",
+            "examples": [
+              false
+            ]
+          },
+          "name_servers": {
+            "type": "array",
+            "description": "DNS names of the servers that provide authoritative answers for the zone. Supply hostnames without a URL scheme.",
+            "examples": [
+              [
+                "ns1.example.com",
+                "ns2.example.com"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "record_count": {
+            "type": "integer",
+            "description": "Total records reported for the zone. Some providers count a set of records as one entry, so preserve the source's counting convention.",
+            "examples": [
+              42
+            ],
+            "minimum": 0
+          },
+          "associated_networks": {
+            "type": "array",
+            "description": "OSIRIS JSON resource IDs of networks whose clients can resolve names in this private zone.",
+            "examples": [
+              [
+                "example::TEST-VPC-01"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-DNS-ZONE-01",
+        "type": "network.dns.zone",
+        "name": "TEST-DNS-ZONE-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-DNS-ZONE-01"
+        },
+        "status": "active",
+        "properties": {
+          "domain_name": "example.com",
+          "visibility": "private",
+          "zone_type": "primary",
+          "dnssec_enabled": false,
+          "name_servers": [
+            "ns1.example.com",
+            "ns2.example.com"
+          ],
+          "record_count": 42
+        }
+      },
+      "draft_notes": [
+        "The draft contains malformed URL-like name-server examples. This profile uses DNS names and does not infer a provider mapping from placeholder native types."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.dns.record",
+      "approval_status": "draft",
+      "title": "DNS Record or Record Set",
+      "definition": "A Domain Name System (DNS) entry that associates a name with data, such as an address or another name. A record set groups entries with the same name, class and type in one zone.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source manages one record or a set of records as a unit. For example, a single name can have several IPv4 addresses in one record set."
+      ],
+      "do_not_use": [
+        "Use network.dns.zone for the entire zone and network.dns.server for the service that answers queries.",
+        "A cached answer or an observed lookup alone does not identify a managed DNS record."
+      ],
+      "related_types": [
+        "network.dns.zone",
+        "network.dns.server",
+        "network.ip"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.dns.record. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "record_name": {
+            "type": "string",
+            "description": "DNS name the record describes, for example www.example.com.",
+            "examples": [
+              "www.example.com"
+            ]
+          },
+          "record_type": {
+            "type": "string",
+            "description": "Kind of data the record supplies. For example, an A record holds an IPv4 address and an AAAA record holds an IPv6 address.",
+            "examples": [
+              "A"
+            ],
+            "x_osiris_suggested_values": [
+              "A",
+              "AAAA",
+              "CNAME",
+              "MX",
+              "TXT",
+              "SRV",
+              "NS",
+              "PTR",
+              "CAA",
+              "SOA"
+            ]
+          },
+          "record_class": {
+            "type": "string",
+            "description": "DNS class of the record, typically IN for the Internet.",
+            "examples": [
+              "IN"
+            ]
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "description": "Time to live (TTL) in seconds, which tells resolvers how long they can cache the answer.",
+            "examples": [
+              300
+            ],
+            "minimum": 0,
+            "maximum": 2147483647,
+            "x_osiris_unit": "seconds"
+          },
+          "values": {
+            "type": "array",
+            "description": "Record data as DNS text, with one string per value. Keep the order of fields within each value. Preserve provider-specific routing policies or aliases in extensions when needed.",
+            "examples": [
+              [
+                "192.0.2.80"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "zone_id": {
+            "type": "string",
+            "description": "Identifier of the zone containing this record. Use its OSIRIS JSON resource ID when available. Keep unmapped provider identifiers in extensions.",
+            "examples": [
+              "example::TEST-DNS-ZONE-01"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-DNS-RECORD-01",
+        "type": "network.dns.record",
+        "name": "TEST-DNS-RECORD-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-DNS-RECORD-01"
+        },
+        "status": "active",
+        "properties": {
+          "record_name": "www.example.com",
+          "record_type": "A",
+          "record_class": "IN",
+          "ttl_seconds": 300,
+          "values": [
+            "192.0.2.80"
+          ],
+          "zone_id": "example::TEST-DNS-ZONE-01"
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review.",
+        "Follow the source identity granularity: do not split a managed record set into invented per-value resources. Distinct provider policy records can share name/type/class, so those fields alone are not a universal identity key."
+      ],
+      "references": [
+        "https://www.rfc-editor.org/rfc/rfc2181#section-5",
+        "https://www.rfc-editor.org/rfc/rfc2181#section-8"
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.dhcp.server",
+      "approval_status": "draft",
+      "title": "DHCP Service",
+      "definition": "A service that uses the Dynamic Host Configuration Protocol (DHCP) to supply devices with IP addresses, network prefixes or other network settings.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a DHCP service for IPv4, IPv6 or both. The service can run on a network device, on a server or as a managed service."
+      ],
+      "do_not_use": [
+        "A set of DHCP options on a network alone does not establish a separate server. Keep those settings on the network when no service is identified.",
+        "Use network.ip.pool for a separately managed pool, network.subnet for a served network and network.client for a connected device. A lease identifies an assignment."
+      ],
+      "related_types": [
+        "network.subnet",
+        "network.client",
+        "network.ip",
+        "network.dns.server",
+        "network.ip.pool"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.dhcp.server. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "ip_version": {
+            "type": "string",
+            "description": "IP versions served, such as IPv4, IPv6 or both.",
+            "examples": [
+              "ipv4"
+            ],
+            "x_osiris_suggested_values": [
+              "ipv4",
+              "ipv6",
+              "dual"
+            ]
+          },
+          "listen_addresses": {
+            "type": "array",
+            "description": "Local IP addresses on which the service accepts DHCP requests.",
+            "examples": [
+              [
+                "192.0.2.2"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "scopes": {
+            "type": "array",
+            "description": "Subnet prefixes or subnet identifiers served by this DHCP service. Use the same representation throughout an export.",
+            "examples": [
+              [
+                "192.0.2.0/24"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "lease_time_seconds": {
+            "type": "integer",
+            "description": "Default number of seconds a client can use an assigned address before the lease expires.",
+            "examples": [
+              86400
+            ],
+            "minimum": 0,
+            "x_osiris_unit": "seconds"
+          },
+          "dns_server": {
+            "type": "array",
+            "description": "List of DNS resolver addresses the service supplies to clients. Use an array even for one resolver.",
+            "examples": [
+              [
+                "192.0.2.53"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "domain_name": {
+            "type": "string",
+            "description": "Domain name the service supplies to clients. A full search list may contain additional domains.",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "failover_mode": {
+            "type": "string",
+            "description": "How the service remains available if a server fails, for example by switching to a standby server or sharing requests between servers.",
+            "examples": [
+              "active-passive"
+            ],
+            "x_osiris_suggested_values": [
+              "none",
+              "active-passive",
+              "load-balanced"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-DHCP-SERVER-01",
+        "type": "network.dhcp.server",
+        "name": "TEST-DHCP-SERVER-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-DHCP-SERVER-01"
+        },
+        "status": "active",
+        "properties": {
+          "ip_version": "ipv4",
+          "listen_addresses": [
+            "192.0.2.2"
+          ],
+          "scopes": [
+            "192.0.2.0/24"
+          ],
+          "lease_time_seconds": 86400,
+          "dns_server": [
+            "192.0.2.53"
+          ],
+          "domain_name": "example.com",
+          "failover_mode": "active-passive"
+        }
+      },
+      "draft_notes": [
+        "The draft maps DHCP option sets to servers. This proposal reserves the server type for an identifiable service; mapping configuration-only objects needs specification reconciliation. Existing document validity is unchanged."
+      ]
+    },
+    {
+      "kind": "resource",
+      "type": "network.nat",
+      "approval_status": "draft",
+      "title": "Network Address Translation Service",
+      "definition": "A network address translation (NAT) service changes IP addresses or transport port numbers as traffic passes between networks. For example, several devices can share one public address.",
+      "domains": [
+        "it",
+        "ot",
+        "iot"
+      ],
+      "use_when": [
+        "The source identifies a dedicated translation service or a separately managed translation function on a gateway."
+      ],
+      "do_not_use": [
+        "If translation is only a setting on a router, firewall or gateway, keep it with that device.",
+        "Use network.nat.rule for a configured translation rule and network.ip for a managed address. A temporary mapping for one connection does not identify the service."
+      ],
+      "related_types": [
+        "network.gateway",
+        "network.firewall",
+        "network.ip",
+        "network.subnet",
+        "network.nat.rule",
+        "network.ip.pool"
+      ],
+      "properties_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Optional properties for network.nat. This profile guides authors and does not determine whether an OSIRIS JSON document is valid.",
+        "properties": {
+          "nat_type": {
+            "type": "string",
+            "description": "Kind of translation the service performs, for example changing source addresses, destination addresses or port numbers.",
+            "examples": [
+              "snat"
+            ],
+            "x_osiris_suggested_values": [
+              "snat",
+              "dnat",
+              "pat",
+              "nat64"
+            ]
+          },
+          "public_ip_address": {
+            "type": "array",
+            "description": "Public IP addresses the service uses for translation.",
+            "examples": [
+              [
+                "203.0.113.10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "private_ip_address": {
+            "type": "array",
+            "description": "Private IP addresses assigned to the translation service.",
+            "examples": [
+              [
+                "192.0.2.10"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "subnet_id": {
+            "type": "array",
+            "description": "OSIRIS JSON resource IDs of the subnets associated with the translation service.",
+            "examples": [
+              [
+                "example::TEST-SUBNET-01"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "ha_enabled": {
+            "type": "boolean",
+            "description": "Whether the translation service is configured to remain available if a member fails.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "osiris_example_resource": {
+        "id": "example::TEST-NAT-01",
+        "type": "network.nat",
+        "name": "TEST-NAT-01",
+        "provider": {
+          "name": "custom",
+          "namespace": "osiris.example",
+          "native_id": "TEST-NAT-01"
+        },
+        "status": "active",
+        "properties": {
+          "nat_type": "snat",
+          "public_ip_address": [
+            "203.0.113.10"
+          ],
+          "private_ip_address": [
+            "192.0.2.10"
+          ],
+          "ha_enabled": true
+        }
+      },
+      "draft_notes": [
+        "Definition, selection guidance and property profile proposed here to complete the placeholder in the working OSIRIS JSON v1.1 Specification; pending specification review."
+      ]
+    }
+  ]
+}
