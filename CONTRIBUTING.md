@@ -35,7 +35,7 @@ references too.
 | Rules for document structure | [OSIRIS JSON Core schema](schema/v1.1/osiris.schema.json) and [OSIRIS JSON validation rules](specification/v1.1/OSIRIS-JSON-v1.1.md#9-validation) |
 | A shared naming rule | [OSIRIS JSON Lexicon Naming conventions](lexicon/v1.1/naming/README.md) and the [OSIRIS JSON Lexicon naming proposal form](https://github.com/osirisjson/osiris/issues/new?template=naming.yml) |
 | A resource type, property profile or example | [OSIRIS JSON v1.1 Lexicon](lexicon/v1.1/README.md) and the [OSIRIS JSON network resource guide](lexicon/v1.1/resources/network/README.md) |
-| A validation or authoring diagnostic | [OSIRIS JSON Diagnostic code guide](lexicon/v1.1/validate/README.md) |
+| A document, authoring or log record diagnostic | [OSIRIS JSON Diagnostic code guide](lexicon/v1.1/validate/README.md) |
 | A Producer log event | [OSIRIS JSON Operational log contract](docs/guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md) and [OSIRIS JSON log vocabulary](lexicon/v1.1/log/log.json) |
 | The reasoning behind a proposal | [OSIRIS JSON Decision Records](docs/decisions/v1.1/README.md) |
 | A tool that creates, checks or reads snapshots | [Related projects](README.md#build-on-osiris-json) |
@@ -126,8 +126,15 @@ Draft mode also accepts the proposed forms. For example, `T-NAM-002`
 is a warning to review the mapping.
 
 For a diagnostic change, follow the [registry guide](lexicon/v1.1/validate/README.md).
-The source checker does not read the two registries in `validate/`.
-Use `V-*` for document validation and `T-*` for Lexicon authoring.
+Use `V-*` for document validation, `T-*` for Lexicon authoring and
+`L-*` for individual lines and records in an OSIRIS JSON Producer
+operational log.
+For example, use `T-LOG-*` for a problem in the vocabulary and
+`L-EVT-*` for an OSIRIS JSON Producer record that violates an event rule.
+
+The repository checks all three registries in `validate/` separately
+from `osirisjson lexicon check`. Check the identifier, default severity
+and meaning of each new code. Only document codes have a `stage`.
 
 On your pull request, look for **OSIRIS JSON SDK validation** under
 **Checks**. The [workflow](.github/workflows/schema-lexicon.yml) pins an

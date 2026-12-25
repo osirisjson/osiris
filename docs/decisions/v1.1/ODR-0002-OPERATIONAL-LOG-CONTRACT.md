@@ -5,7 +5,7 @@
 | Authors | Tia Zanella [@skhell](https://github.com/skhell) |
 | Revision | `1.0.0-DRAFT` |
 | Creation date | 12 December 2026 |
-| Last revision date | 24 December 2026 |
+| Last revision date | 25 December 2026 |
 | Status | Draft |
 | Record ID | `ODR-0002` |
 | OSIRIS JSON Target Specification | [OSIRIS JSON Specification v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
@@ -91,8 +91,11 @@ decision imposes no new required fields on current OSIRIS JSON document
 snapshots that follow OSIRIS JSON v1.0 Specification and changes no
 existing CLI behavior. OSIRIS JSON Producers claiming the log contract
 follow its run-correlation requirements.
-Validation diagnostics remain owned by the OSIRIS JSON SDK; the log
-contract does not redefine `V-*` codes.
+
+The Lexicon defines [`L-*` diagnostics](../../../lexicon/v1.1/validate/log-records.json)
+for individual lines and records in an OSIRIS JSON Producer operational
+log. Document validation retains its `V-*` codes and severities. A log
+record finding has no effect on a snapshot's validation result.
 
 ## 5. Notes 
 `target_id`, `document_id` fields and their metadata bindings will be

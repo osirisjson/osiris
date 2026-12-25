@@ -5,7 +5,7 @@
 | Authors | Tia Zanella [@skhell](https://github.com/skhell) |
 | Revision | `1.0.0` |
 | Creation date | 22 December 2026 |
-| Last revision date | 24 December 2026 |
+| Last revision date | 25 December 2026 |
 | Status | Accepted |
 | Record ID | `ODR-0003` |
 | OSIRIS JSON Target Specification | [OSIRIS JSON v1.1 working draft](../../../specification/v1.1/OSIRIS-JSON-v1.1.md) |
@@ -61,7 +61,7 @@ for classification.
 | Connection and group vocabularies | Relationships and collections | [Section 5.2](../../../specification/v1.1/OSIRIS-JSON-v1.1.md#52-connection-types) and [Section 6.2](../../../specification/v1.1/OSIRIS-JSON-v1.1.md#62-group-types) |
 | Naming conventions and property profiles | Type spelling, common keys, value shapes and units | The specification and core schema define requirements. Profiles provide guidance. |
 | Operational log vocabulary | OSIRIS JSON Producer events, attributes and severity | The [OSIRIS JSON Producer log contract](../../guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md) governs log records and has its own version. |
-| Validation code registry | Diagnostic identifiers and their rule references | [Chapter 9](../../../specification/v1.1/OSIRIS-JSON-v1.1.md#9-validation) defines document checks. The registry identifies SDK assignments separately. |
+| [Diagnostic registries](../../../lexicon/v1.1/validate/README.md) | Document, Lexicon authoring and log record diagnostics | [Chapter 9](../../../specification/v1.1/OSIRIS-JSON-v1.1.md#9-validation) defines document checks. The Lexicon defines authoring and log record codes. |
 
 A registry indexes definitions for lookup. Hosting a registry or
 vocabulary in the Lexicon gives it no additional authority over OSIRIS
@@ -130,15 +130,21 @@ placeholders out of the release until the OSIRIS JSON SDK can generate
 them from reviewed sources.
 
 We rename the draft OSIRIS JSON SDK command `osirisjson taxonomy check`
-to `osirisjson lexicon check` for offline source checks. We keep
-existing `T-*` authoring diagnostics distinct from `V-*` document
-diagnostic codes. The current checker reads `resources/<family>/*.json`,
-`naming/*.json` and `log/log.json`. We **MUST** document this scope in
-OSIRIS JSON SDK CLI help. We check `validate/validate.json` and
-generated outputs separately until the OSIRIS JSON SDK supports them.
+to `osirisjson lexicon check` for offline source checks. The checker
+reads `resources/<family>/*.json`, `naming/*.json` and `log/log.json`.
+We **MUST** document this scope in OSIRIS JSON SDK CLI help.
 
-For the proposed log command, we change `-taxonomy` to `-vocabulary`
-because the argument identifies the single file `log/log.json`.
+We keep three [diagnostic registries](../../../lexicon/v1.1/validate/README.md)
+because the checks apply to different inputs. Only `V-*` diagnostics
+apply to OSIRIS JSON documents. Lexicon authors use `T-*` for source
+files, including the operational log vocabulary. An OSIRIS JSON Producer
+emitted log records use `L-*`. Repository CI checks the three registries
+separately from the SDK source checker.
+
+The SDK command `osirisjson lexicon generate` derives the operational
+log schema with the other Lexicon outputs. Its `--check` option detects
+drift. The planned `osirisjson log validate` command checks records
+against the declared log contract version.
 
 We verify the directory move with the same SDK build and source contents
 on both paths and compare exit status and diagnostics after normalizing

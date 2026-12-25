@@ -18,7 +18,7 @@ registries for operational logging and diagnostics. Log records and
 diagnostic reports are separate from OSIRIS JSON snapshots.
 
 Start with the source modules below. The [OSIRIS JSON SDK](https://github.com/osirisjson/osiris-sdk)
-development build can generate [indexes and schemas](#planned-sdk-outputs)
+development build can generate [indexes and schemas](#planned-osiris-json-sdk-outputs)
 from those sources.
 
 ## Table of Contents<!-- omit in toc -->
@@ -45,7 +45,7 @@ from those sources.
 | Compare network addresses and VLAN identifiers | [Network property guidance](resources/network/README.md#choosing-property-names) |
 | Choose sample values for examples or fixtures | [Approved test data by type](#approved-test-data-by-type) |
 | Find out which files to edit | [Source files and generated schemas](#source-files-and-generated-schemas) |
-| Look up a document or Lexicon authoring diagnostic | [Diagnostic code guide](validate/README.md) |
+| Look up a document, authoring or log record diagnostic | [Diagnostic code guide](validate/README.md) |
 | Work with OSIRIS JSON Producer execution events | [Operational log vocabulary](log/log.json) and [OSIRIS JSON Producer log contract](../../docs/guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md) |
 | Review changes and design decisions | [Changelog](CHANGELOG.md) and [decision records](../../docs/decisions/v1.1/README.md) |
 
@@ -61,6 +61,11 @@ from those sources.
 For `T-*` findings from a Lexicon source check, use
 [authoring.json](validate/authoring.json). The [diagnostic code guide](validate/README.md)
 explains how to locate the source of a finding.
+
+For `L-*` findings on a Producer's operational log, use
+[log-records.json](validate/log-records.json). These codes cover JSON
+lines, record fields and event rules. Findings about the log vocabulary
+itself use `T-LOG-*`. Neither check establishes snapshot validity.
 
 For `V-*` findings from document validation, use
 [validate.json](validate/validate.json). To check a code from this
@@ -182,6 +187,7 @@ new resource category, place its modules under `resources/<category>/`.
 | [log/log.json](log/log.json) | Operational log vocabulary |
 | [validate/validate.json](validate/validate.json) | Document validation codes, rule definitions, severities and diagnostic examples |
 | [validate/authoring.json](validate/authoring.json) | Lexicon authoring codes, default severities and guidance for contributors |
+| [validate/log-records.json](validate/log-records.json) | Diagnostic codes for individual lines and operational log records |
 
 ### Planned OSIRIS JSON SDK outputs
 

@@ -4,7 +4,7 @@
 | Authors   | Tia Zanella [skhell](https://github.com/skhell) |
 | Revision  | `1.1.0-DRAFT.1` |
 | Creation date      | 12 December 2026 |
-| Last revision date | 24 December 2026 |
+| Last revision date | 25 December 2026 |
 | Status    | Draft |
 | Document ID | OSIRIS-ADG-PR-LOG-1.1 |
 | Document URI | [OSIRIS-ADG-PR-LOG-1.1](https://github.com/osirisjson/osiris/tree/feature/osiris-1-1-spec-and-taxonomy/docs/guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md) |
@@ -84,13 +84,14 @@ Specification v1.0 section 11.1.8.3.
 |---|---|
 | This document | Behavior, semantics, security, lifecycle, compatibility and conformance obligations |
 | [Operational log vocabulary](../../../lexicon/v1.1/log/log.json) | Events, families, messages, attribute types and locations, value registries, severity rules and lifecycle metadata |
-| `lexicon/v1.1/osiris.log.schema.json` | Planned SDK-generated schema for one operational record of the declared contract version |
+| [Log record diagnostics](../../../lexicon/v1.1/validate/log-records.json) | Stable identifiers and default severities for findings on individual lines and operational log records |
+| `lexicon/v1.1/osiris.log.schema.json` | SDK-generated schema for one operational record of the declared contract version |
 | OSIRIS JSON SDK | Will allow OSIRIS JSON Producers to implement these artifacts using Go `log/slog` |
 | CI and OSIRIS JSON SDK conformance suite | Verification of structural and runtime behavior |
 
 This guide, the operational log vocabulary and the record schema form
 one logical contract. We maintain the log vocabulary in
-`lexicon/v1.1/log/log.json`. The SDK will generate the schema at the
+`lexicon/v1.1/log/log.json`. The SDK generates the schema at the
 [OSIRIS JSON Lexicon root](../../../lexicon/v1.1/).
 The OSIRIS JSON SDK and CLI requirements remain in this guide.
 Repository links identify the intended source locations; these draft
@@ -326,11 +327,11 @@ Typed target context supports host/site, account/region, subscription,
 project, cluster, system and safe source labels. Optional context
 **MAY** be omitted for privacy; a provider-only scope is valid. The
 log vocabulary assigns each event a scope class of `run`, `target`,
-`document` or `either`.
-These classes control permitted descriptive fields, not serialized
-identity. Events usable at either scope **MAY** carry one consistent run
-or target context, without mixing aggregate run dimensions with singular
-target dimensions.
+`document` or `either`. These classes determine which descriptive fields
+a record may carry. Document events use the target scope fields to
+describe the document's coverage. Events with scope `either` **MAY**
+carry one consistent run or target context, without mixing aggregate
+run dimensions with singular target dimensions.
 
 # 4 Lifecycle and accounting
 
@@ -752,11 +753,24 @@ contaminate JSON `stderr`. A OSIRIS JSON Producer **MUST NOT** report a
 successful validation unless the reference engine completed the selected
 checks and reported conformance.
 
-This draft therefore supports validation summaries and resource-specific
-correlation but intentionally does not embed a second diagnostic
-registry. The operational `rule` attribute is for producer redaction
-rules only. Validation reports remain the authoritative source for
-per-rule detail.
+The [log record registry](../../../lexicon/v1.1/validate/log-records.json)
+defines `L-*` diagnostics for individual JSON lines, record attributes
+and event rules. These findings do not determine the validity of an
+OSIRIS JSON snapshot. The severity of a finding is independent of the
+severity of the event. The operational `rule` attribute remains reserved
+for Producer redaction rules.
+
+Check line integrity before applying record rules. When a record
+declares a well-formed version the validator does not support, report
+`L-REC-002` and skip all other record and event checks for that record.
+This reports a limit of the validator. It leaves conformance to the
+declared version undetermined. See section 9 for compatibility rules.
+
+Report the most specific code for each problem. For example, an
+unknown event name gives `L-EVT-001` alone for that field. Skip rules
+that depend on the unknown event. The [diagnostic guide](../../../lexicon/v1.1/validate/README.md#operational-log-records)
+explains how to distinguish line, record and event findings. Event
+ordering and run completeness require separate lifecycle checks.
 
 # 9 Versioning and compatibility
 
@@ -871,32 +885,31 @@ equality across documents, duplicate keys after decoding, secret absence,
 progress rate or counter arithmetic. These require runtime and stream
 checks. The requirements here define the conformance target.
 
-The [OSIRIS JSON SDK](https://github.com/osirisjson/osiris-sdk) will
-derive and check the record schema from the operational log vocabulary.
-The following examples illustrate the proposed CLI workflow from the
-SDK repository root.
+A development build of the [OSIRIS JSON SDK](https://github.com/osirisjson/osiris-sdk)
+derives `osiris.log.schema.json` from `log/log.json`. From the
+specification repository root, regenerate the [Lexicon outputs](../../../lexicon/v1.1/README.md#planned-osiris-json-sdk-outputs)
+after a vocabulary edit. Use `--check` to detect missing, changed or
+unexpected outputs without writing files.
 
 ```bash
-osirisjson log -vocabulary ../osiris/lexicon/v1.1/log/log.json
+osirisjson lexicon generate lexicon/v1.1
+osirisjson lexicon generate --check lexicon/v1.1
 ```
 
-Pass the path to `log/log.json` for your worktree layout. The command
-will resolve `metadata.schema_file` relative to the vocabulary file and
-compare the derived schema with `lexicon/v1.1/osiris.log.schema.json`.
-It will exit with a nonzero status on drift, malformed JSON or duplicate
-keys. Add `-write` to regenerate the schema after a vocabulary edit.
+The following command is planned for SDK v0.3.0. It checks individual
+lines and records in an OSIRIS JSON Producer JSON Lines log and reports
+`L-*` diagnostics. A filtered log can legitimately omit lifecycle events.
 
 ```bash
-osirisjson log -write -vocabulary ../osiris/lexicon/v1.1/log/log.json
+osirisjson log validate run.jsonl
 ```
 
-The command contains no independent event or attribute catalog and is
-not a general JSON Schema validator. CI **MUST** additionally validate
-complete record examples and negative fixtures with a JSON Schema Draft
-2020-12 validator, including calendar-valid timestamp checks. OSIRIS
-JSON Consumers builds and CI **MUST** pin the canonical artifact
-revision and validate offline rather than fetch a mutable registry
-during an OSIRIS JSON Producer execution.
+CI **MUST** also validate complete record examples and negative
+fixtures with a JSON Schema Draft 2020-12 validator, including checks
+for calendar-valid timestamps. OSIRIS JSON Consumer builds and CI
+**MUST** pin the canonical artifact revision and validate offline.
+They **MUST NOT** fetch a mutable registry during a OSIRIS JSON Producer
+run.
 
 ## 11.2 Illustrative complete records examples
 
