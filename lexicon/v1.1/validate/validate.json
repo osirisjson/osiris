@@ -1,0 +1,1703 @@
+{
+  "metadata": {
+    "contract": "osirisjson-validation-codes",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-17",
+    "description": "The OSIRIS JSON validation code registry. Each identifier has one diagnostic assignment. Definitions and diagnostic examples preserve the wording of the working specification.",
+    "repository": "https://github.com/osirisjson/osiris",
+    "sdk_baseline": {
+      "repository": "https://github.com/osirisjson/osiris-sdk",
+      "specification_version": "1.0",
+      "file": "internal/bundle/assets/diagnostics/v1.0/codes.json",
+      "sha256": "995c2b86ee9ba885b961c38ace21f7247c2c771a446858168f519048666a4d8d"
+    }
+  },
+  "validation_levels": {
+    "1": {
+      "name": "Structural validation",
+      "requirement": "REQUIRED",
+      "checks": [
+        "JSON syntax is correct",
+        "Required fields are present",
+        "Field types are correct (string, object, array, etc.)",
+        "Field values match format patterns"
+      ],
+      "implementation": "JSON Schema validation (Appendix A)",
+      "outcome": "Document is syntactically valid",
+      "consumer_requirement": "MUST",
+      "consumer_guidance": "Level 1 validation is mandatory"
+    },
+    "2": {
+      "name": "Semantic validation",
+      "requirement": "RECOMMENDED",
+      "checks": [
+        "ID uniqueness within document",
+        "Referential integrity (connections > resources, groups > resources)",
+        "Type format compliance (lowercase, dots only)",
+        "Provider naming conventions",
+        "Extension namespace format"
+      ],
+      "implementation": "Custom validator logic after JSON Schema validation",
+      "outcome": "Document is semantically valid and internally consistent",
+      "consumer_requirement": "SHOULD",
+      "consumer_guidance": "Level 2 validation catches common OSIRIS JSON Producer errors"
+    },
+    "3": {
+      "name": "Domain validation",
+      "requirement": "OPTIONAL",
+      "checks": [
+        "Resource types are recognized (standard types from Chapter 7)",
+        "Connection types are appropriate for resource types",
+        "Properties follow conventions for resource types",
+        "Extension namespaces are known/registered"
+      ],
+      "implementation": "Domain-aware validator with knowledge of OSIRIS JSON lexicon",
+      "outcome": "Document uses well-known types and follows conventions",
+      "consumer_requirement": "MAY",
+      "consumer_guidance": "Level 3 validation provides additional quality checks but is not required for conformance"
+    }
+  },
+  "severity_levels": {
+    "error": {
+      "requirement": "MUST Fix",
+      "description": "Critical - document is malformed",
+      "action": "Producers MUST fix errors before emission. Consumers MUST reject documents or emit clear error messages.",
+      "examples": [
+        "Missing required fields",
+        "Invalid JSON syntax",
+        "Duplicate IDs",
+        "Dangling references",
+        "Invalid type formats"
+      ],
+      "consumer_behavior": "Stop processing or provide diagnostic information only"
+    },
+    "warning": {
+      "requirement": "SHOULD Fix",
+      "description": "Important - document may have issues",
+      "action": "Producers SHOULD address warnings. Consumers SHOULD log warnings but MAY continue processing.",
+      "examples": [
+        "Non-standard provider names",
+        "Missing recommended fields",
+        "Unrecognized but valid types",
+        "Non-recommended ID formats"
+      ],
+      "consumer_behavior": "Log warning, continue processing"
+    },
+    "info": {
+      "requirement": "MAY Fix",
+      "description": "Informational - potential improvements",
+      "action": "Producers MAY address informational issues. Consumers MAY log info messages.",
+      "examples": [
+        "Optional fields not present",
+        "Property naming suggestions",
+        "Type depth recommendations",
+        "Extension namespace suggestions"
+      ],
+      "consumer_behavior": "Optional logging, continue processing"
+    }
+  },
+  "codes": {
+    "V-DOC-001": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Document is not a JSON object",
+      "description": "Top-level value MUST be a JSON object (not an array, string, number, etc.).",
+      "tags": [
+        "doc",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Top-level required fields",
+          "description": "Document MUST be a JSON object (not array, string, number, etc.)"
+        }
+      ]
+    },
+    "V-DOC-002": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Missing required top-level fields",
+      "description": "Document MUST contain 'version', 'metadata', and 'topology' fields.",
+      "tags": [
+        "doc",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Top-level required fields",
+          "description": "Document MUST contain version, metadata and topology fields"
+        }
+      ]
+    },
+    "V-DOC-003": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Invalid document version format",
+      "description": "'version' MUST be a string matching SemVer (MAJOR.MINOR.PATCH).",
+      "tags": [
+        "doc",
+        "version"
+      ],
+      "definitions": [
+        {
+          "context": "Top-level required fields",
+          "description": "version MUST be a string matching ^\\d+\\.\\d+\\.\\d+$ (SemVer format)"
+        }
+      ]
+    },
+    "V-DOC-004": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Unsupported OSIRIS JSON version",
+      "description": "For OSIRIS JSON documents, 'version' MUST be 1.0.0 or later v1.x.y versions supported by the OSIRIS JSON Consumer.",
+      "tags": [
+        "doc",
+        "version"
+      ],
+      "definitions": [
+        {
+          "context": "Top-level required fields",
+          "description": "For OSIRIS JSON documents, version MUST be \"1.0.0\" or later v1.x.y versions"
+        }
+      ]
+    },
+    "V-DOC-005": {
+      "origin": "sdk",
+      "stage": 1,
+      "default_severity": "warning",
+      "title": "Newer minor version validated with fallback schema",
+      "description": "'version' MINOR is newer than the highest supported MINOR of the same MAJOR. The highest supported schema was applied as a fallback; fields introduced by the newer MINOR are not validated.",
+      "tags": [
+        "doc",
+        "version"
+      ],
+      "definitions": []
+    },
+    "V-DOC-006": {
+      "origin": "sdk",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Invalid $schema value",
+      "description": "If present, '$schema' MUST be a string holding a valid URI that references the OSIRIS JSON schema.",
+      "tags": [
+        "doc",
+        "schema"
+      ],
+      "definitions": []
+    },
+    "V-META-001": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Missing or invalid metadata",
+      "description": "metadata MUST be an object containing 'timestamp'. Also reported when another metadata value fails the schema; an invalid timestamp format is V-META-002.",
+      "tags": [
+        "meta",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Metadata required fields",
+          "description": "Metadata object MUST contain timestamp field"
+        }
+      ]
+    },
+    "V-META-002": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Invalid metadata.timestamp format",
+      "description": "metadata.timestamp MUST be a valid ISO 8601 timestamp with timezone designator.",
+      "tags": [
+        "meta",
+        "timestamp"
+      ],
+      "definitions": [
+        {
+          "context": "Metadata required fields",
+          "description": "timestamp MUST be a valid ISO 8601 timestamp with timezone designator"
+        }
+      ]
+    },
+    "V-META-003": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "metadata.timestamp missing timezone",
+      "description": "metadata.timestamp MUST include date, time, and timezone (Z or offset).",
+      "tags": [
+        "meta",
+        "timestamp"
+      ],
+      "definitions": [
+        {
+          "context": "Metadata required fields",
+          "description": "timestamp MUST include date, time and timezone (Z or offset like +00:00)"
+        }
+      ]
+    },
+    "V-TPGY-001": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Missing topology.resources",
+      "description": "topology object MUST contain 'resources' field.",
+      "tags": [
+        "topology",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Topology required fields",
+          "description": "Topology object MUST contain resources field"
+        }
+      ]
+    },
+    "V-TPGY-002": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "topology.resources is not an array",
+      "description": "topology.resources MUST be an array (may be empty).",
+      "tags": [
+        "topology",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Topology required fields",
+          "description": "resources MUST be an array (may be empty: [])"
+        }
+      ]
+    },
+    "V-TPGY-003": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "topology.connections is not an array",
+      "description": "If present, topology.connections MUST be an array.",
+      "tags": [
+        "topology",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Topology required fields",
+          "description": "If present, connections MUST be an array"
+        }
+      ]
+    },
+    "V-TPGY-004": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "topology.groups is not an array",
+      "description": "If present, topology.groups MUST be an array.",
+      "tags": [
+        "topology",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Topology required fields",
+          "description": "If present, groups MUST be an array"
+        }
+      ]
+    },
+    "V-RES-001": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Missing required resource fields",
+      "description": "Resource MUST contain 'id', 'type', and 'provider'.",
+      "tags": [
+        "resource",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Resource required fields",
+          "description": "Resource MUST contain id, type and provider fields"
+        }
+      ]
+    },
+    "V-RES-002": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Resource id is empty",
+      "description": "Resource id MUST be a non-empty string.",
+      "tags": [
+        "resource",
+        "id"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-ID-004",
+      "definitions": [
+        {
+          "context": "Resource required fields",
+          "description": "Resource id MUST be a non-empty string"
+        }
+      ]
+    },
+    "V-RES-003": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Duplicate resource id",
+      "description": "Resource id MUST be unique within the document.",
+      "tags": [
+        "resource",
+        "id"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-ID-001",
+      "definitions": [
+        {
+          "context": "Resource required fields",
+          "description": "Resource id MUST be unique within the document"
+        }
+      ]
+    },
+    "V-RES-004": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Resource type is empty",
+      "description": "Resource type MUST be a non-empty string.",
+      "tags": [
+        "resource",
+        "type"
+      ],
+      "definitions": [
+        {
+          "context": "Resource required fields",
+          "description": "Resource type MUST be a non-empty string"
+        }
+      ]
+    },
+    "V-RES-005": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Invalid resource type format",
+      "description": "Resource type MUST match dot-notation pattern ^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$.",
+      "tags": [
+        "resource",
+        "type"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-TYPE-006",
+      "definitions": [
+        {
+          "context": "Resource required fields",
+          "description": "Resource type MUST match format: ^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$"
+        }
+      ]
+    },
+    "V-RES-006": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Resource type has too few segments",
+      "description": "Resource type MUST contain at least two segments (e.g., compute.vm).",
+      "tags": [
+        "resource",
+        "type"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-TYPE-005",
+      "definitions": [
+        {
+          "context": "Resource required fields",
+          "description": "Resource type MUST contain at least two segments (e.g. compute.vm, not just compute)"
+        }
+      ]
+    },
+    "V-RES-007": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Resource provider is not an object",
+      "description": "Resource provider MUST be an object.",
+      "tags": [
+        "resource",
+        "provider"
+      ],
+      "definitions": [
+        {
+          "context": "Resource required fields",
+          "description": "Resource provider MUST be an object"
+        }
+      ]
+    },
+    "V-PROV-001": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Missing provider.name",
+      "description": "Provider object MUST contain 'name'.",
+      "tags": [
+        "provider",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Provider required fields",
+          "description": "Provider object MUST contain name field"
+        }
+      ]
+    },
+    "V-PROV-002": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Provider name is empty",
+      "description": "Provider name MUST be a non-empty string.",
+      "tags": [
+        "provider",
+        "name"
+      ],
+      "definitions": [
+        {
+          "context": "Provider required fields",
+          "description": "Provider name MUST be a non-empty string"
+        }
+      ]
+    },
+    "V-PROV-003": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Invalid provider name format",
+      "description": "Provider name MUST match ^[a-z0-9]+(\\.[a-z0-9]+)*$ (lowercase letters, digits, dots).",
+      "tags": [
+        "provider",
+        "name"
+      ],
+      "definitions": [
+        {
+          "context": "Provider required fields",
+          "description": "Provider name MUST match format: ^[a-z0-9]+(\\.[a-z0-9]+)*$ (lowercase letters, digits, dots only)"
+        }
+      ]
+    },
+    "V-PROV-004": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "warning",
+      "title": "Non-canonical provider name",
+      "description": "Provider name SHOULD be a well-known canonical name (aws, azure, gcp, vmware, cisco, arista, etc.).",
+      "tags": [
+        "provider",
+        "name",
+        "convention"
+      ],
+      "definitions": [
+        {
+          "context": "Provider required fields",
+          "description": "Provider name SHOULD be a well-known canonical name (aws, azure, gcp, vmware, dell, cisco, arista, etc.)"
+        }
+      ]
+    },
+    "V-PROV-005": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Provider name not lowercase",
+      "description": "Provider name MUST be lowercase.",
+      "tags": [
+        "provider",
+        "name"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-PROV-003",
+      "original_code": "V-PROV-001",
+      "definitions": [
+        {
+          "context": "Provider validation rules",
+          "title": "Provider name lowercase",
+          "description": "Provider name MUST be lowercase",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violations",
+            "text": "\"provider\": { \"name\": \"AWS\" }      // Uppercase\n\"provider\": { \"name\": \"Azure\" }    // Mixed case"
+          }
+        }
+      ]
+    },
+    "V-PROV-006": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Provider name violates allowed characters",
+      "description": "Provider name MUST match ^[a-z0-9]+(\\.[a-z0-9]+)*$; hyphens/underscores/spaces/uppercase are not allowed.",
+      "tags": [
+        "provider",
+        "name"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-PROV-003",
+      "original_code": "V-PROV-002",
+      "definitions": [
+        {
+          "context": "Provider validation rules",
+          "title": "Provider name format",
+          "description": "Provider name MUST match pattern: ^[a-z0-9]+(\\.[a-z0-9]+)*$",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "allowed": "Lowercase letters, digits, dots only",
+          "not_allowed": "Hyphens, underscores, spaces, uppercase",
+          "example": {
+            "label": "Example violations",
+            "text": "\"provider\": { \"name\": \"amazon-aws\" }   // Hyphen\n\"provider\": { \"name\": \"cisco_aci\" }    // Underscore"
+          }
+        }
+      ]
+    },
+    "V-PROV-007": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "warning",
+      "title": "Provider name not canonical",
+      "description": "Producers SHOULD use canonical provider names for well-known vendors.",
+      "tags": [
+        "provider",
+        "name",
+        "convention"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-PROV-004",
+      "original_code": "V-PROV-003",
+      "definitions": [
+        {
+          "context": "Provider validation rules",
+          "title": "Well-known provider names",
+          "description": "Producers SHOULD use canonical provider names for well-known vendors",
+          "validation_levels": [
+            2
+          ],
+          "severity": "warning",
+          "canonical_names": "aws, azure, gcp, oci, vmware, proxmox, dell, hpe, cisco, arista, juniper, paloalto, fortinet, etc.",
+          "example": {
+            "label": "Example recommendations",
+            "text": "// Recommended\n\"provider\": { \"name\": \"aws\" }\n\n// Not recommended but valid\n\"provider\": { \"name\": \"amazon\" }\n\"provider\": { \"name\": \"amazonwebservices\" }"
+          }
+        }
+      ]
+    },
+    "V-PROV-008": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "info",
+      "title": "Provider recommended fields missing",
+      "description": "Provider objects SHOULD include type, native_id and region when applicable.",
+      "tags": [
+        "provider",
+        "recommendation"
+      ],
+      "original_code": "V-PROV-004",
+      "definitions": [
+        {
+          "context": "Provider validation rules",
+          "title": "Provider field recommendations",
+          "description": "Provider objects SHOULD include type, native_id and region when applicable",
+          "validation_levels": [
+            2
+          ],
+          "severity": "info"
+        }
+      ]
+    },
+    "V-CONN-001": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Missing required connection fields",
+      "description": "Connection MUST contain 'id', 'source', 'target', and 'type'.",
+      "tags": [
+        "connection",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Connection required fields",
+          "description": "Connection MUST contain id, source, target and type fields"
+        }
+      ]
+    },
+    "V-CONN-002": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Connection id is empty",
+      "description": "Connection id MUST be a non-empty string.",
+      "tags": [
+        "connection",
+        "id"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-ID-004",
+      "definitions": [
+        {
+          "context": "Connection required fields",
+          "description": "Connection id MUST be a non-empty string"
+        }
+      ]
+    },
+    "V-CONN-003": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Duplicate connection id",
+      "description": "Connection id MUST be unique within the document.",
+      "tags": [
+        "connection",
+        "id"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-ID-002",
+      "definitions": [
+        {
+          "context": "Connection required fields",
+          "description": "Connection id MUST be unique within the document"
+        }
+      ]
+    },
+    "V-CONN-004": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Invalid connection source reference",
+      "description": "Connection source MUST reference an existing resource id.",
+      "tags": [
+        "connection",
+        "ref"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-REF-001",
+      "definitions": [
+        {
+          "context": "Connection required fields",
+          "description": "Connection source MUST reference a valid resource id"
+        }
+      ]
+    },
+    "V-CONN-005": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Invalid connection target reference",
+      "description": "Connection target MUST reference an existing resource id.",
+      "tags": [
+        "connection",
+        "ref"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-REF-002",
+      "definitions": [
+        {
+          "context": "Connection required fields",
+          "description": "Connection target MUST reference a valid resource id"
+        }
+      ]
+    },
+    "V-CONN-006": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Connection type is empty",
+      "description": "Connection type MUST be a non-empty string.",
+      "tags": [
+        "connection",
+        "type"
+      ],
+      "definitions": [
+        {
+          "context": "Connection required fields",
+          "description": "Connection type MUST be a non-empty string"
+        }
+      ]
+    },
+    "V-CONN-007": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Invalid connection type format",
+      "description": "Connection type MUST match dot-notation pattern ^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$.",
+      "tags": [
+        "connection",
+        "type"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-TYPE-006",
+      "definitions": [
+        {
+          "context": "Connection required fields",
+          "description": "Connection type MUST match format: ^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$"
+        }
+      ]
+    },
+    "V-GRP-001": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Missing required group fields",
+      "description": "Group MUST contain 'id' and 'type'.",
+      "tags": [
+        "group",
+        "structural"
+      ],
+      "definitions": [
+        {
+          "context": "Group required fields",
+          "description": "Group MUST contain id and type fields"
+        }
+      ]
+    },
+    "V-GRP-002": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Group id is empty",
+      "description": "Group id MUST be a non-empty string.",
+      "tags": [
+        "group",
+        "id"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-ID-004",
+      "definitions": [
+        {
+          "context": "Group required fields",
+          "description": "Group id MUST be a non-empty string"
+        }
+      ]
+    },
+    "V-GRP-003": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Duplicate group id",
+      "description": "Group id MUST be unique within the document.",
+      "tags": [
+        "group",
+        "id"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-ID-003",
+      "definitions": [
+        {
+          "context": "Group required fields",
+          "description": "Group id MUST be unique within the document"
+        }
+      ]
+    },
+    "V-GRP-004": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Group type is empty",
+      "description": "Group type MUST be a non-empty string.",
+      "tags": [
+        "group",
+        "type"
+      ],
+      "definitions": [
+        {
+          "context": "Group required fields",
+          "description": "Group type MUST be a non-empty string"
+        }
+      ]
+    },
+    "V-GRP-005": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Invalid group type format",
+      "description": "Group type MUST match dot-notation pattern ^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$.",
+      "tags": [
+        "group",
+        "type"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-TYPE-006",
+      "definitions": [
+        {
+          "context": "Group required fields",
+          "description": "Group type MUST match format: ^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$"
+        }
+      ]
+    },
+    "V-GRP-006": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Group members is not an array",
+      "description": "If present, group.members MUST be an array of strings.",
+      "tags": [
+        "group",
+        "members"
+      ],
+      "definitions": [
+        {
+          "context": "Group required fields",
+          "description": "If present, group members MUST be an array of strings"
+        }
+      ]
+    },
+    "V-GRP-007": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Invalid group member reference",
+      "description": "Each group.members entry MUST reference an existing resource id.",
+      "tags": [
+        "group",
+        "ref"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-REF-003",
+      "definitions": [
+        {
+          "context": "Group required fields",
+          "description": "If present, each group members entry MUST reference a valid resource id"
+        }
+      ]
+    },
+    "V-GRP-008": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Group children is not an array",
+      "description": "If present, group.children MUST be an array of strings.",
+      "tags": [
+        "group",
+        "children"
+      ],
+      "definitions": [
+        {
+          "context": "Group required fields",
+          "description": "If present, group children MUST be an array of strings"
+        }
+      ]
+    },
+    "V-GRP-009": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Invalid group child reference",
+      "description": "Each group.children entry MUST reference an existing group id.",
+      "tags": [
+        "group",
+        "ref"
+      ],
+      "deprecated": true,
+      "replaced_by": "V-REF-004",
+      "definitions": [
+        {
+          "context": "Group required fields",
+          "description": "If present, each group children entry MUST reference a valid group id"
+        }
+      ]
+    },
+    "V-ID-001": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Duplicate resource id",
+      "description": "Every resource id MUST be unique within the document.",
+      "tags": [
+        "id",
+        "resource"
+      ],
+      "definitions": [
+        {
+          "context": "Identity validation rules",
+          "title": "Resource ID uniqueness",
+          "description": "Every resource id MUST be unique within the document",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violation",
+            "text": "\"resources\": [\n  { \"id\": \"aws::i-0abc123\", \"type\": \"compute.vm\", ... },\n  { \"id\": \"aws::i-0abc123\", \"type\": \"storage.volume\", ... }  // Duplicate\n]"
+          }
+        }
+      ]
+    },
+    "V-ID-002": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Duplicate connection id",
+      "description": "Every connection id MUST be unique within the document.",
+      "tags": [
+        "id",
+        "connection"
+      ],
+      "definitions": [
+        {
+          "context": "Identity validation rules",
+          "title": "Connection ID uniqueness",
+          "description": "Every connection id MUST be unique within the document",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violation",
+            "text": "\"connections\": [\n  { \"id\": \"conn-001\", ... },\n  { \"id\": \"conn-001\", ... }  // Duplicate\n]"
+          }
+        }
+      ]
+    },
+    "V-ID-003": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Duplicate group id",
+      "description": "Every group id MUST be unique within the document.",
+      "tags": [
+        "id",
+        "group"
+      ],
+      "definitions": [
+        {
+          "context": "Identity validation rules",
+          "title": "Group ID uniqueness",
+          "description": "Every group id MUST be unique within the document",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violation",
+            "text": "\"groups\": [\n  { \"id\": \"grp-prod\", \"type\": \"administrative\", ... },\n  { \"id\": \"grp-prod\", \"type\": \"network.vpc\", ... }  // Duplicate\n]"
+          }
+        }
+      ]
+    },
+    "V-ID-004": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "ID is empty",
+      "description": "Resource, connection, and group ids MUST be non-empty strings.",
+      "tags": [
+        "id"
+      ],
+      "definitions": [
+        {
+          "context": "Identity validation rules",
+          "title": "Non-empty IDs",
+          "description": "Resource, connection and group IDs MUST be non-empty strings",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violation",
+            "text": "{ \"id\": \"\", \"type\": \"compute.vm\", ... }  // Empty ID"
+          }
+        }
+      ]
+    },
+    "V-ID-005": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "warning",
+      "title": "Non-recommended resource id format",
+      "description": "Resource ids SHOULD use provider::native-id format when applicable.",
+      "tags": [
+        "id",
+        "convention"
+      ],
+      "definitions": [
+        {
+          "context": "Identity validation rules",
+          "title": "Resource ID format recommendation",
+          "description": "Resource IDs SHOULD use provider::native-id format when applicable",
+          "validation_levels": [
+            2
+          ],
+          "severity": "warning",
+          "example": {
+            "label": "Example recommendation",
+            "text": "// Recommended\n{ \"id\": \"aws::i-0abc123\", ... }\n\n// Not recommended but valid\n{ \"id\": \"my-web-server\", ... }"
+          }
+        }
+      ]
+    },
+    "V-ID-006": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "info",
+      "title": "Cross-scope id reuse",
+      "description": "Resource, connection and group IDs occupy separate namespaces; the same string MAY be used across scopes without conflict.",
+      "tags": [
+        "id",
+        "guidance"
+      ],
+      "definitions": [
+        {
+          "context": "Identity validation rules",
+          "title": "Cross-scope uniqueness",
+          "description": "Resource, connection and group IDs occupy separate namespaces",
+          "validation_levels": [
+            2
+          ],
+          "guidance": "Same ID string MAY be used for a resource, connection and group without conflict",
+          "example": {
+            "label": "Example (valid)",
+            "text": "\"resources\": [ { \"id\": \"vpc-001\", ... } ],\n\"groups\": [ { \"id\": \"vpc-001\", ... } ]  // Valid (different namespaces)"
+          }
+        }
+      ]
+    },
+    "V-REF-001": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Connection source does not resolve",
+      "description": "Connection source MUST reference an existing resource id.",
+      "tags": [
+        "ref",
+        "connection"
+      ],
+      "definitions": [
+        {
+          "context": "Referential integrity rules",
+          "title": "Connection source validity",
+          "description": "Connection source MUST reference an existing resource id",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violation",
+            "text": "\"resources\": [\n  { \"id\": \"aws::i-0abc123\", ... }\n],\n\"connections\": [\n  { \"source\": \"aws::i-0def456\", ... }  // Resource doesn't exist\n]"
+          }
+        }
+      ]
+    },
+    "V-REF-002": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Connection target does not resolve",
+      "description": "Connection target MUST reference an existing resource id.",
+      "tags": [
+        "ref",
+        "connection"
+      ],
+      "definitions": [
+        {
+          "context": "Referential integrity rules",
+          "title": "Connection target validity",
+          "description": "Connection target MUST reference an existing resource id",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violation",
+            "text": "\"resources\": [\n  { \"id\": \"aws::i-0abc123\", ... }\n],\n\"connections\": [\n  { \"target\": \"aws::db-nonexistent\", ... }  // Resource doesn't exist\n]"
+          }
+        }
+      ]
+    },
+    "V-REF-003": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Group member does not resolve",
+      "description": "Each group.members entry MUST reference an existing resource id.",
+      "tags": [
+        "ref",
+        "group"
+      ],
+      "definitions": [
+        {
+          "context": "Referential integrity rules",
+          "title": "Group member validity",
+          "description": "Each group members entry MUST reference an existing resource id",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violation",
+            "text": "\"resources\": [\n  { \"id\": \"aws::i-0abc123\", ... }\n],\n\"groups\": [\n  {\n    \"members\": [\n      \"aws::i-0abc123\",\n      \"aws::i-0nonexistent\"  // Resource doesn't exist\n    ]\n  }\n]"
+          }
+        }
+      ]
+    },
+    "V-REF-004": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Group child does not resolve",
+      "description": "Each group.children entry MUST reference an existing group id.",
+      "tags": [
+        "ref",
+        "group"
+      ],
+      "definitions": [
+        {
+          "context": "Referential integrity rules",
+          "title": "Group children validity",
+          "description": "Each group children entry MUST reference an existing group id",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violation",
+            "text": "\"groups\": [\n  { \"id\": \"grp-parent\", \"children\": [\"grp-child\"] },\n  // grp-child doesn't exist\n]"
+          }
+        }
+      ]
+    },
+    "V-REF-005": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Circular group nesting detected",
+      "description": "Group hierarchies MUST NOT contain cycles.",
+      "tags": [
+        "ref",
+        "group",
+        "cycle"
+      ],
+      "definitions": [
+        {
+          "context": "Referential integrity rules",
+          "title": "Circular group nesting",
+          "description": "Group hierarchies MUST NOT contain cycles",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violation",
+            "text": "\"groups\": [\n  { \"id\": \"grp-a\", \"children\": [\"grp-b\"] },\n  { \"id\": \"grp-b\", \"children\": [\"grp-a\"] }  // Circular reference\n]"
+          }
+        }
+      ]
+    },
+    "V-REF-006": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "warning",
+      "title": "Dangling references encountered",
+      "description": "Consumers SHOULD report dangling references as warnings and MAY skip invalid connections/groups while processing valid resources.",
+      "tags": [
+        "ref",
+        "resilience"
+      ],
+      "definitions": [
+        {
+          "context": "Referential integrity rules",
+          "title": "Dangling references handling",
+          "description": "Consumers SHOULD report dangling references as warnings",
+          "validation_levels": [
+            2
+          ],
+          "severity": "warning",
+          "severity_note": "downgradeable from error for resilience",
+          "guidance": "Consumers MAY skip invalid connections/groups while processing valid resources"
+        }
+      ]
+    },
+    "V-TYPE-001": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Type contains uppercase",
+      "description": "Type strings MUST contain only lowercase letters and digits.",
+      "tags": [
+        "type",
+        "format"
+      ],
+      "definitions": [
+        {
+          "context": "Type format rules",
+          "title": "Type must be lowercase",
+          "description": "Type strings MUST contain only lowercase letters and digits",
+          "validation_levels": [
+            1,
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violations",
+            "text": "\"type\": \"Compute.VM\"    // Uppercase\n\"type\": \"compute.VM\"    // Uppercase segment\n\"type\": \"Compute\"       // Uppercase"
+          }
+        }
+      ]
+    },
+    "V-TYPE-002": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Type uses invalid separators",
+      "description": "Type segments MUST be separated by dots; underscores, hyphens and spaces are not allowed.",
+      "tags": [
+        "type",
+        "format"
+      ],
+      "definitions": [
+        {
+          "context": "Type format rules",
+          "title": "Type must use dot separator",
+          "description": "Type segments MUST be separated by dots (.)",
+          "validation_levels": [
+            1,
+            2
+          ],
+          "severity": "error",
+          "prohibition": "Underscores (_), hyphens (-) and spaces are NOT ALLOWED in type strings",
+          "example": {
+            "label": "Example violations",
+            "text": "\"type\": \"compute_vm\"    // Underscore\n\"type\": \"compute-vm\"    // Hyphen\n\"type\": \"compute vm\"    // Space"
+          }
+        }
+      ]
+    },
+    "V-TYPE-003": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Type starts or ends with dot",
+      "description": "Type strings MUST NOT start or end with a dot.",
+      "tags": [
+        "type",
+        "format"
+      ],
+      "definitions": [
+        {
+          "context": "Type format rules",
+          "title": "Type must not start or end with dot",
+          "description": "Type strings MUST NOT start or end with a dot",
+          "validation_levels": [
+            1,
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violations",
+            "text": "\"type\": \".compute.vm\"   // Leading dot\n\"type\": \"compute.vm.\"   // Trailing dot"
+          }
+        }
+      ]
+    },
+    "V-TYPE-004": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Type contains consecutive dots",
+      "description": "Type strings MUST NOT contain consecutive dots ('..').",
+      "tags": [
+        "type",
+        "format"
+      ],
+      "definitions": [
+        {
+          "context": "Type format rules",
+          "title": "Type must not have consecutive dots",
+          "description": "Type strings MUST NOT contain consecutive dots (..)",
+          "validation_levels": [
+            1,
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violations",
+            "text": "\"type\": \"compute..vm\"   // Consecutive dots\n\"type\": \"compute...vm\"  // Multiple consecutive dots"
+          }
+        }
+      ]
+    },
+    "V-TYPE-005": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Type has too few segments",
+      "description": "Type strings MUST contain at least two segments.",
+      "tags": [
+        "type",
+        "format"
+      ],
+      "definitions": [
+        {
+          "context": "Type format rules",
+          "title": "Type must have minimum segments",
+          "description": "Type strings MUST contain at least two segments (category and subcategory)",
+          "validation_levels": [
+            1,
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violations",
+            "text": "\"type\": \"compute\"       // Only one segment\n\"type\": \"vm\"            // Only one segment"
+          }
+        }
+      ]
+    },
+    "V-TYPE-006": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Type does not match required pattern",
+      "description": "Resource and group types MUST match ^[a-z0-9]+(?:\\.[a-z0-9]+)+$; connection types MUST match ^[a-z0-9]+(?:\\.[a-z0-9]+)*$.",
+      "tags": [
+        "type",
+        "format"
+      ],
+      "definitions": [
+        {
+          "context": "Type format rules",
+          "title": "Type format pattern",
+          "description": "Type strings MUST match regex: ^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$",
+          "validation_levels": [
+            1,
+            2
+          ],
+          "severity": "error",
+          "guidance": "Start with lowercase letter, followed by lowercase letters/digits, then one or more dot-separated segments with same format"
+        }
+      ]
+    },
+    "V-TYPE-007": {
+      "origin": "specification",
+      "stage": 2,
+      "default_severity": "error",
+      "title": "Invalid custom type prefix usage",
+      "description": "Custom types MUST use 'osiris.' prefix; standard types MUST NOT use 'osiris.' prefix.",
+      "tags": [
+        "type",
+        "namespace"
+      ],
+      "definitions": [
+        {
+          "context": "Type format rules",
+          "title": "Custom type prefix",
+          "description": "Custom types MUST use osiris. prefix",
+          "validation_levels": [
+            1,
+            2
+          ],
+          "severity": "error",
+          "guidance": "Standard types MUST NOT use osiris. prefix",
+          "example": {
+            "label": "Example",
+            "text": "// Standard type\n\"type\": \"compute.vm\"\n\n// Custom type\n\"type\": \"osiris.aws.lambda.edge\"\n\n// Standard type with osiris prefix\n\"type\": \"osiris.compute.vm\""
+          }
+        }
+      ]
+    },
+    "V-TYPE-008": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "warning",
+      "title": "Type is overly deep",
+      "description": "Type strings SHOULD NOT exceed 4-5 segments; highly specific details belong in properties.",
+      "tags": [
+        "type",
+        "convention"
+      ],
+      "definitions": [
+        {
+          "context": "Type format rules",
+          "title": "Type depth recommendation",
+          "description": "Type strings SHOULD NOT exceed 4-5 segments",
+          "validation_levels": [
+            1,
+            2
+          ],
+          "severity": "warning",
+          "severity_note": "informational, not error",
+          "guidance": "Highly specific details belong in properties, not type strings"
+        }
+      ]
+    },
+    "V-EXT-001": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Invalid extension namespace prefix",
+      "description": "Extension namespaces MUST use 'osiris.<namespace>' prefix.",
+      "tags": [
+        "ext",
+        "namespace"
+      ],
+      "definitions": [
+        {
+          "context": "Extension validation rules",
+          "title": "Extension namespace prefix",
+          "description": "Extension fields MUST use osiris.<namespace> prefix",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example",
+            "text": "// Valid\n\"extensions\": {\n  \"osiris.aws\": { ... },\n  \"osiris.com.acme\": { ... }\n}\n\n// Invalid (missing osiris prefix)\n\"extensions\": {\n  \"aws\": { ... },\n  \"custom\": { ... }\n}"
+          }
+        }
+      ]
+    },
+    "V-EXT-002": {
+      "origin": "specification",
+      "stage": 1,
+      "default_severity": "error",
+      "title": "Invalid extension namespace format",
+      "description": "Extension namespaces MUST match ^osiris\\.[a-z0-9]+(?:\\.[a-z0-9]+)*$.",
+      "tags": [
+        "ext",
+        "namespace"
+      ],
+      "definitions": [
+        {
+          "context": "Extension validation rules",
+          "title": "Extension namespace format",
+          "description": "Extension namespaces MUST match pattern: ^osiris\\.[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$",
+          "validation_levels": [
+            2
+          ],
+          "severity": "error",
+          "example": {
+            "label": "Example violations",
+            "text": "\"extensions\": {\n  \"osiris.AWS\": { ... },          // Uppercase\n  \"osiris.my-company\": { ... },   // Hyphen\n  \"osiris.\": { ... }               // Incomplete\n}"
+          }
+        }
+      ]
+    },
+    "V-EXT-003": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "info",
+      "title": "Unknown extension namespace",
+      "description": "Consumers MUST accept unknown extension namespaces; they MAY log warnings but MUST NOT reject documents.",
+      "tags": [
+        "ext",
+        "compat"
+      ],
+      "definitions": [
+        {
+          "context": "Extension validation rules",
+          "title": "Unknown extensions",
+          "description": "Consumers MUST accept documents with unknown extension namespaces",
+          "validation_levels": [
+            2
+          ],
+          "severity": "info",
+          "guidance": "Consumers MAY log warnings for unrecognized extensions but MUST NOT reject documents"
+        }
+      ]
+    },
+    "V-EXT-004": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "info",
+      "title": "Extension namespace not documented",
+      "description": "Producers SHOULD document custom extension namespaces and SHOULD use reverse-domain notation (e.g., osiris.com.acme).",
+      "tags": [
+        "ext",
+        "convention"
+      ],
+      "definitions": [
+        {
+          "context": "Extension validation rules",
+          "title": "Extension namespace registration",
+          "description": "Producers SHOULD document custom extension namespaces",
+          "validation_levels": [
+            2
+          ],
+          "severity": "info",
+          "guidance": "Extension namespaces SHOULD use reverse domain notation for organization-specific extensions (e.g. osiris.com.acme)"
+        }
+      ]
+    },
+    "V-DOM-001": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "warning",
+      "title": "Unrecognized resource type",
+      "description": "Resource types SHOULD be standard types; OSIRIS JSON Consumers MAY warn but MUST NOT reject documents.",
+      "tags": [
+        "domain",
+        "type"
+      ],
+      "definitions": [
+        {
+          "context": "Domain validation rules",
+          "title": "Known resource types",
+          "description": "Resource types SHOULD be standard types from Chapter 7",
+          "validation_levels": [
+            3
+          ],
+          "severity": "warning",
+          "severity_note": "informational",
+          "guidance": "Consumers MAY warn about unrecognized types but MUST NOT reject documents"
+        }
+      ]
+    },
+    "V-DOM-002": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "warning",
+      "title": "Unrecognized connection type",
+      "description": "Connection types SHOULD be standard types; OSIRIS JSON Consumers MAY warn but MUST NOT reject documents.",
+      "tags": [
+        "domain",
+        "type"
+      ],
+      "definitions": [
+        {
+          "context": "Domain validation rules",
+          "title": "Known connection types",
+          "description": "Connection types SHOULD be standard types from Chapter 5",
+          "validation_levels": [
+            3
+          ],
+          "severity": "warning",
+          "severity_note": "informational",
+          "standard_types": "network, dependency, contains, dataflow, physical, plus protocol-specific subtypes"
+        }
+      ]
+    },
+    "V-DOM-003": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "warning",
+      "title": "Unrecognized group type",
+      "description": "Group types SHOULD be standard types; OSIRIS JSON Consumers MAY warn but MUST NOT reject documents.",
+      "tags": [
+        "domain",
+        "type"
+      ],
+      "definitions": [
+        {
+          "context": "Domain validation rules",
+          "title": "Known group types",
+          "description": "Group types SHOULD be standard types from Chapter 6",
+          "validation_levels": [
+            3
+          ],
+          "severity": "warning",
+          "severity_note": "informational",
+          "standard_types": "administrative, structural, plus category-specific subtypes"
+        }
+      ]
+    },
+    "V-DOM-004": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "info",
+      "title": "Non-standard properties",
+      "description": "Properties SHOULD follow naming conventions for the given resource type.",
+      "tags": [
+        "domain",
+        "properties"
+      ],
+      "definitions": [
+        {
+          "context": "Domain validation rules",
+          "title": "Property conventions",
+          "description": "Properties SHOULD follow naming conventions for resource types",
+          "validation_levels": [
+            3
+          ],
+          "severity": "info",
+          "example": {
+            "label": "Example",
+            "text": "compute.vm resources typically have vcpus, memory_gb, instance_type"
+          }
+        }
+      ]
+    },
+    "V-DOM-005": {
+      "origin": "specification",
+      "stage": 3,
+      "default_severity": "info",
+      "title": "Questionable connection semantics",
+      "description": "Connections SHOULD make semantic sense for resource type pairs.",
+      "tags": [
+        "domain",
+        "semantics"
+      ],
+      "definitions": [
+        {
+          "context": "Domain validation rules",
+          "title": "Connection semantics",
+          "description": "Connections SHOULD make semantic sense for resource type pairs",
+          "validation_levels": [
+            3
+          ],
+          "severity": "info",
+          "example": {
+            "label": "Example",
+            "text": "dependency connections typically link application components"
+          }
+        }
+      ]
+    },
+    "V-DIAG-001": {
+      "origin": "sdk",
+      "stage": 1,
+      "default_severity": "warning",
+      "title": "Diagnostic output capped",
+      "description": "Total diagnostics exceeded the configured limit; additional findings were suppressed.",
+      "tags": [
+        "diagnostic",
+        "engine"
+      ],
+      "definitions": []
+    }
+  },
+  "diagnostic_examples": [
+    {
+      "code": "V-RES-001",
+      "validation_level": 1,
+      "severity": "error",
+      "message": "Resource missing required field 'provider'",
+      "location": "topology.resources[0]"
+    },
+    {
+      "code": "V-REF-002",
+      "validation_level": 2,
+      "severity": "error",
+      "message": "Connection target references non-existent resource 'aws::db-nonexistent'",
+      "location": "topology.connections[0].target"
+    },
+    {
+      "code": "V-TYPE-001",
+      "validation_level": 1,
+      "severity": "error",
+      "message": "Type must be lowercase (found: 'Compute_VM')",
+      "location": "topology.resources[0].type"
+    },
+    {
+      "code": "V-TYPE-002",
+      "validation_level": 1,
+      "severity": "error",
+      "message": "Type must use dot separator, not underscore",
+      "location": "topology.resources[0].type"
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "metadata": {
+    "contract": "osirisjson-lexicon-authoring-codes",
+    "version": "1.1.0-draft.1",
+    "status": "draft",
+    "specification_version": "1.1.0",
+    "introduced": "2026-12-25",
+    "description": "The OSIRIS JSON Lexicon defines these diagnostics for checks on Lexicon source files. Authoring diagnostics have no document validation stage.",
+    "repository": "https://github.com/osirisjson/osiris",
+    "sdk_baseline": {
+      "repository": "https://github.com/osirisjson/osiris-sdk",
+      "specification_version": "1.1",
+      "file": "internal/bundle/assets/diagnostics/lexicon/v1.1/codes.json",
+      "sha256": "76d89c77b85951d4f424d0f9c5c9e3f37bd188badbf320e4d40c314040d1eec7"
+    }
+  },
+  "severity_levels": {
+    "error": {
+      "description": "The source fails an authoring check.",
+      "action": "Correct the source at the reported location and run the check again."
+    },
+    "warning": {
+      "description": "The source passes with a finding that needs review.",
+      "action": "Review the diagnostic and confirm whether the reported value or definition is intentional."
+    }
+  },
+  "codes": {
+    "T-SRC-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Source file is not valid JSON",
+      "description": "A Lexicon source file must hold exactly one JSON value in UTF-8 without a byte order mark. Fix the syntax at the reported position.",
+      "tags": [
+        "source",
+        "syntax"
+      ]
+    },
+    "T-SRC-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Duplicate object member name",
+      "description": "An object repeats a member name, so JSON readers disagree on its value. Keep one member and merge the content.",
+      "tags": [
+        "source",
+        "syntax"
+      ]
+    },
+    "T-SRC-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Required source file is missing",
+      "description": "The Lexicon root must contain naming/properties.json, naming/resources.json, log/log.json and at least one resources/<category>/*.json module.",
+      "tags": [
+        "source",
+        "layout"
+      ]
+    },
+    "T-SCH-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Invalid schema",
+      "description": "A schema is malformed, for example a keyword has a value of the wrong type. Fix the keyword at the reported schema location.",
+      "tags": [
+        "schema"
+      ]
+    },
+    "T-SCH-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Unsupported schema feature",
+      "description": "A schema uses a keyword, format or reference form the OSIRIS JSON SDK does not evaluate. Use the supported Draft 2020-12 subset.",
+      "tags": [
+        "schema"
+      ]
+    },
+    "T-SCH-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Unresolved schema reference",
+      "description": "A $ref or $dynamicRef names a file or location that does not exist. References resolve offline against the Lexicon source files.",
+      "tags": [
+        "schema",
+        "ref"
+      ]
+    },
+    "T-SCH-004": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Schema reference cycle",
+      "description": "References form a cycle that never moves into the instance, so evaluation could not finish. Break the cycle.",
+      "tags": [
+        "schema",
+        "ref",
+        "cycle"
+      ]
+    },
+    "T-SCH-005": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Schema does not conform to the Draft 2020-12 meta-schema",
+      "description": "A schema compiles but breaks a rule of the JSON Schema Draft 2020-12 meta-schema. Fix every reported location.",
+      "tags": [
+        "schema",
+        "meta"
+      ]
+    },
+    "T-SCH-006": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Schema does not declare its dialect",
+      "description": "Each naming schema and property profile declares \"$schema\": \"https://json-schema.org/draft/2020-12/schema\" at its root.",
+      "tags": [
+        "schema",
+        "meta"
+      ]
+    },
+    "T-META-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Source metadata field missing or invalid",
+      "description": "The metadata object of a resource module or of the log contract is missing a required field, or the field is not a non-empty string.",
+      "tags": [
+        "metadata",
+        "structural"
+      ]
+    },
+    "T-META-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Module metadata differs from the other resource modules",
+      "description": "Every resource module shares one Lexicon contract: contract, version, status, specification_version, introduced, schema_file and schema_dialect must match the first module.",
+      "tags": [
+        "metadata",
+        "consistency"
+      ]
+    },
+    "T-META-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Metadata schema dialect is not Draft 2020-12",
+      "description": "metadata.schema_dialect must be \"https://json-schema.org/draft/2020-12/schema\".",
+      "tags": [
+        "metadata",
+        "schema"
+      ]
+    },
+    "T-META-004": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Metadata schema file does not name the generated schema",
+      "description": "metadata.schema_file, resolved from the source file, must name the generated schema at the Lexicon root: osiris.lexicon.schema.json for resource modules and osiris.log.schema.json for the log contract.",
+      "tags": [
+        "metadata",
+        "layout"
+      ]
+    },
+    "T-MOD-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Resource module structure is invalid",
+      "description": "A resource module is an object with metadata, family, category and a non-empty resources array.",
+      "tags": [
+        "module",
+        "structural"
+      ]
+    },
+    "T-MOD-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Module family member does not match its directory",
+      "description": "A module under resources/<category>/ must name that category in its family member.",
+      "tags": [
+        "module",
+        "layout"
+      ]
+    },
+    "T-CAT-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Lexicon entry field missing or invalid",
+      "description": "An entry needs kind, type, approval_status, title, definition, domains and osiris_example_resource. List fields hold strings and properties_schema, when present, is an object. category, module and source are set by the generated registry and cannot be entry members.",
+      "tags": [
+        "catalog",
+        "structural"
+      ]
+    },
+    "T-CAT-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Duplicate Lexicon entry",
+      "description": "Two entries define the same kind and type. Keep one definition.",
+      "tags": [
+        "catalog",
+        "id"
+      ]
+    },
+    "T-CAT-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Entry kind does not match its source directory",
+      "description": "Entries under resources/ have kind \"resource\".",
+      "tags": [
+        "catalog",
+        "layout"
+      ]
+    },
+    "T-CAT-004": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Entry type fails the type naming schema",
+      "description": "The type does not match the naming schema for its kind, such as naming/resources.json.",
+      "tags": [
+        "catalog",
+        "name"
+      ]
+    },
+    "T-CAT-005": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Entry type is outside the resource category of its module",
+      "description": "A resource type starts with the resource category of its module, for example network.router in resources/network/.",
+      "tags": [
+        "catalog",
+        "name"
+      ]
+    },
+    "T-CAT-006": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Unknown domain",
+      "description": "domains lists only it, ot and iot.",
+      "tags": [
+        "catalog",
+        "domain"
+      ]
+    },
+    "T-CAT-007": {
+      "origin": "specification",
+      "default_severity": "warning",
+      "title": "Related type is not defined",
+      "description": "A related_types value is not a type defined in the Lexicon sources. Check the spelling or add the definition.",
+      "tags": [
+        "catalog",
+        "ref"
+      ]
+    },
+    "T-NAM-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Profile property has no naming definition",
+      "description": "A top-level property in a properties_schema is not defined in naming/properties.json or in the category naming schema, documented or proposed. Add a naming definition.",
+      "tags": [
+        "naming",
+        "properties"
+      ]
+    },
+    "T-NAM-002": {
+      "origin": "specification",
+      "default_severity": "warning",
+      "title": "Value or declaration matches only a proposed naming definition",
+      "description": "A property value or declaration fails the documented naming check but passes every proposal check. It is accepted for review; check it in draft mode.",
+      "tags": [
+        "naming",
+        "properties"
+      ]
+    },
+    "T-NAM-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Value fails the naming schema",
+      "description": "A property example or example resource property fails a naming check selected by the mode: the documented check, or in draft mode the category proposals together with the shared proposals of naming/properties.json.",
+      "tags": [
+        "naming",
+        "properties"
+      ]
+    },
+    "T-NAM-004": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Profile declaration is incompatible with the naming definition",
+      "description": "A properties_schema declaration allows a JSON type that the naming definition of the same property does not, for example an integer where the naming schema requires a string. Align the declaration or propose a new naming definition.",
+      "tags": [
+        "naming",
+        "properties"
+      ]
+    },
+    "T-NAM-005": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Profile unit differs from the naming definition",
+      "description": "The naming definition records x_osiris_unit for the property and the profile declaration records a different unit or none. Convert the value to the documented unit and record it.",
+      "tags": [
+        "naming",
+        "properties",
+        "unit"
+      ]
+    },
+    "T-NAM-006": {
+      "origin": "specification",
+      "default_severity": "warning",
+      "title": "Naming definition is repeated",
+      "description": "A property is defined in more than one place where one definition is enough: in a category naming schema and in naming/properties.json, twice in one category naming schema, identically in two category naming schemas, or as a proposal identical to the definition it would change. Keep one definition; a category naming schema already applies naming/properties.json through its $ref, and a property shared by categories belongs in naming/properties.json.",
+      "tags": [
+        "naming",
+        "properties",
+        "redundancy"
+      ]
+    },
+    "T-NAM-007": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Naming definitions of one property conflict",
+      "description": "Two definitions of the same property apply together, for example a category naming schema and naming/properties.json through its $ref, and no value can satisfy both: their types do not overlap or they record different x_osiris_unit values. Keep one definition, normally the shared one, and remove or align the other.",
+      "tags": [
+        "naming",
+        "properties",
+        "redundancy"
+      ]
+    },
+    "T-EXM-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Example resource fails the core resource schema",
+      "description": "osiris_example_resource must be valid against #/$defs/resource of the OSIRIS JSON core schema.",
+      "tags": [
+        "example",
+        "resource"
+      ]
+    },
+    "T-EXM-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Example resource type differs from the entry type",
+      "description": "The type of osiris_example_resource must equal the entry type.",
+      "tags": [
+        "example",
+        "type"
+      ]
+    },
+    "T-EXM-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Example resource properties fail the entry profile",
+      "description": "The properties of osiris_example_resource must be valid against the entry properties_schema.",
+      "tags": [
+        "example",
+        "properties"
+      ]
+    },
+    "T-EXM-004": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Property example fails its own definition",
+      "description": "Each value in a profile property's examples must be valid against that property definition.",
+      "tags": [
+        "example",
+        "properties"
+      ]
+    },
+    "T-LOG-001": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Log contract section or field missing or invalid",
+      "description": "log/log.json is missing a required section or field, or a field has the wrong type. record.required must list event, severity and message, and the event and severity attributes must use the events and severity_levels registries.",
+      "tags": [
+        "log",
+        "structural"
+      ]
+    },
+    "T-LOG-002": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Log contract reference does not resolve",
+      "description": "A log contract value names a family, severity level, attribute or registry section that is not defined in log/log.json. This includes attributes named in severity rule conditions and event constraints, attribute locations, scope classes, and a log_contract_version that differs from metadata.version.",
+      "tags": [
+        "log",
+        "ref"
+      ]
+    },
+    "T-LOG-003": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Log contract schema does not compile",
+      "description": "An attribute schema, severity rule condition or event constraint in log/log.json is not a valid JSON Schema Draft 2020-12 schema within the supported keywords, so the log record schema cannot be generated.",
+      "tags": [
+        "log",
+        "schema"
+      ]
+    },
+    "T-LOG-004": {
+      "origin": "specification",
+      "default_severity": "error",
+      "title": "Example log record fails the log record schema",
+      "description": "Each record in the examples array of log/log.json must be valid against the log record schema derived from the same file: its attributes, their location, the message, the severity and the scope of its event.",
+      "tags": [
+        "log",
+        "example"
+      ]
+    }
+  }
+}
