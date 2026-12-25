@@ -1,20 +1,12 @@
 # Changelog
 
-We record notable changes to the OSIRIS JSON Lexicon for OSIRIS JSON
-v1.1 here, including taxonomies, vocabularies, registry schemas,
-generated artifacts and the operational log contract.
+This file records changes to the OSIRIS JSON Lexicon for v1.1.
+Each Lexicon contract has its own version and release status.
 
-The format follows:
-
-- [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-
-We follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
-and version each Lexicon contract independently of the specification.
-
-To maintain a consistent line width across `CHANGELOG.md` and all
-documents (excluding links, code examples, and tables), we adhere to:
-
-- [RFC 7994](https://datatracker.ietf.org/doc/html/rfc7994#section-4.3)
+We follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+We follow the [RFC 7994 line width guidance](https://datatracker.ietf.org/doc/html/rfc7994#section-4.3)
+for prose, with exceptions for links, code examples and tables.
 
 See the root [`CHANGELOG.md`](../../CHANGELOG.md) for the OSIRIS JSON
 Specification release history.
@@ -25,6 +17,20 @@ Specification release history.
 
 ### Added
 
+- [Lexicon guide](README.md) with a source file map, a property lookup
+  example and [approved test data](README.md#approved-test-data-by-type)
+  for all v1.1 modules.
+- [48 draft network resource types](resources/network/README.md#osiris-json-network-type-index)
+  across eight modules covering connectivity, devices, interfaces,
+  logical networks, security, services, virtual networks and wireless
+  networks. Each entry explains when to use the type, points to
+  related types and includes an optional property profile and example.
+- [Document validation registry](validate/validate.json) with 74
+  `V-*` codes, validation stages, severities, rule definitions and
+  diagnostic examples.
+- [Lexicon authoring registry](validate/authoring.json) with 37 `T-*`
+  codes for source checks. The [diagnostic guide](validate/README.md)
+  explains both registries and how to interpret a finding.
 - Draft [naming conventions](naming/README.md) for OSIRIS JSON v1.1
   using JSON Schema Draft 2020-12.
 - Naming schemas for [resource](naming/resources.json),
@@ -33,34 +39,34 @@ Specification release history.
 - [Shared property definitions](naming/properties.json) covering key
   spelling, value types, measurement units and recursive checks for
   nested objects and arrays.
-- [Specific Network property definitions](naming/resources.properties.network.json)
+- [Network property definitions](naming/resources.properties.network.json)
   that reuse the shared conventions through JSON Schema references.
 - Separate checks for documented and proposed conventions so reviewers
   can evaluate new properties, alternative spellings and value types.
 - Contributor guidance for naming proposals, property coverage and
   offline validation using the OSIRIS JSON SDK.
-- Draft operational log vocabulary for contract `1.1.0-draft.1` in
-  [`log/log.json`](log/log.json).
-- Log: canonical event families, attribute definitions, value
-  registries, ordered conditional severity, scope profiles and lifecycle
-  metadata.
-- Log: generic source, normalization, identity, validation-summary
-  and log-write failure events; existing event identifiers retained.
-- Log: explicit draft version and run-level correlation, plural
-  provider scope, collection versus emission counts, nullable unknown
-  totals and distinct filesystem and document field paths. Durations
-  retain their existing names with integer millisecond JSON units.
-- Log: closed event attribute sets and deterministic severity
-  predicates; raw session identifiers and arbitrary vendor payloads are
-  prohibited.
-- Log: deferred target/document identifiers and their metadata
-  bindings to OSIRIS JSON Specification v1.1 proposals. Scope describes
-  coverage, not unique document identity.
-- Document outcome totals are optional operational summaries. They add
-  no fields to the OSIRIS JSON core schema. The proposal to require
-  `run_id` in v1.1 snapshot metadata remains under review.
+- [Operational log vocabulary](log/log.json) for the draft
+  [OSIRIS JSON Producer log contract](../../docs/guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md)
+  `1.1.0-draft.1`. It defines event families, attributes, value
+  registries, severity rules, scope profiles and lifecycle metadata.
+- Events for source access, normalization, identity, validation
+  summaries and log write failures. Existing event identifiers remain
+  available.
+- Explicit contract version, run-level correlation, multiple providers
+  per run, separate collection and emission counts, nullable unknown
+  totals and distinct paths for files and document fields. Durations
+  remain integer milliseconds.
+- Closed event attribute sets and deterministic severity rules. Logs
+  exclude raw session identifiers and arbitrary provider payloads.
+- Optional document outcome summaries. These add no fields to the
+  core schema. Document and target identifiers remain deferred.
+  The proposal to require `run_id` in v1.1 snapshot metadata remains
+  under review.
 
-The operational log contract remains unreleased. The OSIRIS JSON SDK
-will generate `osiris.log.schema.json` at the OSIRIS JSON Lexicon root
-(`lexicon/v1.1/`). SDK implementation, runtime conformance testing and
-adoption by OSIRIS JSON Producers remain pending.
+### Changed
+
+- Moved the v1.1 sources to `lexicon/v1.1/` and reserved JSON files at
+  the Lexicon root for [SDK-generated outputs](README.md#planned-sdk-outputs).
+- Updated the draft network modules to reference
+  `osiris.lexicon.schema.json` and the naming guide to use
+  `osirisjson lexicon check` with a development build of the SDK.

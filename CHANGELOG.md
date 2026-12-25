@@ -4,18 +4,11 @@ All notable changes to the OSIRIS JSON project repository are
 documented in this file. It summarizes each release of the OSIRIS JSON
 Specification and points to the component changelogs for details.
 
-The format follows:
-
-- [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-
-Specification and contract versioning follows:
-
-- [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
-
-To maintain a consistent line width across `CHANGELOG.md` and all
-documents (excluding links, code examples, and tables), we adhere to:
-
-- [RFC 7994](https://datatracker.ietf.org/doc/html/rfc7994#section-4.3)
+We follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and use [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
+for the specification and its contracts. We follow the
+[RFC 7994 line width guidance](https://datatracker.ietf.org/doc/html/rfc7994#section-4.3)
+for prose, with exceptions for links, code examples and tables.
 
 ## Component changelogs
 
@@ -27,37 +20,48 @@ documents (excluding links, code examples, and tables), we adhere to:
 | OSIRIS JSON Guidelines | v1.1 (draft) | [`docs/guidelines/v1.1/CHANGELOG.md`](docs/guidelines/v1.1/CHANGELOG.md) |
 | The OSIRIS JSON Lexicon | v1.1 (draft) | [`lexicon/v1.1/CHANGELOG.md`](lexicon/v1.1/CHANGELOG.md) |
 
-Each component records its own changes, this file lists only the
-project-level summary of each release.
+The component changelogs record the details behind each release.
 
 ---
 
 ## [Unreleased]
 
-Development of OSIRIS JSON Specification v1.1 with its core schema and
-The OSIRIS JSON Lexicon.
+The [OSIRIS JSON Specification v1.1](specification/v1.1/OSIRIS-JSON-v1.1),
+its core schema and the [OSIRIS JSON Lexicon](lexicon/v1.1/README.md)
+are in development.
 
 ### Added
 
-- OSIRIS JSON Specification v1.1 working draft, based on OSIRIS JSON
-  Specification v1.0.0
-- OSIRIS JSON v1.1 draft core schema, based on the v1.0 core schema
-- [OSIRIS JSON Decision Records](docs/decisions/v1.1/README.md) for v1.1
+- [OSIRIS JSON Specification v1.1 working draft](specification/v1.1/OSIRIS-JSON-v1.1.md)
+  and [draft core schema](schema/v1.1/osiris.schema.json), based on v1.0.
+- [OSIRIS JSON Decision Records](docs/decisions/v1.1/README.md) for
   resource type reconciliation (ODR-0001), the operational log
-  contract (ODR-0002) and the adoption of The OSIRIS JSON Lexicon
-  (ODR-0003)
-- OSIRIS JSON Producer log contract `1.1.0-draft.1` and its
-  machine-readable operational log vocabulary
-- OSIRIS JSON Lexicon v1.1 naming conventions for resource, connection
-  and group types, shared properties and family-specific properties.
+  contract (ODR-0002) and the Lexicon (ODR-0003).
+- [OSIRIS JSON Producer log contract](docs/guidelines/v1.1/OSIRIS-JSON-PRODUCER-LOG-CONTRACT.md)
+  `1.1.0-draft.1` and its [OSIRIS JSON operational log vocabulary](lexicon/v1.1/log/log.json).
+- [OSIRIS JSON Lexicon naming conventions](lexicon/v1.1/naming/README.md)
+  for resource, connection and group types, shared properties and
+  category-specific properties.
+- [48 draft OSIRIS JSON network resource types](lexicon/v1.1/resources/network/README.md)
+  with selection guidance, optional property profiles and examples.
+- [OSIRIS JSON Diagnostic registries](lexicon/v1.1/validate/README.md)
+  for OSIRIS JSON document validation (`V-*`) and Lexicon authoring
+  (`T-*`).
+- [Issue forms](.github/ISSUE_TEMPLATE/), a [pull request template](.github/PULL_REQUEST_TEMPLATE.md)
+  and [automated SDK checks](.github/workflows/schema-lexicon.yml)
+  for the draft core schema and OSIRIS JSON Lexicon sources.
 
 ### Changed
 
 - Standardized the project name from “OSIRIS” to “OSIRIS JSON” in the
   v1.1 documentation, including the Decision Records and guidelines.
-- README with a specification overview and a Cisco ACI example
-- Maintainers page and contribution channels, with questions and
-  feedback routed to GitHub Discussions
+- Moved the v1.1 vocabulary sources from `taxonomy/v1.1/` to
+  `lexicon/v1.1/` under [ODR-0003](docs/decisions/v1.1/ODR-0003-OSIRIS-JSON-LEXICON.md).
+- Updated the [repository overview](README.md) with an OSIRIS JSON
+  document snapshot walkthrough of a Cisco ACI example.
+- Updated the [maintainer contacts](MAINTAINERS.md) and
+  [contribution guide](CONTRIBUTING.md). Questions and early feedback
+  go to GitHub Discussions.
 
 ### Fixed
 
