@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: osirisjson/osiris-sdk
-          ref: 91524932f97d33972f4b9ed045d518099f3e8266
+          ref: bf1d4914c7e9c8be4ab2ef8a8ea756db74823f41
           path: .osiris-sdk
           persist-credentials: false
 

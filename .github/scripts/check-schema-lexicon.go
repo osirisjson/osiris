@@ -11,12 +11,11 @@
 //     in them pass their own subschema
 //   - the naming schemas, resource modules and log vocabulary pass the
 //     SDK source checker in documented and draft mode
-//   - the validation code registry is complete and consistent
+//   - the document, authoring and log record registries are consistent
 //   - every JSON file of the Lexicon is in a place that is checked
 //
 // Run it from the root of the pinned SDK checkout, because it imports
-// internal SDK packages. The SDK still calls the Lexicon "taxonomy"
-// and is planned to be updated.
+// internal SDK packages.
 //
 // Usage:
 //
@@ -38,16 +37,16 @@ import (
 	"strings"
 
 	"go.osirisjson.org/sdk/internal/bundle"
+	"go.osirisjson.org/sdk/internal/lexicon"
 	"go.osirisjson.org/sdk/internal/registry"
 	"go.osirisjson.org/sdk/internal/schema"
-	"go.osirisjson.org/sdk/internal/taxonomy"
 )
 
 const (
-	schemaDir  = "schema/v1.1"
-	coreSchema = schemaDir + "/osiris.schema.json"
-	lexicon    = "lexicon/v1.1"
-	codesFile  = lexicon + "/validate/validate.json"
+	schemaDir   = "schema/v1.1"
+	coreSchema  = schemaDir + "/osiris.schema.json"
+	lexiconDir  = "lexicon/v1.1"
+	validateDir = lexiconDir + "/validate/"
 )
 
 // Escape workflow commands even when a file name or JSON Pointer comes
@@ -59,7 +58,33 @@ var (
 	escapePointer = strings.NewReplacer("~", "~0", "/", "~1")
 )
 
-var codePattern = regexp.MustCompile(`^V-[A-Z]+-[0-9]{3}$`)
+// Each registry accepted by layout must also pass its own checks.
+// Distinct prefixes prevent identifiers from colliding across files.
+type registrySpec struct {
+	contract   string
+	pattern    *regexp.Regexp
+	severities []string
+	document   bool
+}
+
+var registries = map[string]registrySpec{
+	validateDir + "validate.json": {
+		contract:   "osirisjson-validation-codes",
+		pattern:    regexp.MustCompile(`^V-[A-Z]+-[0-9]{3}$`),
+		severities: []string{"error", "warning", "info"},
+		document:   true,
+	},
+	validateDir + "authoring.json": {
+		contract:   "osirisjson-lexicon-authoring-codes",
+		pattern:    regexp.MustCompile(`^T-[A-Z]+-[0-9]{3}$`),
+		severities: []string{"error", "warning"},
+	},
+	validateDir + "log-records.json": {
+		contract:   "osirisjson-log-record-codes",
+		pattern:    regexp.MustCompile(`^L-(LIN|REC|EVT)-[0-9]{3}$`),
+		severities: []string{"error"},
+	},
+}
 
 // results counts what was checked and reported.
 type results struct {
@@ -130,7 +155,7 @@ func (r *results) schemas(ctx context.Context, repo fs.FS) error {
 	if err := r.schemaSet(ctx, repo, schemaDir, "osiris.schema.json"); err != nil {
 		return err
 	}
-	return r.schemaSet(ctx, repo, lexicon+"/naming",
+	return r.schemaSet(ctx, repo, lexiconDir+"/naming",
 		"connections.json", "groups.json", "properties.json", "resources.json")
 }
 
@@ -235,7 +260,7 @@ func (r *results) sources(ctx context.Context, repo fs.FS) error {
 	if err != nil {
 		return err
 	}
-	codes, _, err := b.TaxonomyDiagnostics("1.1")
+	codes, _, err := b.LexiconDiagnostics("1.1")
 	if err != nil {
 		return err
 	}
@@ -243,21 +268,21 @@ func (r *results) sources(ctx context.Context, repo fs.FS) error {
 	if err != nil {
 		return err
 	}
-	checker, err := taxonomy.New(reg, core)
+	checker, err := lexicon.New(reg, core)
 	if err != nil {
 		return err
 	}
-	root, err := fs.Sub(repo, lexicon)
+	root, err := fs.Sub(repo, lexiconDir)
 	if err != nil {
 		return err
 	}
-	var order []taxonomy.Finding
-	modes := make(map[taxonomy.Finding][]string)
+	var order []lexicon.Finding
+	modes := make(map[lexicon.Finding][]string)
 	for _, m := range []struct {
-		mode  taxonomy.Mode
+		mode  lexicon.Mode
 		label string
-	}{{taxonomy.Documented, "documented"}, {taxonomy.Draft, "draft"}} {
-		findings, err := checker.Check(ctx, root, taxonomy.Options{Mode: m.mode})
+	}{{lexicon.Documented, "documented"}, {lexicon.Draft, "draft"}} {
+		findings, err := checker.Check(ctx, root, lexicon.Options{Mode: m.mode})
 		if err != nil {
 			return err
 		}
@@ -279,19 +304,27 @@ func (r *results) sources(ctx context.Context, repo fs.FS) error {
 			fmt.Printf("  %s %s\n", escape.Replace(f.File), escape.Replace(message))
 			continue
 		}
-		r.report(f.Severity, lexicon+"/"+f.File, message)
+		r.report(f.Severity, lexiconDir+"/"+f.File, message)
 	}
 	return nil
 }
 
-// codeRegistry is the part of validate/validate.json that is checked.
+// codeRegistry covers the common fields and document-specific examples.
 type codeRegistry struct {
-	Severities map[string]json.RawMessage `json:"severity_levels"`
-	Codes      map[string]struct {
-		Stage       int    `json:"stage"`
-		Severity    string `json:"default_severity"`
-		Title       string `json:"title"`
+	Metadata struct {
+		Contract string `json:"contract"`
+	} `json:"metadata"`
+	Severities map[string]struct {
 		Description string `json:"description"`
+		Action      string `json:"action"`
+	} `json:"severity_levels"`
+	Codes map[string]struct {
+		Origin      string          `json:"origin"`
+		Tags        []string        `json:"tags"`
+		Stage       json.RawMessage `json:"stage"`
+		Severity    string          `json:"default_severity"`
+		Title       string          `json:"title"`
+		Description string          `json:"description"`
 	} `json:"codes"`
 	Examples []struct {
 		Code     string `json:"code"`
@@ -300,10 +333,9 @@ type codeRegistry struct {
 	} `json:"diagnostic_examples"`
 }
 
-// validationCodes checks the validation code registry, which the SDK
-// source checker does not read.
-func (r *results) validationCodes(repo fs.FS) error {
-	data, err := fs.ReadFile(repo, codesFile)
+// The SDK source checker does not read the diagnostic registries.
+func (r *results) validationCodes(repo fs.FS, file string, spec registrySpec) error {
+	data, err := fs.ReadFile(repo, file)
 	if err != nil {
 		return err
 	}
@@ -319,23 +351,50 @@ func (r *results) validationCodes(repo fs.FS) error {
 		return fmt.Errorf("codes and severity_levels must not be empty")
 	}
 	fail := func(ptr, format string, args ...any) {
-		r.report("error", codesFile, "#"+ptr+" "+fmt.Sprintf(format, args...))
+		r.report("error", file, "#"+ptr+" "+fmt.Sprintf(format, args...))
+	}
+	if reg.Metadata.Contract != spec.contract {
+		fail("/metadata/contract", "expected %q", spec.contract)
+	}
+	for _, level := range slices.Sorted(maps.Keys(reg.Severities)) {
+		entry := reg.Severities[level]
+		ptr := "/severity_levels/" + escapePointer.Replace(level)
+		if !slices.Contains(spec.severities, level) {
+			fail(ptr, "unsupported severity %q", level)
+		}
+		if strings.TrimSpace(entry.Description) == "" || strings.TrimSpace(entry.Action) == "" {
+			fail(ptr, "description and action are required")
+		}
 	}
 	for _, code := range slices.Sorted(maps.Keys(reg.Codes)) {
 		r.codes++
-		c, ptr := reg.Codes[code], "/codes/"+code
-		if !codePattern.MatchString(code) {
-			fail(ptr, "code does not match %s", codePattern)
+		c, ptr := reg.Codes[code], "/codes/"+escapePointer.Replace(code)
+		if !spec.pattern.MatchString(code) {
+			fail(ptr, "code does not match %s", spec.pattern)
 		}
-		if c.Stage < 1 || c.Stage > 3 {
-			fail(ptr+"/stage", "stage must be 1, 2 or 3")
+		if c.Origin != "specification" && !(spec.document && c.Origin == "sdk") {
+			fail(ptr+"/origin", "expected specification, or sdk for SDK document diagnostics")
+		}
+		if len(c.Tags) == 0 || slices.ContainsFunc(c.Tags, func(tag string) bool { return strings.TrimSpace(tag) == "" }) {
+			fail(ptr+"/tags", "expected a non-empty list of non-blank tags")
+		}
+		// Preserve the distinction between an absent stage and an explicit null.
+		if spec.document {
+			if stage := string(c.Stage); stage != "1" && stage != "2" && stage != "3" {
+				fail(ptr+"/stage", "stage must be 1, 2 or 3")
+			}
+		} else if c.Stage != nil {
+			fail(ptr+"/stage", "only document diagnostics have a stage")
 		}
 		if _, ok := reg.Severities[c.Severity]; !ok {
 			fail(ptr+"/default_severity", "%q is not in severity_levels", c.Severity)
 		}
-		if c.Title == "" || c.Description == "" {
+		if strings.TrimSpace(c.Title) == "" || strings.TrimSpace(c.Description) == "" {
 			fail(ptr, "title and description are required")
 		}
+	}
+	if !spec.document && len(reg.Examples) > 0 {
+		return fmt.Errorf("diagnostic_examples with validation levels belong in validate.json")
 	}
 	for i, ex := range reg.Examples {
 		ptr := fmt.Sprintf("/diagnostic_examples/%d", i)
@@ -343,8 +402,8 @@ func (r *results) validationCodes(repo fs.FS) error {
 		switch {
 		case !ok:
 			fail(ptr+"/code", "%q is not a registered code", ex.Code)
-		case ex.Level != c.Stage || ex.Severity != c.Severity:
-			fail(ptr, "level %d and severity %q differ from %s, which has stage %d and severity %q",
+		case fmt.Sprint(ex.Level) != string(c.Stage) || ex.Severity != c.Severity:
+			fail(ptr, "level %d and severity %q differ from %s, which has stage %s and severity %q",
 				ex.Level, ex.Severity, ex.Code, c.Stage, c.Severity)
 		}
 	}
@@ -355,20 +414,23 @@ func (r *results) validationCodes(repo fs.FS) error {
 // misplaced module would pass unchecked. Files at the Lexicon root are
 // reserved for generated schemas and only need to be well-formed.
 func (r *results) layout(repo fs.FS) error {
-	return fs.WalkDir(repo, lexicon, func(file string, entry fs.DirEntry, err error) error {
+	return fs.WalkDir(repo, lexiconDir, func(file string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
 		if entry.IsDir() || !strings.EqualFold(path.Ext(file), ".json") {
 			return nil
 		}
-		for _, pattern := range []string{"naming/*.json", "resources/*/*.json", "log/log.json", "validate/validate.json"} {
-			if ok, _ := path.Match(lexicon+"/"+pattern, file); ok {
+		if _, checked := registries[file]; checked {
+			return nil
+		}
+		for _, pattern := range []string{"naming/*.json", "resources/*/*.json", "log/log.json"} {
+			if ok, _ := path.Match(lexiconDir+"/"+pattern, file); ok {
 				return nil
 			}
 		}
-		if path.Dir(file) != lexicon {
-			r.report("error", file, "This file is not checked here. Use naming/, resources/<family>/, log/log.json or validate/validate.json.")
+		if path.Dir(file) != lexiconDir {
+			r.report("error", file, "Unexpected JSON file. Use naming/, resources/<category>/, log/log.json or a registered diagnostic file in validate/.")
 			return nil
 		}
 		data, err := fs.ReadFile(repo, file)
@@ -399,15 +461,17 @@ func main() {
 		r.report("error", coreSchema, err.Error())
 	}
 	if err := r.sources(ctx, repo); err != nil {
-		r.report("error", lexicon, "Lexicon sources not checked: "+err.Error())
+		r.report("error", lexiconDir, "Lexicon sources not checked: "+err.Error())
 	}
-	if err := r.validationCodes(repo); err != nil {
-		r.report("error", codesFile, err.Error())
+	for _, file := range slices.Sorted(maps.Keys(registries)) {
+		if err := r.validationCodes(repo, file, registries[file]); err != nil {
+			r.report("error", file, err.Error())
+		}
 	}
 	if err := r.layout(repo); err != nil {
-		r.report("error", lexicon, err.Error())
+		r.report("error", lexiconDir, err.Error())
 	}
-	summary := fmt.Sprintf("OSIRIS JSON v1.1 schema and Lexicon - %d schema examples, %d validation codes, %d errors, %d warnings", r.examples, r.codes, r.errors, r.warnings)
+	summary := fmt.Sprintf("OSIRIS JSON v1.1 schema and Lexicon - %d schema examples, %d diagnostic codes, %d errors, %d warnings", r.examples, r.codes, r.errors, r.warnings)
 	fmt.Println(summary)
 	if file := os.Getenv("GITHUB_STEP_SUMMARY"); file != "" {
 		if err := os.WriteFile(file, []byte(summary+"\n"), 0600); err != nil {
