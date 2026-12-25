@@ -31,16 +31,19 @@ for changes to vocabularies and machine-readable contracts.
 - Normative logging requirements for OSIRIS JSON Producers output
   streams, text and JSON formats, severity, lifecycle, sensitive data
   handling and persistence, with references to the canonical log
-  vocabulary and the planned SDK-generated record schema.
+  vocabulary and the SDK-generated record schema.
 - Run-level correlation using one UUIDv7 `run_id` per export execution,
   independent snapshot timestamps and descriptive scope. Target and
   document identifiers remain deferred to the v1.1 discussion notes.
 - Optional `documents_written` and `documents_failed` operational
   summaries, required progress throttling and recommended progress
   cadence.
-- Separation of operational logging from OSIRIS JSON SDK validation
-  diagnostics, with record examples and future runtime conformance test
-  requirements.
+- [Operational log record diagnostics](../../../lexicon/v1.1/validate/log-records.json)
+  for individual lines and records, including how to report unsupported
+  contract versions separately from document validation.
+- Instructions for generating and checking the log schema with
+  `osirisjson lexicon generate`, plus record examples and requirements
+  for runtime conformance tests.
 
 These additions document an unreleased contract; they do not declare
 OSIRIS JSON SDK implementation, OSIRIS JSON Producer adoption or a

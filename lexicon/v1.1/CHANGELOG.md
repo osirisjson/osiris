@@ -29,8 +29,13 @@ Specification release history.
   `V-*` codes, validation stages, severities, rule definitions and
   diagnostic examples.
 - [Lexicon authoring registry](validate/authoring.json) with 37 `T-*`
-  codes for source checks. The [diagnostic guide](validate/README.md)
-  explains both registries and how to interpret a finding.
+  codes for source checks.
+- [Operational log record registry](validate/log-records.json) with
+  16 `L-*` codes for JSON lines, record attributes and event rules.
+  The [diagnostic guide](validate/README.md#operational-log-records)
+  explains which code to report when checks overlap.
+- CI checks for code identifiers, duplicate keys, required fields and
+  severities across all three diagnostic registries.
 - Draft [naming conventions](naming/README.md) for OSIRIS JSON v1.1
   using JSON Schema Draft 2020-12.
 - Naming schemas for [resource](naming/resources.json),
@@ -66,7 +71,7 @@ Specification release history.
 ### Changed
 
 - Moved the v1.1 sources to `lexicon/v1.1/` and reserved JSON files at
-  the Lexicon root for [SDK-generated outputs](README.md#planned-sdk-outputs).
+  the Lexicon root for [SDK-generated outputs](README.md#planned-osiris-json-sdk-outputs).
 - Updated the draft network modules to reference
   `osiris.lexicon.schema.json` and the naming guide to use
   `osirisjson lexicon check` with a development build of the SDK.

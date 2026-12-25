@@ -26,7 +26,7 @@ The component changelogs record the details behind each release.
 
 ## [Unreleased]
 
-The [OSIRIS JSON Specification v1.1](specification/v1.1/OSIRIS-JSON-v1.1),
+The [OSIRIS JSON Specification v1.1](specification/v1.1/OSIRIS-JSON-v1.1.md),
 its core schema and the [OSIRIS JSON Lexicon](lexicon/v1.1/README.md)
 are in development.
 
@@ -45,8 +45,9 @@ are in development.
 - [48 draft OSIRIS JSON network resource types](lexicon/v1.1/resources/network/README.md)
   with selection guidance, optional property profiles and examples.
 - [OSIRIS JSON Diagnostic registries](lexicon/v1.1/validate/README.md)
-  for OSIRIS JSON document validation (`V-*`) and Lexicon authoring
-  (`T-*`).
+  for document validation (`V-*`), Lexicon authoring (`T-*`) and
+  operational log records (`L-*`). The [log record registry](lexicon/v1.1/validate/log-records.json)
+  defines 16 codes. Repository CI checks all three registries.
 - [Issue forms](.github/ISSUE_TEMPLATE/), a [pull request template](.github/PULL_REQUEST_TEMPLATE.md)
   and [automated SDK checks](.github/workflows/schema-lexicon.yml)
   for the draft core schema and OSIRIS JSON Lexicon sources.
